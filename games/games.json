@@ -251,5 +251,23 @@
     ],
     "published": "2026-12-31",
     "color": "#ff5533"
+  },
+  {
+    "slug": "kandil",
+    "names": {
+      "tr": "Kandil",
+      "default": "Lantern"
+    },
+    "zip": "kandil.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Roguelite"
+    ],
+    "published": "2026-12-31",
+    "color": "#ffb84a"
   }
 ]

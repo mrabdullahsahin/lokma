@@ -20,6 +20,7 @@ Tek lokmalık oyunlar. Her oyun zip hâliyle en çok 13 KB (13.312 bayt), bedava
 | Patlak Mısır / Popcorn | `games/patlak-misir/patlak-misir.zip` | `/patlak-misir/` |
 | Cambaz / Big Top | `games/cambaz/cambaz.zip` | `/cambaz/` |
 | Çamurluk / Mudguard | `games/camurluk/camurluk.zip` | `/camurluk/` |
+| Kandil / Lantern | `games/kandil/kandil.zip` | `/kandil/` |
 
 ## Çalıştırma
 
