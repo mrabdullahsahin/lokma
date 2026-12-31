@@ -168,3 +168,9 @@ h1,[lang=fr] h1,[lang=es] h1,[lang=en] h1{font-size:clamp(58px,19vw,150px)}
 @media(max-width:520px){body{font-size:17px}.logo{font-size:32px}.top{padding-block:12px}.say .btn{width:100%}.say .acts{gap:4px 20px}.say .lnk{margin-inline:auto}
 .menu li>*{column-gap:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+/* menü geniş ekranda iki sütun, tıpkı lokanta menüsü gibi */
+@media (min-width:1080px){.menu ul{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,5vw,88px)}
+.menu li>*{grid-template-columns:clamp(120px,11vw,176px) auto minmax(16px,1fr) auto}
+.menu strong,.menu b{font-size:clamp(25px,2.3vw,36px)}
+.menu .soon{grid-column:1/-1}}
+@media (max-width:560px){[lang=ar] .menu li>*{grid-template-columns:84px auto minmax(6px,1fr) auto}[lang=ar] .menu strong{font-size:21px}[lang=ar] .menu b{font-size:16px}}

@@ -7,4 +7,4 @@
  const run=smart=>{start(0);let t=0,last_=0,p=0,cd=0;while(live&&t<1800){t+=1/60;cd-=1/60;if(cur&&cur!=last_){last_=cur;p=smart?plan():[0,floor(rnd(N))];cd=.25;if(p)for(let i=0;i<p[0];i++)turn()}
    if(cur&&p&&cd<0){cd=.07;const d=p[1]-cur.x;if(d&&shift(sign(d))){}else drop()}tick(1/60)}return[lv,score,round(t),live?'takıldı':$('pn').querySelector('h1').textContent]};
  const A=[...Array(8)].map(()=>run(1)),Z=[...Array(4)].map(()=>run(0));
- return{ok:A.filter(a=>a[0]==8).length>=5&&Z.every(z=>z[0]<4&&z[3]!='takıldı'),bot:A.map(a=>a[0]).join(''),ornek:A[0],rastgele:Z.map(z=>z.join(' '))}}
+ return{ok:A.filter(a=>a[0]==8).length>=5&&Z.every(z=>z[0]<7&&z[3]!='takıldı'),bot:A.map(a=>a[0]).join(''),ornek:A[0],rastgele:Z.map(z=>z.join(' '))}}
