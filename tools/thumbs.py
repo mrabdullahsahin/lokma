@@ -22,7 +22,7 @@ try:
                     q = b.new_page(viewport={'width': w, 'height': h}); q.goto(f'http://localhost:4189/lokma/{s}/?lang=en'); q.wait_for_timeout(300)
                     f = root / f'tests/{s}.shot.js'; f = f if f.exists() else root / f'tests/{s}.js'
                     q.evaluate(f.read_text())
-                    q.evaluate("()=>{live=0;for(const i of['hud','msg','pn','pad'])$(i).style.display='none';self.idle=0;$('hud').hidden=true;fit()}"); q.wait_for_timeout(200)
+                    q.evaluate("()=>{live=0;for(const i of['hud','msg','pn','pad'])$(i).style.display='none';self.idle=null;$('hud').hidden=true;fit()}"); q.wait_for_timeout(200)
                 if h == 630:
                     n = f"{g['names']['tr']} / {g['names']['default']}" if g['names']['tr'] != g['names']['default'] else g['names']['tr']
                     q.add_style_tag(content='''@font-face{font-family:Bagel;src:url(../fonts/bagel-fat-one-latin-400-normal.woff2);unicode-range:U+0-FF,U+131}@font-face{font-family:Bagel;src:url(../fonts/bagel-fat-one-tr.woff2);unicode-range:U+11E-11F,U+130,U+15E-15F}
