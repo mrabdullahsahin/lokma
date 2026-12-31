@@ -17,6 +17,7 @@ Tek lokmalık oyunlar. Her oyun zip hâliyle en çok 13 KB (13.312 bayt), bedava
 | İstif / Stow | `games/istif/istif.zip` | `/istif/` |
 | Leblebi / Chickpea | `games/leblebi/leblebi.zip` | `/leblebi/` |
 | Teneke Tabur / Tin Squad | `games/teneke-tabur/teneke-tabur.zip` | `/teneke-tabur/` |
+| Patlak Mısır / Popcorn | `games/patlak-misir/patlak-misir.zip` | `/patlak-misir/` |
 
 ## Çalıştırma
 

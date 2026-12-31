@@ -197,5 +197,23 @@
     ],
     "published": "2026-12-31",
     "color": "#1d2b2a"
+  },
+  {
+    "slug": "patlak-misir",
+    "names": {
+      "tr": "Patlak Mısır",
+      "default": "Popcorn"
+    },
+    "zip": "patlak-misir.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Arcade"
+    ],
+    "published": "2026-12-31",
+    "color": "#6d1119"
   }
 ]
