@@ -1,0 +1,1 @@
+()=>{mute=1;lv=0;start(0);lv=6;open_();tick(1/60);for(let i=0;i<900;i++)wet(1/60);const D_=dots.map(dp);self.down(...D_[0]);D_.slice(0,floor(D_.length*.72)).forEach((d,i)=>{if(i&&hypot(d[0]-px,d[1]-py)>30){self.up();self.down(...d)}else self.move(...d,{})});self.up();live=1}

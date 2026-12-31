@@ -66,9 +66,21 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=0});
 addEventListener('blur',()=>pause(1));
 document.addEventListener('visibilitychange',()=>document.hidden&&pause(1));
-const ptr=f=>e=>{audio();if(e.pointerType=='touch'&&!touch){touch=1;if(live&&self.PAD){$('pad').hidden=0;fit()}}if(live&&!paused)self[f]?.(vx(e),vy(e),e)};
+// yüzen çubuk: STICK açıksa dokunulan yer merkez olur; axis() tuşlardan ya da çubuktan yön verir
+const stick={x:0,y:0};let sid;
+const axis=()=>{let x=(keys.R|0)-(keys.L|0),y=(keys.D|0)-(keys.U|0);if(!x&&!y){x=stick.x;y=stick.y}const l=hypot(x,y);return l>1?[x/l,y/l]:[x,y]};
+const stickEv=(e,t)=>{
+  if(!self.STICK||e.pointerType=='mouse'&&!self.STICKM)return 0;const s=stick,x=e.clientX,y=e.clientY;
+  if(t==1&&sid==null){sid=e.pointerId;s.ox=x;s.oy=y;s.x=s.y=0;return 1}
+  if(e.pointerId!=sid)return 0;
+  if(t==2){let a=x-s.ox,b=y-s.oy,l=hypot(a,b);if(l>44){s.ox+=a*(1-44/l);s.oy+=b*(1-44/l);a*=44/l;b*=44/l;l=44}s.x=l<7?0:a/44;s.y=l<7?0:b/44}
+  if(!t){sid=null;s.x=s.y=0}
+  return 1;
+};
+const drawStick=()=>{if(sid==null)return;const x=vx({clientX:stick.ox}),y=vy({clientY:stick.oy}),r=44/S;g.strokeStyle='#fff8';g.lineWidth=2/S;g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();disc(x+stick.x*r,y+stick.y*r,r*.36,'#fffa')};
+const ptr=f=>e=>{audio();if(e.pointerType=='touch'&&!touch){touch=1;if(live&&self.PAD){$('pad').hidden=0;fit()}}if(stickEv(e,f=='down'?1:0))return;if(live&&!paused)self[f]?.(vx(e),vy(e),e)};
 cv.onpointerdown=e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}ptr('down')(e)};
-cv.onpointermove=e=>{if(live&&!paused)self.move?.(vx(e),vy(e),e)};
+cv.onpointermove=e=>{if(stickEv(e,2))return;if(live&&!paused)self.move?.(vx(e),vy(e),e)};
 cv.onpointerup=cv.onpointercancel=ptr('up');
 cv.oncontextmenu=e=>e.preventDefault();
 // ekran tuşları: PAD='LR|BA' gibi; dört yön varsa haç olur

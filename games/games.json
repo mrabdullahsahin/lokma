@@ -89,5 +89,23 @@
     ],
     "published": "2026-12-31",
     "color": "#ffd34f"
+  },
+  {
+    "slug": "bugu",
+    "names": {
+      "tr": "Buğu",
+      "default": "Fogged Up"
+    },
+    "zip": "bugu.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Casual",
+      "Puzzle"
+    ],
+    "published": "2026-12-31",
+    "color": "#17263b"
   }
 ]

@@ -11,6 +11,7 @@ Tek lokmalık oyunlar. Her oyun zip hâliyle en çok 13 KB (13.312 bayt), bedava
 | Yağmurlu Kafe / Rainy Day Café | `games/yagmurlu-kafe/yagmurlu-kafe.zip` | `/yagmurlu-kafe/` |
 | Küçük Oda / Little Room | `games/kucuk-oda/kucuk-oda.zip` | `/kucuk-oda/` |
 | Minik Fırın / Tiny Bakery | `games/minik-firin/minik-firin.zip` | `/minik-firin/` |
+| Buğu / Fogged Up | `games/bugu/bugu.zip` | `/bugu/` |
 
 ## Çalıştırma
 
