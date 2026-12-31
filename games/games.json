@@ -71,5 +71,23 @@
     ],
     "published": "2026-12-31",
     "color": "#5b4b8a"
+  },
+  {
+    "slug": "minik-firin",
+    "names": {
+      "tr": "Minik Fırın",
+      "default": "Tiny Bakery"
+    },
+    "zip": "minik-firin.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Casual",
+      "Simulation"
+    ],
+    "published": "2026-12-31",
+    "color": "#ffd34f"
   }
 ]
