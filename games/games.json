@@ -233,5 +233,23 @@
     ],
     "published": "2026-12-31",
     "color": "#e8503f"
+  },
+  {
+    "slug": "camurluk",
+    "names": {
+      "tr": "Çamurluk",
+      "default": "Mudguard"
+    },
+    "zip": "camurluk.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Racing",
+      "Arcade"
+    ],
+    "published": "2026-12-31",
+    "color": "#ff5533"
   }
 ]

@@ -39,7 +39,7 @@ function setup(){
 }
 const say_=(k,x,y)=>{msg={k,x,y,t:0}};
 function good(k,x,y){tot++;if(!k){perf++;pts+=30;ap=min(100,ap+3.2);clap=1;for(let i=0;i<9;i++)fx.push({x,y,vx:rnd(70,-70),vy:rnd(20,-110),t:.7,c:pick(['#f2b134','#e8503f','#6fc3a8','#ffeecb'])});tone(24,.05,.1,'triangle');tone(31,.04,.14,'triangle',.05)}else{pts+=10;ap=min(100,ap+1);tone(19,.04,.08,'triangle')}say_(k,x,y)}
-function bad(x,y){tot++;ap-=[9,11,12][sh_];shake=.3;say_(2,x,y);noise(.3,.3,500,0,.3);tone(3,.1,.4,'sawtooth',0,-14);fall=1.8;if(ap<=0){ap=0;const b=best(pts);over(()=>X.lost,()=>X.lp,[[pts,()=>X.ap],[pct(),()=>X.per],[b,()=>X.best]])}}
+function bad(x,y){tot++;ap-=[9,13,16][sh_];shake=.3;say_(2,x,y);noise(.3,.3,500,0,.3);tone(3,.1,.4,'sawtooth',0,-14);fall=1.8;if(ap<=0){ap=0;const b=best(pts);over(()=>X.lost,()=>X.lp,[[pts,()=>X.ap],[pct(),()=>X.per],[b,()=>X.best]])}}
 // ---------- orkestra: oyun saatine bağlı ----------
 const TUNE=[[0,7,12,7,4,7,12,7, 5,9,12,9,5,9,14,12, 7,11,14,11,7,11,17,14, 12,7,4,7,0,'.',0,'.'],['.',12,'.',16,'.',12,19,'.', '.',9,'.',12,'.',9,17,'.', '.',14,'.',11,'.',14,20,'.', 19,17,16,14,12,'.',24,'.'],[12,'.','.',19,'.','.',16,'.', 14,'.','.',21,'.','.',17,'.', 11,'.','.',17,'.','.',14,'.', 12,16,19,24,'.','.',19,'.']];
 const BASS=[-12,-5,-12,-5,-7,0,-7,0,-5,2,-5,2,-12,-5,-12,-12];
@@ -77,7 +77,7 @@ function update(dt){
     if(rel>=0&&got==2&&fall>0&&fall<.1){rel=-9;hp=ceil_(bt)+1;fall=0}
   }
   if(bt>LEN&&!ended&&fall<=0&&(ac_!=2||rel<0)){ended=.01;clap=2;for(let i=0;i<40;i++)fx.push({x:rnd(W),y:rnd(0,-60),vx:rnd(20,-20),vy:rnd(60),t:2.4,c:pick(['#f2b134','#e8503f','#6fc3a8','#ffeecb'])});for(let i=0;i<5;i++)tone([12,16,19,24,28][i],.07,.3,'square',i*.09);noise(.1,1.6,3000,0,.4)}
-  if(ended&&(ended+=dt)>2.4){if(++st>8){const b=best(pts);over(()=>X.win,()=>X.wp,[[pts,()=>X.ap],[pct(),()=>X.per],[b,()=>X.best]]);return}ap=min(100,ap+12);setup()}
+  if(ended&&(ended+=dt)>2.4){if(++st>8){const b=best(pts);over(()=>X.win,()=>X.wp,[[pts,()=>X.ap],[pct(),()=>X.per],[b,()=>X.best]]);return}ap=min(100,ap+8);setup()}
   hudSet(`<span>${X.shows[sh_]} · ${X.acts[ac_]}</span><span style="display:inline-block;width:5.5em;height:.6em;border:1.5px solid;align-self:center"><i style="display:block;height:100%;width:${round(ap)}%;background:${ap<30?'#e8503f':'#f2b134'}"></i></span><span>${pts}</span>`);
 }
 const pct=()=>{const n=round(perf/max(1,tot)*100);return lang=='tr'?'%'+n:n+'%'};
