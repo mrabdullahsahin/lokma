@@ -107,5 +107,41 @@
     ],
     "published": "2026-12-31",
     "color": "#17263b"
+  },
+  {
+    "slug": "kirinti",
+    "names": {
+      "tr": "Kırıntı",
+      "default": "Crumbs"
+    },
+    "zip": "kirinti.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Arcade"
+    ],
+    "published": "2026-12-31",
+    "color": "#141b3c"
+  },
+  {
+    "slug": "kagit-ucak",
+    "names": {
+      "tr": "Kâğıt Uçak",
+      "default": "Paper Planes"
+    },
+    "zip": "kagit-ucak.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Arcade"
+    ],
+    "published": "2026-12-31",
+    "color": "#f7f3e3"
   }
 ]

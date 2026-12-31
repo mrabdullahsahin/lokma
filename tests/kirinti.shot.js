@@ -1,0 +1,1 @@
+()=>{mute=1;start(0);n=4;load();lt=99;inv=-1;const s=shade[1];ant.x=s.x-34;ant.y=s.y+s.h+18;ant.a=-.4;ant.c=[0,1,2,3,0];trail=[...Array(60)].map((_,i)=>({x:ant.x-i*1.5,y:ant.y+Math.sin(i*.15)*7}));vacs[0].x=120;vacs[0].y=190;vacs[0].a=.2;vacs[0].s=1;T=.05}
