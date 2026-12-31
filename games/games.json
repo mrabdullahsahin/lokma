@@ -143,5 +143,23 @@
     ],
     "published": "2026-12-31",
     "color": "#f7f3e3"
+  },
+  {
+    "slug": "istif",
+    "names": {
+      "tr": "İstif",
+      "default": "Stow"
+    },
+    "zip": "istif.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Puzzle",
+      "Arcade"
+    ],
+    "published": "2026-12-31",
+    "color": "#f0b45a"
   }
 ]

@@ -1,0 +1,1 @@
+()=>{mute=1;start(0);lv=3;const h=[2,4,5,5,7,6,4,3];for(let x=0;x<N;x++)for(let y=0;y<h[x];y++)B[R-1-y][x]=(floor(x/2)+floor(y/2)*2+(x*y)%3)%5;cur={s:SH[4],k:1,x:2,y:2};nx={s:SH[7],k:3};lean=tilt=.07;T=1}
