@@ -1,0 +1,1 @@
+()=>{mute=1;start(0);lv=3;build(3);const o=things.find(o=>o.t==1&&o.x>400),c=things.find(t=>t.t==5);P.x=o.x+30;P.y=o.y-62;P.vy=-150;P.vx=120;P.g=0;P.inv=-1;P.a=.3;squish=-.2;cam=[P.x+20,P.y+34];T=2.2}

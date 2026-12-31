@@ -15,6 +15,7 @@ Tek lokmalık oyunlar. Her oyun zip hâliyle en çok 13 KB (13.312 bayt), bedava
 | Kırıntı / Crumbs | `games/kirinti/kirinti.zip` | `/kirinti/` |
 | Kâğıt Uçak / Paper Planes | `games/kagit-ucak/kagit-ucak.zip` | `/kagit-ucak/` |
 | İstif / Stow | `games/istif/istif.zip` | `/istif/` |
+| Leblebi / Chickpea | `games/leblebi/leblebi.zip` | `/leblebi/` |
 
 ## Çalıştırma
 

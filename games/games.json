@@ -161,5 +161,23 @@
     ],
     "published": "2026-12-31",
     "color": "#f0b45a"
+  },
+  {
+    "slug": "leblebi",
+    "names": {
+      "tr": "Leblebi",
+      "default": "Chickpea"
+    },
+    "zip": "leblebi.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Platformer"
+    ],
+    "published": "2026-12-31",
+    "color": "#f7a072"
   }
 ]
