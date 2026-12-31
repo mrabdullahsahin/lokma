@@ -1,0 +1,19 @@
+{
+  "name": "lokma",
+  "private": true,
+  "type": "module",
+  "description": "Tek lokmalık oyunlar: one-bite browser games, 13 KB or less.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs && node tools/serve.mjs",
+    "pack": "node tools/pack.mjs",
+    "og": "python3 tools/og.py"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "advzip-bin": "^2.0.0",
+    "fflate": "^0.8.2",
+    "roadroller": "^2.1.0",
+    "terser": "^5.30.0"
+  }
+}

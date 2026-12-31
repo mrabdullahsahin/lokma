@@ -1,0 +1,11 @@
+[
+  {
+    "slug": "hat-13",
+    "names": { "tr": "Hat 13", "default": "Line 13" },
+    "zip": "hat13.zip",
+    "maps": 8,
+    "languages": ["TR", "EN"],
+    "genre": ["Arcade", "Puzzle"],
+    "published": "2026-12-31"
+  }
+]
