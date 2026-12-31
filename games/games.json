@@ -215,5 +215,23 @@
     ],
     "published": "2026-12-31",
     "color": "#6d1119"
+  },
+  {
+    "slug": "cambaz",
+    "names": {
+      "tr": "Cambaz",
+      "default": "Big Top"
+    },
+    "zip": "cambaz.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Rhythm",
+      "Arcade"
+    ],
+    "published": "2026-12-31",
+    "color": "#e8503f"
   }
 ]
