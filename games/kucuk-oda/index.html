@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Küçük Oda</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#5b4b8a;--fg:#fff;--pb:#ffe9d6;--pf:#33264f;--ac:#ef6a5a;--at:#33120d;--f:"Avenir Next","Century Gothic","Segoe UI",sans-serif}
+/*KITCSS*/
+#pn{border-radius:14px 44px}#hh{font-size:15px}
+@media(min-aspect-ratio:1/1){#pn{margin-right:5%}}
+</style>
+</head>
+<body>
+<script>
+const ID='kucuk-oda',TX={tr:{
+ t:'Küçük Oda',p:'Boş bir oda, on sekiz eşya, on küçük dilek. İstersen dilekleri dinle, istersen canın nasıl isterse öyle döşe.',
+ r:['Eşyayı tepsiden odaya sürükle. Küçükler masanın üstüne de konur.','Eşyaya dokun: döndür, boya ya da kaldır.','Üstteki düğmeler duvarı, zemini ve ışığı değiştirir.'],
+ go:'Boş odayla başla',cont:'Odama dön',win:'Oda tamam',wp:'On dileğin onu da yerinde. Burası artık bir ev.',keep:'Odada kal',wish:'dilek',item:'eşya',done:'Dilek tamam!',full:'Oda doldu, birini kaldır.',
+ w:['Uyuyacak bir yatak','Yatağın yanında bir lamba','Masaya bir sandalye','En az üç bitki','Halının üstünde bir kedi','Pencerenin altında bir saksı','Bir masanın üstünde radyo','Duvarda resim ve saat','Kanepenin önünde sehpa','Kitaplık ve iki kitap yığını']
+},en:{
+ t:'Little Room',p:'An empty room, eighteen things to put in it, ten small wishes. Follow the wishes, or furnish it any way you like.',
+ r:['Drag things from the tray into the room. Small ones can sit on a table.','Tap a piece to turn it, paint it or put it away.','The buttons on top change the walls, the floor and the light.'],
+ go:'Start with an empty room',cont:'Back to my room',win:'Room complete',wp:'All ten wishes are in place. This is a home now.',keep:'Stay in the room',wish:'wishes',item:'pieces',done:'Wish granted!',full:'The room is full. Put something away.',
+ w:['A bed to sleep in','A lamp next to the bed','A chair at the desk','At least three plants','A cat on the rug','A pot below the window','A radio on top of a table','A picture and a clock on the wall','A low table by the sofa','A bookcase and two piles of books']
+}};
+/*KIT*/
+// eşya: [en, derinlik, tür (0 yer, 1 halı, 2 küçük, 3 duvar), üst yüzey, kutular]; kutu: x y z en derinlik yükseklik renk (onda bir birim)
+// renk: 0 boya 1 ahşap 2 beyaz 3 koyu 4 yaprak 5 ışık 6 koyu boya; 'o' ile biten: küre (x y z yarıçap renk)
+const IT=`20 30 0 0|0 0 0 20 2 12 1,0 2 0 20 28 3 1,1 2 3 18 27 3 2,0 11 4 20 18 3 0,3 4 6 14 5 2 2
+20 10 0 8|1 1 0 1 1 7 1,18 1 0 1 1 7 1,1 8 0 1 1 7 1,12 1 2 7 8 5 0,18 8 0 1 1 7 1,0 0 7 20 10 1 1
+10 10 0 0|1 1 0 1 1 4 1,8 1 0 1 1 4 1,1 8 0 1 1 4 1,8 8 0 1 1 4 1,1 1 4 8 8 1 0,1 1 5 8 1 7 0
+20 6 0 22|0 0 0 20 1 22 1,0 1 0 1 5 22 1,19 1 0 1 5 22 1,1 1 0 18 5 1 1,1 1 7 18 5 1 1,1 1 14 18 5 1 1,2 1 1 6 4 5 0,9 1 1 4 4 4 3,3 1 8 3 4 5 6,7 1 8 5 4 4 2,13 1 8 3 4 5 0,2 1 15 9 4 4 6,13 1 15 3 4 5 2,0 0 21 20 6 1 1
+22 10 0 0|0 0 0 22 10 3 6,0 0 3 22 3 7 0,0 3 3 3 7 4 0,19 3 3 3 7 4 0,3 3 3 8 7 2 0,11 3 3 8 7 2 0,4 3 5 5 2 4 2
+14 10 0 5|1 1 0 1 1 4 1,12 1 0 1 1 4 1,1 8 0 1 1 4 1,12 8 0 1 1 4 1,0 0 4 14 10 1 0
+30 20 1 0|0 0 0 30 20 0.4 0,2 2 0.4 26 16 0.1 2,4 4 0.5 22 12 0.1 6
+8 8 0 0|2 2 0 4 4 1 3,3.6 3.6 1 0.8 0.8 14 3,1 1 15 6 6 5 5
+8 8 0 0|1 1 0 6 6 5 0,3.7 3.7 5 0.6 0.6 6 1,4 4 12 4.4 4 o,2 5 15 3.4 4 o,6 3 16 3.6 4 o,4 4 19 3 4 o
+4 4 2 0|0.5 0.5 0 3 3 3 0,2 2 4.6 2.2 4 o,1 3 6 1.6 4 o,3 1 6.4 1.7 4 o
+5 3 2 0|0 0 0 5 3 3.6 0,0.6 3 1 1.8 0.1 1.8 3,3 3 1 1.4 0.1 1.8 2,0.3 1 3.6 0.3 0.3 4 3
+4 4 2 0|0 0 0 4 3 1 0,0.4 0.3 1 3.4 3 1 2,0.2 0 2 3.4 3.2 1 6
+4 4 2 0|1.2 1.2 0 1.6 1.6 0.6 3,1.7 1.7 0.6 0.5 0.5 2.4 3,0.6 0.6 3 2.8 2.8 2.4 5
+7 5 2 0|1 1 0 5 3.4 2.4 0,4.6 1.4 1.6 2.4 2.6 2.4 0,5 1.4 4 0.6 0.7 0.9 6,5 3.2 4 0.6 0.7 0.9 6,7 2 2.4 0.05 0.5 0.5 3,7 3.1 2.4 0.05 0.5 0.5 3,0 0.6 0 1.2 3.6 1 6
+14 8 0 8|0 0 0 14 8 1 3,0 0 1 14 8 1 1,0.6 0.6 2 12.8 6.8 6 5,2 2 2 1 1 3 4,9 3 2 1 1 4 4,5 4 4 1.6 0.5 1 0,0 0 8 14 8 0.6 3
+14 1 3 0|0 0 0 14 0.6 16 2,1 0.6 1 5.6 0.2 14 5,7.4 0.6 1 5.6 0.2 14 5,0 0 -1 14 1.6 1 2
+10 1 3 0|0 0 0 10 0.5 8 1,1 0.5 1 8 0.2 6 0,2 0.7 1.4 3.4 0.1 2.4 6,6 0.7 4 1.6 0.1 1.6 2
+6 1 3 0|0 0 0 6 0.6 6 0,0.7 0.6 0.7 4.6 0.2 4.6 2,2.8 0.8 2.8 0.4 0.1 2 3,2.8 0.8 2.8 1.5 0.1 0.4 3`.split('\n').map(l=>{const[a,b]=l.split('|'),n=a.split(' ').map(Number);return[n[0]/10,n[1]/10,n[2],n[3]/10,b.split(',').map(q=>q.split(' ').map(v=>v=='o'?v:+v/10))]});
+const BED=0,DESK=1,CHAIR=2,CASE=3,SOFA=4,LOW=5,RUG=6,LAMP=7,TREE=8,POT=9,RADIO=10,BOOKS=11,SMALL=12,CAT=13,FISH=14,WIN=15,PIC=16,CLOCK=17;
+const PAL=['#ef6a5a','#f3b340','#58a98f','#4f86c6','#b06bb0','#e98fb0','#8b9a46','#6d7690'],WALL=['#f6c7a6','#a9d3c5','#c9b8e8','#f4dc8e','#8fb7dd','#e9a6b2'],FLOOR=['#b9794a','#d8b98a','#7c5a46','#8c97a8','#c98f8f'];
+const N=8,C=22,Z=21;
+let R,room,drag,sel,dirty=1,wished,t0,tx,ty,cols,cell,cx,cy,fx=[],off=0;
+self.resize=(w,h)=>{
+  if(h>w){W=372;H=clamp(372*h/w,560,680);cx=186;cy=150;cols=6;cell=59;tx=9;ty=H-190}else{W=640;H=344;cx=200;cy=136;cols=3;cell=54;tx=452;ty=12}dirty=1;
+};
+const P=(x,y,z)=>[cx+(x-y)*C,cy+(x+y)*C/2-z*Z];
+const save=()=>store(ID,JSON.stringify({R,room,wished}));
+self.attract=()=>{
+  const s=store(ID);self.MODES=s?[[()=>X.cont,1],[()=>X.go,0]]:[[()=>X.go,0]];
+  room={w:1,f:0,n:0};wished=[];sel=-1;drag=0;R=[[0,0,.2,0,0,3],[6,3,3,0,0,0],[8,7,.1,0,0,1],[5,3.7,3.6,0,0,1],[13,4.4,5.2,0,0,1],[15,3.6,0,1.5,0,0],[4,4.1,6.6,0,2,2],[7,2.3,.1,0,0,0],[16,0,1.4,1.7,1,0]].map(a=>({k:a[0],x:a[1],y:a[2],z:a[3],r:a[4],c:a[5]}));dirty=1;
+};
+function begin(m){R=[];room={w:0,f:0,n:0};wished=[];if(m)try{({R,room,wished}=JSON.parse(store(ID)))}catch(e){}sel=-1;drag=0;dirty=1;fx=[]}
+const dim=o=>{const[a,b]=IT[o.k];return o.r%2?[b,a]:[a,b]};
+// kutuları döndür
+const boxes=o=>{const[w,d,,,B]=IT[o.k];return B.map(b=>{
+  let[x,y,z,a,q,h,c]=b;if(b.length==6){[x,y,z,a,c]=b;q=a;h=a}
+  const ball=b.length==6;let X_=x,Y=y,A=a,Q=q;
+  for(let i=0;i<o.r;i++){const dd=i%2?w:d;ball?[X_,Y]=[dd-Y,X_]:[X_,Y,A,Q]=[dd-Y-Q,X_,Q,A]}
+  return{x:o.x+X_,y:o.y+Y,z:o.z+z,a:A,q:Q,h,c:round(c*10),ball}})};
+// ressam sırası: önce arkadaki
+const before=(a,b)=>a.x+a.a<=b.x+.01?1:b.x+b.a<=a.x+.01?-1:a.y+a.q<=b.y+.01?1:b.y+b.q<=a.y+.01?-1:a.z+a.h<=b.z+.01?1:b.z+b.h<=a.z+.01?-1:0;
+const order=L=>{const o=[],s=new Set,v=a=>{if(s.has(a))return;s.add(a);for(const b of L)if(b!=a&&before(b,a)>0&&before(a,b)<=0)v(b);o.push(a)};L.sort((a,b)=>a.x+a.y+a.z-b.x-b.y-b.z).forEach(v);return o};
+const shade=(c,k)=>{const v=parseInt(c.slice(1),16),f=i=>clamp(round((v>>i&255)*k),0,255);return'#'+(1<<24|f(16)<<16|f(8)<<8|f(0)).toString(16).slice(1)};
+const paintOf=(c,o)=>c==0?PAL[o.c]:c==1?'#a8683a':c==2?'#fbf4e8':c==3?'#3b3350':c==4?'#4e9b57':c==5?(o.k==FISH?'#7fd0e8':o.k==WIN?(room.n?'#2c3566':'#a8dcf5'):room.n?'#fff0a8':'#fff3cf'):shade(PAL[o.c],.72);
+function cube(b,o,k=1){
+  const c=paintOf(b.c,o),glow=b.c==5&&room.n&&o.k!=WIN?1:k,p=(x,y,z)=>P(b.x+x*b.a,b.y+y*b.q,b.z+z*b.h);
+  if(b.ball){const[x,y]=P(b.x,b.y,b.z),r=b.a*C;disc(x,y,r,shade(c,.78*k));disc(x-r*.18,y-r*.2,r*.76,shade(c,1*k));disc(x-r*.35,y-r*.4,r*.3,shade(c,1.25*k));return}
+  const s=.6,f=(q,m)=>{poly(q,shade(c,m*glow));poly([...q,q[0],q[1]],shade(c,m*glow),s)};
+  f([...p(0,1,0),...p(1,1,0),...p(1,1,1),...p(0,1,1)],.86);f([...p(1,0,0),...p(1,1,0),...p(1,1,1),...p(1,0,1)],.7);f([...p(0,0,1),...p(1,0,1),...p(1,1,1),...p(0,1,1)],1.06);
+}
+const drawItem=(o,k)=>{for(const b of order(boxes(o)))cube(b,o,k)};
+const hitR=(a,b,m=0)=>{const[w,d]=dim(a),[p,q]=dim(b);return a.x<b.x+p-m&&b.x<a.x+w-m&&a.y<b.y+q-m&&b.y<a.y+d-m};
+const ty_=k=>IT[k][2];
+// yerleştir: sınır, üst üste binme, masa üstü
+function settle(o){
+  const[w,d]=dim(o);
+  if(ty_(o.k)==3){const u=o.r?d:w;if(o.r){o.x=0;o.y=clamp(o.y,.1,N-u-.1)}else{o.y=0;o.x=clamp(o.x,.1,N-u-.1)}o.z=clamp(o.z,.9,4.1-(o.k==WIN?1.6:o.k==PIC?.8:.6));return R.every(b=>b==o||ty_(b.k)!=3||b.r!=o.r||!(o.r?abs(b.y+dim(b)[1]/2-o.y-u/2)<(dim(b)[1]+u)/2:abs(b.x+dim(b)[0]/2-o.x-u/2)<(dim(b)[0]+u)/2))}
+  o.x=clamp(o.x,0,N-w);o.y=clamp(o.y,0,N-d);o.z=0;
+  let ok=1,top=0;
+  for(const b of R)if(b!=o&&ty_(b.k)!=3&&hitR(o,b,.05)){
+    if(ty_(o.k)==1){if(ty_(b.k)==1)ok=0;continue}if(ty_(b.k)==1){top=max(top,.05);continue}
+    if(ty_(o.k)==2&&IT[b.k][3]&&b.z<.1){top=max(top,IT[b.k][3])}else if(ty_(o.k)==2&&b.z>.1&&ty_(b.k)==2)ok=0;else ok=0;
+  }
+  o.z=top;return ok;
+}
+const toFloor=(x,y)=>{const a=(x-cx)/C,b=(y-cy)/(C/2);return[(a+b)/2,(b-a)/2]};
+const btns=()=>[[cx-46,W<400?22:H-26,0],[cx,W<400?22:H-26,1],[cx+46,W<400?22:H-26,2]];
+const tools=()=>{const o=R[sel];if(!o)return[];const[w,d]=dim(o),[x,y]=P(o.x+w/2,o.y+d/2,o.z);const a=clamp(x,50,W<400?W-50:tx-50),b=min(y+44,W<400?ty-26:H-60);return[[a-40,b,3],[a,b,4],[a+40,b,5]]};
+let grab;
+self.down=(x,y)=>{
+  for(const[a,b,k]of[...tools(),...btns()])if(hypot(x-a,y-b)<20){act(k);return}
+  const i=floor((x-tx)/cell)+cols*floor((y-ty)/cell);
+  if(x>tx&&x<tx+cols*cell&&y>ty&&i>=0&&i<18){
+    if(R.length>=40){say(X.full);return}
+    drag={o:{k:i,x:0,y:0,z:0,r:0,c:floor(rnd(8))},dx:0,dy:0,isNew:1,sx:x,sy:y,ok:0,out:1};sel=-1;dirty=1;tone(7,.07,.1,'triangle');return}
+  // en öndeki eşyayı bul
+  const L=sorted().reverse();
+  for(const o of L){let h=0;for(const b of boxes(o)){const[a,c]=P(b.x,b.y+b.q,b.z),[e]=P(b.x+b.a,b.y,b.z),[,f]=P(b.x+b.a,b.y+b.q,b.z),[,q]=P(b.x,b.y,b.z+b.h);if(b.ball?hypot(x-P(b.x,b.y,b.z)[0],y-P(b.x,b.y,b.z)[1])<b.a*C:x>a-1&&x<e+1&&y>q&&y<f&&(o.k!=RUG||inRug(o,x,y)))h=1}
+    if(h){const[a,c]=ty_(o.k)==3?wallAt(x,y):toFloor(x,y+o.z*Z);grab={...o};drag={o,dx:o.x-a,dy:o.y-c,dz:ty_(o.k)==3?o.z-wallZ(x,y):0,sx:x,sy:y,ok:1,moved:0};return}}
+  sel=-1;dirty=1;
+};
+const inRug=(o,x,y)=>{const[a,b]=toFloor(x,y),[w,d]=dim(o);return a>o.x&&a<o.x+w&&b>o.y&&b<o.y+d};
+const wallAt=(x,y)=>x>cx?[(x-cx)/C,0]:[0,(cx-x)/C],wallZ=(x,y)=>(cy+abs(x-cx)/2-y)/Z;
+const snap=v=>round(v*4)/4;
+self.move=(x,y)=>{
+  if(!drag)return;const o=drag.o;if(!drag.moved&&hypot(x-drag.sx,y-drag.sy)<5)return;
+  if(!drag.moved){drag.moved=1;sel=-1;if(drag.isNew)R.push(o)}
+  const inT=x>tx-6&&y>ty-6;drag.out=inT;
+  if(ty_(o.k)==3){const s=x>cx?0:1;if(o.r!=s){o.r=s;drag.dx=drag.dy=0;}const[a,b]=wallAt(x,y),[w,d]=dim(o);o.x=snap(a+(drag.isNew&&!s?-w/2:drag.dx));o.y=snap(b+(drag.isNew&&s?-d/2:drag.dy));o.z=snap(wallZ(x,y)+(drag.isNew?-.6:drag.dz))}
+  else{const[a,b]=toFloor(x,y+(drag.isNew?0:grab.z*Z)),[w,d]=dim(o);o.x=snap(a+(drag.isNew?-w/2:drag.dx));o.y=snap(b+(drag.isNew?-d/2:drag.dy))}
+  drag.ok=settle(o);dirty=1;
+};
+self.up=()=>{
+  if(!drag)return;const o=drag.o,d=drag;drag=0;dirty=1;
+  if(!d.moved){if(d.isNew){R.push(o);o.r=ty_(o.k)==3?0:0;o.z=ty_(o.k)==3?1.6:0;let ok=0;for(let j=0;j<=N*4&&!ok;j++)for(let i=0;i<=N*4&&!ok;i++){o.x=(i*3%33)/4;o.y=(j*3%33)/4;const X_=o.x,Y=o.y;ok=settle(o)&&(ty_(o.k)==3||o.z<.1&&o.x==X_&&o.y==Y)}if(!ok){R.pop();say(X.full);return}sel=R.indexOf(o)}else sel=R.indexOf(o);tone(4,.07,.1,'triangle')}
+  else if(d.out){R.splice(R.indexOf(o),1);noise(.1,.15,900)}
+  else if(!d.ok){if(d.isNew)R.splice(R.indexOf(o),1);else Object.assign(o,grab);tone(-12,.1,.15,'triangle')}
+  else{noise(.25,.09,260);tone(-5,.06,.1,'sine')}
+  resettle();check();save();
+};
+// taşınan masanın üstündekiler yere iner
+const resettle=()=>{for(const o of R)if(ty_(o.k)==2||ty_(o.k)==0)settle(o)};
+function act(k){
+  const o=R[sel];dirty=1;tone(k+2,.07,.12,'triangle');
+  if(k==0)room.w=(room.w+1)%6;else if(k==1)room.f=(room.f+1)%5;else if(k==2)room.n^=1;
+  else if(o){if(k==3&&ty_(o.k)!=3){const b={...o},[w,d]=dim(o);for(let i=1;i<4;i++){o.r=(b.r+i)%4;const[p,q]=dim(o);o.x=snap(b.x+(w-p)/2);o.y=snap(b.y+(d-q)/2);if(settle(o))break;Object.assign(o,b)}}
+    if(k==4)o.c=(o.c+1)%8;if(k==5){R.splice(sel,1);sel=-1;noise(.1,.15,900)}resettle();check()}
+  save();
+}
+const mid=o=>{const[w,d]=dim(o);return[o.x+w/2,o.y+d/2]},has=k=>R.filter(o=>o.k==k),nearK=(a,b,m)=>has(a).some(p=>b.some(k=>has(k).some(q=>{const[w,d]=dim(p),[e,f]=dim(q),dx=max(0,p.x-q.x-e,q.x-p.x-w),dy=max(0,p.y-q.y-f,q.y-p.y-d);return hypot(dx,dy)<=m})));
+const WISH=[()=>has(BED).length,()=>nearK(BED,[LAMP,SMALL],1.05),()=>nearK(DESK,[CHAIR],.8),()=>has(TREE).length+has(POT).length>2,()=>has(CAT).some(a=>has(RUG).some(b=>hitR(a,b,.2))),()=>has(WIN).some(w=>[...has(POT),...has(TREE)].some(p=>{const[a,b]=mid(w),[c,d]=mid(p);return w.r?c<1.6&&abs(b-d)<1.3:d<1.6&&abs(a-c)<1.3})),()=>has(RADIO).some(r=>r.z>.3),()=>has(PIC).length&&has(CLOCK).length,()=>nearK(SOFA,[LOW],1.3),()=>has(CASE).length&&has(BOOKS).length>1];
+function check(){
+  if(!live)return;
+  WISH.forEach((f,i)=>{if(!wished.includes(i)&&f()){wished.push(i);say(X.done+' '+X.w[i],2.6);[0,5,9,12].forEach((n,j)=>tone(n+3,.1,.4,'triangle',j*.08));if(wished.length==10){save();setTimeout(()=>live&&over(()=>X.win,()=>X.wp,[[R.length,()=>X.item],['10/10',()=>X.wish]],[[()=>X.keep,()=>start(1)]]),1600)}}});
+}
+function update(){
+  const n=X.w.findIndex((_,i)=>!wished.includes(i));
+  hudSet(`<span>♥ ${wished.length}/10</span><span>${n<0?'':X.w[n]}</span>`);
+  const o=R[sel];if(o&&!drag){const b={...o},m=ty_(o.k)==3;let d=0;if(hit.L){m?(o.r?o.y+=.25:o.x-=.25):o.x-=.25;d=1}if(hit.R){m?(o.r?o.y-=.25:o.x+=.25):o.x+=.25;d=1}if(hit.U){m?o.z+=.25:o.y-=.25;d=1}if(hit.D){m?o.z-=.25:o.y+=.25;d=1}if(d){if(!settle(o))Object.assign(o,b);resettle();check();save();dirty=1}if(hit.A)act(3);if(hit.B)act(4)}
+}
+const sorted=()=>{const L=R.map(o=>{const[w,d]=dim(o);return{o,x:o.x,y:o.y,z:ty_(o.k)==1?-1:o.z,a:w,q:ty_(o.k)==3&&!o.r?.2:d,h:ty_(o.k)==1?.5:ty_(o.k)==3?2:IT[o.k][3]||2.4}});return[...order(L.filter(a=>a.h==.5)),...order(L.filter(a=>a.h!=.5))].map(a=>a.o)};
+const bg=document.createElement('canvas');let sizeK;
+function scene(){
+  const wc=WALL[room.w],k=room.n?.42:1,q=(p,c)=>poly(p.flat(),c);
+  q([P(0,0,0),P(N,0,0),P(N,0,4.2),P(0,0,4.2)],shade(wc,1*k));q([P(0,0,0),P(0,N,0),P(0,N,4.2),P(0,0,4.2)],shade(wc,.87*k));
+  for(let i=1;i<N;i+=2){q([P(i,0,.35),P(i+1,0,.35),P(i+1,0,4.2),P(i,0,4.2)],shade(wc,1.05*k));q([P(0,i,.35),P(0,i+1,.35),P(0,i+1,4.2),P(0,i,4.2)],shade(wc,.91*k))}
+  q([P(0,0,4.2),P(N,0,4.2),P(N,-.2,4.3),P(-.2,-.2,4.3)],shade(wc,1.2*k));q([P(0,0,4.2),P(0,N,4.2),P(-.2,N,4.3),P(-.2,-.2,4.3)],shade(wc,1.12*k));
+  for(let i=0;i<N;i++)for(let j=0;j<4;j++)q([P(j*2,i,0),P(j*2+2,i,0),P(j*2+2,i+1,0),P(j*2,i+1,0)],shade(FLOOR[room.f],(.94+(i*3+j*5)%4*.035)*k));
+  q([P(0,N,0),P(N,N,0),P(N,N,-.4),P(0,N,-.4)],shade(FLOOR[room.f],.62*k));q([P(N,0,0),P(N,N,0),P(N,N,-.4),P(N,0,-.4)],shade(FLOOR[room.f],.5*k));
+  q([P(0,.0,.35),P(N,0,.35),P(N,0,0),P(0,0,0)],shade('#fbf4e8',.98*k));q([P(0,0,.35),P(0,N,.35),P(0,N,0),P(0,0,0)],shade('#fbf4e8',.84*k));
+  const glow=(o,z,r,c)=>{const[a,b]=mid(o),[x,y]=P(a,b,o.z+z),G=g.createRadialGradient(x,y,2,x,y,r);G.addColorStop(0,c);G.addColorStop(1,c.slice(0,7)+'00');g.fillStyle=G;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+  if(!room.n)for(const o of has(WIN)){const e=o.r?P(.1,o.y,0):0;q(o.r?[P(1,o.y+.1,0),P(1,o.y+1.3,0),P(4,o.y+2.2,0),P(4,o.y+1,0)]:[P(o.x+.1,1,0),P(o.x+1.3,1,0),P(o.x+2.2,4,0),P(o.x+1,4,0)],'#fff6cf44')}
+  for(const o of sorted()){const bad=drag&&drag.o==o&&drag.moved&&(!drag.ok||drag.out),[w,d]=dim(o);
+    if(ty_(o.k)!=3&&ty_(o.k)!=1)q([P(o.x-.05,o.y-.05,o.z),P(o.x+w+.15,o.y-.05,o.z),P(o.x+w+.15,o.y+d+.15,o.z),P(o.x-.05,o.y+d+.15,o.z)],'#0000001c');
+    if(bad)g.globalAlpha=.4;drawItem(o,k*(room.n?1.15:1));g.globalAlpha=1;
+    if(R[sel]==o||drag&&drag.o==o&&drag.moved){if(ty_(o.k)!=3)poly([P(o.x,o.y,o.z),P(o.x+w,o.y,o.z),P(o.x+w,o.y+d,o.z),P(o.x,o.y+d,o.z),P(o.x,o.y,o.z)].flat(),bad?'#ff4d3d':'#fff',2)}}
+  if(room.n){g.globalCompositeOperation='lighter';for(const o of[...has(LAMP),...has(SMALL)])glow(o,o.k==LAMP?1.7:.4,o.k==LAMP?105:62,'#ffb84a66');for(const o of has(FISH))glow(o,.5,60,'#4ab8ff55');g.globalCompositeOperation='source-over'}
+}
+function draw(){
+  const s=D*S+'|'+cv.width+cv.height;if(dirty||sizeK!=s){sizeK=s;dirty=0;bg.width=cv.width;bg.height=cv.height;const G=bg.getContext('2d');
+    // aynı çizim yardımcıları g ile çalıştığı için sahne ana tuvale çizilip kopyalanır
+    rect(x0,y0,x1-x0,y1-y0,room.n?'#2b2450':'#5b4b8a');for(let i=0;i<14;i++)disc(lerp(x0,x1,i*.618%1),lerp(y0,y1,i*.377%1),room.n?1.4:26+i*4,room.n?'#fff8':'#665597');
+    scene();const w=cols*cell,h=18/cols*cell;box(tx-6,ty-6,w+12,h+12,16,'#ffe9d6');
+    for(let i=0;i<18;i++){const x=tx+(i%cols+.5)*cell,y=ty+(floor(i/cols)+.5)*cell,[a,b,t]=IT[i],o={k:i,x:0,y:0,z:0,r:0,c:i%8},n=room.n,top=max(...boxes(o).map(q=>q.z+q.h));room.n=0;box(x-cell/2+2,y-cell/2+2,cell-4,cell-4,9,'#fbd8bd');g.save();const f=min((cell-12)/((a+b)*C),(cell-12)/((a+b)*C/2+top*Z),1.25);g.translate(x,y);g.scale(f,f);const[px,py]=P(a/2,b/2,top/2);g.translate(-px,-py);drawItem(o,1);g.restore();room.n=n}
+    G.drawImage(cv,0,0)}
+  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(bg,0,0);g.restore();
+  if(!live&&!paused)return;
+  const ring=(x,y,c)=>{disc(x,y+2,17,'#0004');disc(x,y,17,c)};g.lineCap='round';
+  for(const[x,y,k]of btns()){ring(x,y,k==0?WALL[room.w]:k==1?FLOOR[room.f]:room.n?'#ffd76a':'#33264f');g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.arc(x,y,17,0,TAU);g.stroke();
+    if(k==2){if(room.n)disc(x,y,7,'#fff');else{disc(x,y,8,'#fff');disc(x+4,y-3,7,'#33264f')}}else if(k==1){for(const d of[-5,1,7])rect(x-10,y+d-2,20,2,'#0004')}else for(const d of[-7,0,7])rect(x+d-1,y-9,2,18,'#fff9')}
+  if(!drag)for(const[x,y,k]of tools()){ring(x,y,k==5?'#ef6a5a':k==4?PAL[(R[sel].c+1)%8]:'#fff');g.strokeStyle=k==3?'#33264f':'#fff';g.lineWidth=3;g.beginPath();
+    if(k==3){g.arc(x,y,7,-.6,4.2);g.stroke();poly([x+9,y-9,x+9,y+1,x+1,y-4],'#33264f')}else if(k==5){g.moveTo(x-5,y-5);g.lineTo(x+5,y+5);g.moveTo(x+5,y-5);g.lineTo(x-5,y+5);g.stroke()}else{g.arc(x,y,17,0,TAU);g.stroke();disc(x,y,4,'#fff')}}
+}
+boot();
+</script>
+</body>
+</html>

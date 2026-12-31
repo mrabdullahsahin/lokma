@@ -53,5 +53,23 @@
     ],
     "published": "2026-12-31",
     "color": "#24404f"
+  },
+  {
+    "slug": "kucuk-oda",
+    "names": {
+      "tr": "Küçük Oda",
+      "default": "Little Room"
+    },
+    "zip": "kucuk-oda.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Casual",
+      "Simulation"
+    ],
+    "published": "2026-12-31",
+    "color": "#5b4b8a"
   }
 ]
