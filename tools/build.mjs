@@ -12,6 +12,7 @@ const read = f => fs.readFileSync(f, 'utf8');
 const json = f => JSON.parse(read(f));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m);
+const copyFile = (a, b) => fs.writeFileSync(b, fs.readFileSync(a));
 const ld = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
 const T = Object.fromEntries(LANGS.map(l => [l, json(`site/i18n/${l}.json`)]));
@@ -31,11 +32,16 @@ const gname = (g, l) => g.names[l] ?? g.names.default;
 const ogImg = l => `og/${l}.jpg`;
 
 fs.rmSync('dist', { recursive: true, force: true });
-fs.cpSync('site/public', 'dist', { recursive: true });
-for (const d of ['fonts', 'img', 'og']) fs.cpSync(`site/${d}`, `dist/${d}`, { recursive: true });
+const copyDir = (from, to) => {
+  fs.mkdirSync(to, { recursive: true });
+  for (const e of fs.readdirSync(from, { withFileTypes: true }))
+    e.isDirectory() ? copyDir(`${from}/${e.name}`, `${to}/${e.name}`) : fs.writeFileSync(`${to}/${e.name}`, fs.readFileSync(`${from}/${e.name}`));
+};
+copyDir('site/public', 'dist');
+for (const d of ['fonts', 'img', 'og']) copyDir(`site/${d}`, `dist/${d}`);
 const minCss = read('site/styles.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/ ?([{};,]) ?/g, '$1');
 fs.writeFileSync('dist/styles.css', minCss);
-fs.copyFileSync('site/main.js', 'dist/main.js');
+copyFile('site/main.js', 'dist/main.js');
 
 // ---------- parçalar ----------
 const biteBall = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><clipPath id="lk"><path d="M15 1A15 15 0 1 0 31 17H23V13H19V9H15z"/></clipPath><g clip-path="url(#lk)"><path fill="#c4630f" d="M0 0h32v32H0z"/><circle cx="14.500" cy="13.500" r="14.500" fill="#f0a323"/><path fill="none" stroke="#ffe3a3" stroke-width="4" d="M15 1v8h4v4h4v4h8"/><path fill="none" stroke="#ffe7a8" stroke-width="2.400" stroke-linecap="round" d="M5.500 11.500C6.300 9 8 7 10.300 5.800"/></g></svg>`;
@@ -229,7 +235,7 @@ for (const l of LANGS) {
 for (const g of games) {
   const d = `dist/${g.slug}`, url = `${SITE}/${g.slug}/`;
   fs.mkdirSync(d, { recursive: true });
-  fs.copyFileSync(`games/${g.slug}/${g.zip}`, `${d}/${g.zip}`);
+  copyFile(`games/${g.slug}/${g.zip}`, `${d}/${g.zip}`);
   const title = `${g.names.tr} / ${g.names.default}: metro haritası oyunu, metro map game | Lokma`;
   const desc = `Metro haritasını çizen treni sür, açtığın hatların trenlerinden kaç. Drive the train that draws the metro map, then dodge your own network. Free browser game, ${(g.size / 1024).toFixed(1)} KB.`;
   const head = `<title>${esc(title)}</title>
