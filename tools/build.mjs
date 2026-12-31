@@ -1,8 +1,8 @@
 // Bağımlılıksız statik derleyici: node tools/build.mjs  →  dist/
 import fs from 'node:fs';
-import path from 'node:path';
+import { inline } from './inline.mjs';
 
-const SITE = (process.env.SITE_URL ?? 'https://mrabdullahsahin.github.io/lokma').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL ?? 'https://abdullahsahin.org/lokma').replace(/\/$/, '');
 const BASE = new URL(SITE).pathname.replace(/\/$/, '');
 const REPO = 'https://github.com/mrabdullahsahin/lokma';
 const LIMIT = 13 * 1024;
@@ -62,7 +62,7 @@ function gameLd(g, l) {
   const t = T[l];
   return {
     '@type': 'VideoGame', '@id': `${SITE}/${g.slug}/#game`, name: gname(g, l), alternateName: g.names.default === gname(g, l) ? g.names.tr : g.names.default,
-    url: `${SITE}/${g.slug}/`, description: t.special.p, image: `${SITE}/og/${g.slug}.jpg`, genre: g.genre, inLanguage: g.languages.map(x => x.toLowerCase()),
+    url: `${SITE}/${g.slug}/`, description: t.games[g.slug], image: `${SITE}/og/${g.slug}.jpg`, genre: g.genre, inLanguage: g.languages.map(x => x.toLowerCase()),
     gamePlatform: 'Web browser', operatingSystem: 'Any', applicationCategory: 'GameApplication', playMode: 'SinglePlayer', datePublished: g.published,
     fileSize: `${(g.size / 1024).toFixed(1)} KB`, isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
     publisher: { '@id': `${SITE}/#org` },
@@ -184,7 +184,7 @@ ${fonts.map(f => `<link rel="preload" href="${up}fonts/${f}.woff2" as="font" typ
   <div class="wrap">
     <h2>${esc(t.menu.h)}</h2>
     <ul>
-      ${games.map(g => `<li><a href="${up}${g.slug}/?lang=${l === 'tr' ? 'tr' : 'en'}"><strong>${esc(gname(g, l))}</strong><i></i><b>${kb(l, g.size)} ${U}</b><span>${esc(t.menu[g.slug.replace('-', '')])}</span></a></li>`).join('\n      ')}
+      ${games.map(g => `<li><a href="${up}${g.slug}/?lang=${l === 'tr' ? 'tr' : 'en'}"><img src="${up}img/games/${g.slug}.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><strong>${esc(gname(g, l))}</strong><i></i><b>${kb(l, g.size)} ${U}</b><span>${esc(t.games[g.slug])}</span></a></li>`).join('\n      ')}
       <li class="soon"><div><strong>${esc(t.menu.next)}</strong><i></i><b>? ${U}</b><span>${esc(t.menu.nextSub)}</span></div></li>
     </ul>
     <p class="note">${esc(t.menu.free)}</p>
@@ -236,13 +236,13 @@ for (const g of games) {
   const d = `dist/${g.slug}`, url = `${SITE}/${g.slug}/`;
   fs.mkdirSync(d, { recursive: true });
   copyFile(`games/${g.slug}/${g.zip}`, `${d}/${g.zip}`);
-  const title = `${g.names.tr} / ${g.names.default}: metro haritası oyunu, metro map game | Lokma`;
-  const desc = `Metro haritasını çizen treni sür, açtığın hatların trenlerinden kaç. Drive the train that draws the metro map, then dodge your own network. Free browser game, ${(g.size / 1024).toFixed(1)} KB.`;
+  const desc = `${T.tr.games[g.slug]} ${T.en.games[g.slug]} ${(g.size / 1024).toFixed(1)} KB.`;
+  const title = `${g.names.tr} / ${g.names.default} | Lokma`;
   const head = `<title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#d3202c">
+<meta name="theme-color" content="${g.color}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lokma">
 <meta property="og:title" content="${esc(g.names.tr + ' / ' + g.names.default)}">
@@ -255,10 +255,10 @@ for (const g of games) {
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script type="application/ld+json">${ld({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Lokma', url: `${SITE}/` }, gameLd(g, 'en'), { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Lokma', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: `${g.names.tr} / ${g.names.default}`, item: url }] }] })}</script>
-<script>{const l=new URLSearchParams(location.search).get('lang');if(l=='tr'||l=='en')try{localStorage.h13l=l}catch(e){}
+<script>{const l=new URLSearchParams(location.search).get('lang');if(l=='tr'||l=='en')try{localStorage.h13l=localStorage['lokma.lang']=l}catch(e){}
 LOKMA='<a href="../'+(l=='en'?'en/':'')+'">Lokma</a>';
 if(location.hash=='#demo')document.write('<meta name="robots" content="noindex"><style>#pn,#leg,#msg{display:none!important}canvas{pointer-events:none}</style>')}</script>`;
-  const src = read(`games/${g.slug}/index.html`).replace(/<title>.*?<\/title>/, () => head)
+  const src = inline(`games/${g.slug}/index.html`).replace(/<title>.*?<\/title>/, () => head)
     .replace('</body>', `<noscript><h1>${esc(g.names.tr + ' / ' + g.names.default)}</h1><p>${esc(desc)}</p><p>JavaScript gerekli / JavaScript required. <a href="../">Lokma</a></p></noscript>\n</body>`);
   fs.writeFileSync(`${d}/index.html`, src);
 }
@@ -300,7 +300,7 @@ Lokma is a small collection of free browser games. Every game ships as a zip of 
 
 ## Games
 
-${games.map(g => `- [${g.names.default} (Turkish: ${g.names.tr})](${SITE}/${g.slug}/): ${E.special.p} ${(g.size / 1024).toFixed(1)} KB zipped, ${g.maps} maps, playable in ${g.languages.join(' and ')}, with touch, mouse or keyboard.`).join('\n')}
+${games.map(g => `- [${g.names.default} (Turkish: ${g.names.tr})](${SITE}/${g.slug}/): ${E.games[g.slug]} ${(g.size / 1024).toFixed(1)} KB zipped, playable in ${g.languages.join(' and ')}, with touch, mouse or keyboard.`).join('\n')}
 
 ## Pages
 

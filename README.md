@@ -2,11 +2,12 @@
 
 Tek lokmalık oyunlar. Her oyun zip hâliyle en çok 13 KB (13.312 bayt), bedava, reklamsız, üyeliksiz ve çerezsiz.
 
-**Site:** https://mrabdullahsahin.github.io/lokma/
+**Site:** https://abdullahsahin.org/lokma/
 
 | Oyun | Paket | Adres |
 |---|---|---|
 | Hat 13 / Line 13 | `games/hat-13/hat13.zip` | `/hat-13/` |
+| Avuç Bahçe / Pocket Garden | `games/avuc-bahce/avuc-bahce.zip` | `/avuc-bahce/` |
 
 ## Çalıştırma
 

@@ -1,22 +1,107 @@
-{"name":"English","dir":"ltr","og":"en_US",
-"title":"Lokma: free one-bite browser games, 13 KB each",
-"desc":"Every game on Lokma is 13 KB or less. It opens in your browser and it is free: no download, no sign-up, no ads, no cookies. First bite: Line 13, set on a metro map.",
-"h1":["One-bite","games"],
-"sub":"Every game is 13 KB or less. Click, play, get back to work. No ads, no sign-up, and the only cookies are at the bakery.",
-"play":"Play Line 13","playShort":"Play","seeMenu":"See the menu",
-"nav":{"menu":"Menu","bytes":"Plate of bytes","faq":"Questions","lang":"Language","skip":"Skip to content"},
-"plate":{"hint":"1 bite = 1 KB. Go on, take a byte.","left":"{n} KB left on the plate.","done":"Afiyet olsun","doneSub":"That's Turkish for “enjoy”. You ate 13 KB, and no game here is bigger.","again":"Another plate","ball":"Lokma {i}, take a bite","label":"A plate of 13 lokma"},
-"special":{"h":"Today's special: Line 13","p":"You drive the train that draws the metro map. Every line you open gets a train of its own, and then you have to dodge it. Istanbul, London, Tokyo or the whole world: open 13 lines and the plate is yours.","demo":"Metro lines running by themselves on the world map of Line 13","zip":"Takeaway (.zip, {kb} KB)"},
-"label":{"h":"Nutrition facts","serving":"1 serving = 1 game","size":"Size","limit":"Upper limit","ads":"Ads","cookies":"Cookies","signup":"Sign-up","maps":"Maps","lang":"Game language","none":"0 g","ing":"Ingredients: JavaScript, canvas, a pinch of stubbornness. May contain traces of train."},
-"menu":{"h":"The menu. Prices in kilobytes.","free":"Your money is no good here. We count kilobytes.","hat13":"Metro map, reflexes and routing","next":"The next bite","nextSub":"Still in the fryer. We don't serve them raw.","soon":"Frying"},
-"bytes":{"h":"This is the whole game","p":"Each of Line 13's {size} bytes is one dot. The bigger the byte, the bigger the dot. The {free} empty rings at the end are what's left before 13 KB.","hint":"Move over the dots to bite the bytes.","read":"Byte {i}: {hex}","cmp":"The share image for this page weighs {og} KB. The game is {x} times smaller than its own poster."},
-"faq":{"h":"Short questions, small bites","items":[
-["What does Lokma mean?","It's Turkish for a bite, and also a dessert: dough balls fried golden and dropped in syrup. In Turkey they are often handed out free on the street as a good deed. These games are small, warm and free too."],
-["Why 13 KB?","The idea comes from js13kGames, the yearly contest for web games that fit in 13 KB. With a limit that small, only the fun part makes it in."],
-["Is it really free?","Yes. No payments, no ads, no account. Consider it a good deed."],
-["Does it work on a phone?","Yes. Finger, mouse and keyboard all work. There is nothing to install."],
-["Do you collect data about me?","No. There are no cookies and no analytics. Your best score stays in your own browser. The site is hosted on GitHub Pages, which keeps its own server logs."],
-["When is the next game?","When it's cooked. You can watch the pot on GitHub."]]},
-"close":{"h":"One more bite?","p":"Line 13 would have loaded before this page did."},
-"foot":{"src":"Source code on GitHub","js13k":"A nod to js13kGames","credit":"Game map data: © OpenStreetMap, GeoNames, Natural Earth, 4TU. The lokma were fried in code."},
-"suggest":"This page is also available in English."}
+{
+ "name": "English",
+ "dir": "ltr",
+ "og": "en_US",
+ "title": "Lokma: free one-bite browser games, 13 KB each",
+ "desc": "Every game on Lokma is 13 KB or less. It opens in your browser and it is free: no download, no sign-up, no ads, no cookies. First bite: Line 13, set on a metro map.",
+ "h1": [
+  "One-bite",
+  "games"
+ ],
+ "sub": "Every game is 13 KB or less. Click, play, get back to work. No ads, no sign-up, and the only cookies are at the bakery.",
+ "play": "Play Line 13",
+ "playShort": "Play",
+ "seeMenu": "See the menu",
+ "nav": {
+  "menu": "Menu",
+  "bytes": "Plate of bytes",
+  "faq": "Questions",
+  "lang": "Language",
+  "skip": "Skip to content"
+ },
+ "plate": {
+  "hint": "1 bite = 1 KB. Go on, take a byte.",
+  "left": "{n} KB left on the plate.",
+  "done": "Afiyet olsun",
+  "doneSub": "That's Turkish for “enjoy”. You ate 13 KB, and no game here is bigger.",
+  "again": "Another plate",
+  "ball": "Lokma {i}, take a bite",
+  "label": "A plate of 13 lokma"
+ },
+ "special": {
+  "h": "Today's special: Line 13",
+  "p": "You drive the train that draws the metro map. Every line you open gets a train of its own, and then you have to dodge it. Istanbul, London, Tokyo or the whole world: open 13 lines and the plate is yours.",
+  "demo": "Metro lines running by themselves on the world map of Line 13",
+  "zip": "Takeaway (.zip, {kb} KB)"
+ },
+ "label": {
+  "h": "Nutrition facts",
+  "serving": "1 serving = 1 game",
+  "size": "Size",
+  "limit": "Upper limit",
+  "ads": "Ads",
+  "cookies": "Cookies",
+  "signup": "Sign-up",
+  "maps": "Maps",
+  "lang": "Game language",
+  "none": "0 g",
+  "ing": "Ingredients: JavaScript, canvas, a pinch of stubbornness. May contain traces of train."
+ },
+ "menu": {
+  "h": "The menu. Prices in kilobytes.",
+  "free": "Your money is no good here. We count kilobytes.",
+  "next": "The next bite",
+  "nextSub": "Still in the fryer. We don't serve them raw.",
+  "soon": "Frying"
+ },
+ "bytes": {
+  "h": "This is the whole game",
+  "p": "Each of Line 13's {size} bytes is one dot. The bigger the byte, the bigger the dot. The {free} empty rings at the end are what's left before 13 KB.",
+  "hint": "Move over the dots to bite the bytes.",
+  "read": "Byte {i}: {hex}",
+  "cmp": "The share image for this page weighs {og} KB. The game is {x} times smaller than its own poster."
+ },
+ "faq": {
+  "h": "Short questions, small bites",
+  "items": [
+   [
+    "What does Lokma mean?",
+    "It's Turkish for a bite, and also a dessert: dough balls fried golden and dropped in syrup. In Turkey they are often handed out free on the street as a good deed. These games are small, warm and free too."
+   ],
+   [
+    "Why 13 KB?",
+    "The idea comes from js13kGames, the yearly contest for web games that fit in 13 KB. With a limit that small, only the fun part makes it in."
+   ],
+   [
+    "Is it really free?",
+    "Yes. No payments, no ads, no account. Consider it a good deed."
+   ],
+   [
+    "Does it work on a phone?",
+    "Yes. Finger, mouse and keyboard all work. There is nothing to install."
+   ],
+   [
+    "Do you collect data about me?",
+    "No. There are no cookies and no analytics. Your best score stays in your own browser. The site is hosted on GitHub Pages, which keeps its own server logs."
+   ],
+   [
+    "When is the next game?",
+    "When it's cooked. You can watch the pot on GitHub."
+   ]
+  ]
+ },
+ "close": {
+  "h": "One more bite?",
+  "p": "Line 13 would have loaded before this page did."
+ },
+ "foot": {
+  "src": "Source code on GitHub",
+  "js13k": "A nod to js13kGames",
+  "credit": "Game map data: © OpenStreetMap, GeoNames, Natural Earth, 4TU. The lokma were fried in code."
+ },
+ "suggest": "This page is also available in English.",
+ "games": {
+  "hat-13": "Drive the train that draws the metro map, then dodge your own network.",
+  "avuc-bahce": "Plant, water, and let neighbouring blooms cross into new kinds. Find all 24."
+ }
+}

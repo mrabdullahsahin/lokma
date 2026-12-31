@@ -1,22 +1,108 @@
-{"name":"Türkçe","dir":"ltr","og":"tr_TR",
-"title":"Lokma: tek lokmalık, 13 KB'lık bedava tarayıcı oyunları",
-"desc":"Lokma'daki her oyun en çok 13 KB. Tarayıcıda açılır, bedava oynanır. İndirme, üyelik, reklam ve çerez yok. İlk lokma: metro haritasında geçen Hat 13.",
-"h1":["Tek","lokmalık","oyunlar"],
-"sub":"Her oyun en çok 13 KB. Tıkla, oyna, işine dön. Menüde reklam, üyelik ve çerez yok.",
-"play":"Hat 13'ü oyna","playShort":"Oyna","seeMenu":"Menüye bak",
-"nav":{"menu":"Menü","bytes":"Bayt tabağı","faq":"Sorular","lang":"Dil","skip":"İçeriğe geç"},
-"plate":{"hint":"1 lokma = 1 KB. Buyur, ısır.","left":"Tabakta {n} KB kaldı.","done":"Afiyet olsun","doneSub":"13 KB yedin. Bir oyun en fazla bu kadar.","again":"Bir tabak daha","ball":"Lokma {i}, ısır","label":"13 lokmalık tabak"},
-"special":{"h":"Günün lokması: Hat 13","p":"Metro haritasını trenle sen çiziyorsun. Açtığın her hatta bir tren çalışmaya başlıyor, sonra o trenlerden kaçıyorsun. İstanbul, Londra, Tokyo ya da bütün dünya: 13 hat açabilirsen tabak senin.","demo":"Hat 13'ün dünya haritasında kendi kendine çalışan metro hatları","zip":"Paket servis (.zip, {kb} KB)"},
-"label":{"h":"Besin değerleri","serving":"1 porsiyon = 1 oyun","size":"Boyut","limit":"Üst sınır","ads":"Reklam","cookies":"Çerez","signup":"Üyelik","maps":"Harita","lang":"Oyun dili","none":"0 g","ing":"İçindekiler: JavaScript, canvas, bir tutam inat. Eser miktarda tren içerir."},
-"menu":{"h":"Menü. Fiyatlar kilobayt.","free":"Para geçmez, kilobaytla ölçeriz.","hat13":"Metro haritası, refleks ve bulmaca","next":"Sıradaki lokma","nextSub":"Kazanda. Pişmeden servis etmiyoruz.","soon":"Pişiyor"},
-"bytes":{"h":"Oyunun tamamı burada","p":"Hat 13'ün {size} baytının her biri bir nokta. Bayt büyüdükçe nokta da büyüyor. Sondaki {free} boş halka, 13 KB'a kadar kalan pay.","hint":"Noktaların üstünde gez, baytları ısır.","read":"Bayt {i}: {hex}","cmp":"Bu sayfanın paylaşım görseli {og} KB. Yani oyun, kendi afişinden {x} kat küçük."},
-"faq":{"h":"Kısa sorular, küçük lokmalar","items":[
-["Neden Lokma?","Lokma, kızgın yağda kızarıp şerbete atılan bir tatlı. Çoğu zaman sokakta hayrına, bedava dağıtılır. Buradaki oyunlar da küçük, sıcak ve bedava. İngilizcede lokma “bite”, bilgisayarda “byte”. İsim kendini yazdı."],
-["Neden 13 KB?","Fikir, her yıl 13 KB'a sığan web oyunlarının yarıştığı js13kGames'ten geliyor. Sınır küçük olunca oyunda yalnızca eğlenceli kısım kalıyor."],
-["Gerçekten bedava mı?","Evet. Ödeme, reklam ve üyelik yok. Hayrına."],
-["Telefonda oynanır mı?","Evet. Parmak, fare ve klavye çalışır. Yüklemen gereken bir şey yok."],
-["Hakkımda veri topluyor musunuz?","Hayır. Çerez ve analiz aracı yok. En iyi skorun yalnızca kendi tarayıcında durur. Site GitHub Pages'te barınır, GitHub kendi sunucu kayıtlarını tutar."],
-["Yeni oyun ne zaman?","Pişince. Kazanı GitHub'dan izleyebilirsin."]]},
-"close":{"h":"Bir lokma daha?","p":"Hat 13, bu sayfadan önce açılırdı."},
-"foot":{"src":"Kaynak kodu GitHub'da","js13k":"js13kGames'e selam","credit":"Oyun haritası verileri: © OpenStreetMap, GeoNames, Natural Earth, 4TU. Lokmalar kodla kızartıldı."},
-"suggest":"Bu sayfa Türkçe de var."}
+{
+ "name": "Türkçe",
+ "dir": "ltr",
+ "og": "tr_TR",
+ "title": "Lokma: tek lokmalık, 13 KB'lık bedava tarayıcı oyunları",
+ "desc": "Lokma'daki her oyun en çok 13 KB. Tarayıcıda açılır, bedava oynanır. İndirme, üyelik, reklam ve çerez yok. İlk lokma: metro haritasında geçen Hat 13.",
+ "h1": [
+  "Tek",
+  "lokmalık",
+  "oyunlar"
+ ],
+ "sub": "Her oyun en çok 13 KB. Tıkla, oyna, işine dön. Menüde reklam, üyelik ve çerez yok.",
+ "play": "Hat 13'ü oyna",
+ "playShort": "Oyna",
+ "seeMenu": "Menüye bak",
+ "nav": {
+  "menu": "Menü",
+  "bytes": "Bayt tabağı",
+  "faq": "Sorular",
+  "lang": "Dil",
+  "skip": "İçeriğe geç"
+ },
+ "plate": {
+  "hint": "1 lokma = 1 KB. Buyur, ısır.",
+  "left": "Tabakta {n} KB kaldı.",
+  "done": "Afiyet olsun",
+  "doneSub": "13 KB yedin. Bir oyun en fazla bu kadar.",
+  "again": "Bir tabak daha",
+  "ball": "Lokma {i}, ısır",
+  "label": "13 lokmalık tabak"
+ },
+ "special": {
+  "h": "Günün lokması: Hat 13",
+  "p": "Metro haritasını trenle sen çiziyorsun. Açtığın her hatta bir tren çalışmaya başlıyor, sonra o trenlerden kaçıyorsun. İstanbul, Londra, Tokyo ya da bütün dünya: 13 hat açabilirsen tabak senin.",
+  "demo": "Hat 13'ün dünya haritasında kendi kendine çalışan metro hatları",
+  "zip": "Paket servis (.zip, {kb} KB)"
+ },
+ "label": {
+  "h": "Besin değerleri",
+  "serving": "1 porsiyon = 1 oyun",
+  "size": "Boyut",
+  "limit": "Üst sınır",
+  "ads": "Reklam",
+  "cookies": "Çerez",
+  "signup": "Üyelik",
+  "maps": "Harita",
+  "lang": "Oyun dili",
+  "none": "0 g",
+  "ing": "İçindekiler: JavaScript, canvas, bir tutam inat. Eser miktarda tren içerir."
+ },
+ "menu": {
+  "h": "Menü. Fiyatlar kilobayt.",
+  "free": "Para geçmez, kilobaytla ölçeriz.",
+  "next": "Sıradaki lokma",
+  "nextSub": "Kazanda. Pişmeden servis etmiyoruz.",
+  "soon": "Pişiyor"
+ },
+ "bytes": {
+  "h": "Oyunun tamamı burada",
+  "p": "Hat 13'ün {size} baytının her biri bir nokta. Bayt büyüdükçe nokta da büyüyor. Sondaki {free} boş halka, 13 KB'a kadar kalan pay.",
+  "hint": "Noktaların üstünde gez, baytları ısır.",
+  "read": "Bayt {i}: {hex}",
+  "cmp": "Bu sayfanın paylaşım görseli {og} KB. Yani oyun, kendi afişinden {x} kat küçük."
+ },
+ "faq": {
+  "h": "Kısa sorular, küçük lokmalar",
+  "items": [
+   [
+    "Neden Lokma?",
+    "Lokma, kızgın yağda kızarıp şerbete atılan bir tatlı. Çoğu zaman sokakta hayrına, bedava dağıtılır. Buradaki oyunlar da küçük, sıcak ve bedava. İngilizcede lokma “bite”, bilgisayarda “byte”. İsim kendini yazdı."
+   ],
+   [
+    "Neden 13 KB?",
+    "Fikir, her yıl 13 KB'a sığan web oyunlarının yarıştığı js13kGames'ten geliyor. Sınır küçük olunca oyunda yalnızca eğlenceli kısım kalıyor."
+   ],
+   [
+    "Gerçekten bedava mı?",
+    "Evet. Ödeme, reklam ve üyelik yok. Hayrına."
+   ],
+   [
+    "Telefonda oynanır mı?",
+    "Evet. Parmak, fare ve klavye çalışır. Yüklemen gereken bir şey yok."
+   ],
+   [
+    "Hakkımda veri topluyor musunuz?",
+    "Hayır. Çerez ve analiz aracı yok. En iyi skorun yalnızca kendi tarayıcında durur. Site GitHub Pages'te barınır, GitHub kendi sunucu kayıtlarını tutar."
+   ],
+   [
+    "Yeni oyun ne zaman?",
+    "Pişince. Kazanı GitHub'dan izleyebilirsin."
+   ]
+  ]
+ },
+ "close": {
+  "h": "Bir lokma daha?",
+  "p": "Hat 13, bu sayfadan önce açılırdı."
+ },
+ "foot": {
+  "src": "Kaynak kodu GitHub'da",
+  "js13k": "js13kGames'e selam",
+  "credit": "Oyun haritası verileri: © OpenStreetMap, GeoNames, Natural Earth, 4TU. Lokmalar kodla kızartıldı."
+ },
+ "suggest": "Bu sayfa Türkçe de var.",
+ "games": {
+  "hat-13": "Metro haritasını çizen treni sür, açtığın hatların trenlerinden kaç.",
+  "avuc-bahce": "Tohum ek, sula, açan çiçeklerden yeni türler doğsun. 24 türü bul."
+ }
+}

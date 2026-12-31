@@ -1,11 +1,39 @@
 [
   {
     "slug": "hat-13",
-    "names": { "tr": "Hat 13", "default": "Line 13" },
+    "names": {
+      "tr": "Hat 13",
+      "default": "Line 13"
+    },
     "zip": "hat13.zip",
     "maps": 8,
-    "languages": ["TR", "EN"],
-    "genre": ["Arcade", "Puzzle"],
-    "published": "2026-12-31"
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Arcade",
+      "Puzzle"
+    ],
+    "published": "2026-12-31",
+    "color": "#d3202c"
+  },
+  {
+    "slug": "avuc-bahce",
+    "names": {
+      "tr": "Avuç Bahçe",
+      "default": "Pocket Garden"
+    },
+    "zip": "avuc-bahce.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Casual",
+      "Simulation"
+    ],
+    "published": "2026-12-31",
+    "color": "#f4b3b8"
   }
 ]
