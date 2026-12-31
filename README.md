@@ -1,1 +1,52 @@
-# lokma
+# Lokma
+
+Tek lokmalık oyunlar. Her oyun zip hâliyle en çok 13 KB (13.312 bayt), bedava, reklamsız, üyeliksiz ve çerezsiz.
+
+**Site:** https://mrabdullahsahin.github.io/lokma/
+
+| Oyun | Paket | Adres |
+|---|---|---|
+| Hat 13 / Line 13 | `games/hat-13/hat13.zip` | `/hat-13/` |
+
+## Çalıştırma
+
+```bash
+npm run dev      # derler ve http://localhost:4173/lokma/ adresinde açar
+npm run build    # yalnızca dist/ üretir
+```
+
+Derleyicinin bağımlılığı yok, Node 20+ yeter. `npm install` yalnızca oyun paketlemek için gerekir.
+
+## Yapı
+
+```
+games/games.json        oyun listesi; menü, sitemap, llms.txt ve JSON-LD buradan üretilir
+games/<oyun>/           okunabilir kaynak (index.html) ve 13 KB'lık paket
+site/i18n/<dil>.json    metinler: tr, en, de, es, fr, ar
+site/styles.css main.js sayfanın görünümü ve davranışı
+site/og, site/public    paylaşım görselleri ve ikonlar (tools/og.py üretir)
+tools/build.mjs         statik derleyici
+tools/pack.mjs          oyunu 13 KB paketine çevirir, sınır aşılırsa hata verir
+```
+
+## Yeni oyun eklemek
+
+1. `games/<oyun>/index.html` dosyasını tek parça olarak yaz (bir `<style>`, bir `<script>`).
+2. `games/games.json` listesine ekle.
+3. `site/i18n/*.json` içinde `menu` altına kısa açıklamasını yaz. Anahtar, tiresiz oyun adıdır (`hat-13` → `hat13`).
+4. `npm install && npm run pack <oyun>` ile paketle.
+5. `site/og/<oyun>.jpg` (1200×630) ekle, `npm run build` ile kontrol et.
+
+Yeni dil için `site/i18n/<dil>.json` ekle, `tools/build.mjs` içindeki `LANGS` listesine yaz ve `npm run og` çalıştır.
+
+## Yayın
+
+`main` dalına gelen her push GitHub Actions ile GitHub Pages'e çıkar. `dev` dalında yalnızca derleme denenir.
+İlk seferde depoda **Settings → Pages → Source: GitHub Actions** seçilmeli.
+
+Özel alan adı kullanılacaksa **Settings → Secrets and variables → Actions → Variables** altına `SITE_URL` eklenir
+(ör. `https://lokma.games`). Canonical, hreflang, sitemap ve paylaşım adresleri buna göre değişir.
+
+## Lisanslar ve veriler
+
+Yazı tipleri SIL OFL 1.1 (`site/fonts/OFL.txt`). Hat 13'ün harita verileri: © OpenStreetMap katkıcıları (ODbL), GeoNames (CC BY 4.0), Natural Earth, 4TU.ResearchData (CC0).
