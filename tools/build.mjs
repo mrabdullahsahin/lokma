@@ -335,5 +335,5 @@ fs.writeFileSync('dist/site.webmanifest', JSON.stringify({
 }, null, 1));
 fs.writeFileSync('dist/.nojekyll', '');
 const host = new URL(SITE).hostname;
-if (!host.endsWith('github.io')) fs.writeFileSync('dist/CNAME', host + '\n');
+if (!BASE && !host.endsWith('github.io')) fs.writeFileSync('dist/CNAME', host + '\n');
 console.log(`dist hazır: ${LANGS.length} dil, ${games.length} oyun, ${SITE}`);

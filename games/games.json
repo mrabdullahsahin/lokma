@@ -179,5 +179,23 @@
     ],
     "published": "2026-12-31",
     "color": "#f7a072"
+  },
+  {
+    "slug": "teneke-tabur",
+    "names": {
+      "tr": "Teneke Tabur",
+      "default": "Tin Squad"
+    },
+    "zip": "teneke-tabur.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Shooter"
+    ],
+    "published": "2026-12-31",
+    "color": "#1d2b2a"
   }
 ]
