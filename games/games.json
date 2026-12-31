@@ -35,5 +35,23 @@
     ],
     "published": "2026-12-31",
     "color": "#f4b3b8"
+  },
+  {
+    "slug": "yagmurlu-kafe",
+    "names": {
+      "tr": "Yağmurlu Kafe",
+      "default": "Rainy Day Café"
+    },
+    "zip": "yagmurlu-kafe.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Casual",
+      "Simulation"
+    ],
+    "published": "2026-12-31",
+    "color": "#24404f"
   }
 ]
