@@ -15,12 +15,12 @@
 <script>
 const ID='kucuk-oda',TX={tr:{
  t:'Küçük Oda',p:'Boş bir oda, on sekiz eşya, on küçük dilek. İstersen dilekleri dinle, istersen canın nasıl isterse öyle döşe.',
- r:['Eşyayı tepsiden odaya sürükle. Küçükler masanın üstüne de konur.','Eşyaya dokun: döndür, boya ya da kaldır.','Üstteki düğmeler duvarı, zemini ve ışığı değiştirir.'],
+ r:['Eşyayı tepsiden odaya sürükle. Küçükler masanın üstüne de konur.','Eşyaya dokun: döndür, boya ya da kaldır.','Yuvarlak düğmeler duvarı, zemini ve ışığı değiştirir.'],
  go:'Boş odayla başla',cont:'Odama dön',win:'Oda tamam',wp:'On dileğin onu da yerinde. Burası artık bir ev.',keep:'Odada kal',wish:'dilek',item:'eşya',done:'Dilek tamam!',full:'Oda doldu, birini kaldır.',
  w:['Uyuyacak bir yatak','Yatağın yanında bir lamba','Masaya bir sandalye','En az üç bitki','Halının üstünde bir kedi','Pencerenin altında bir saksı','Bir masanın üstünde radyo','Duvarda resim ve saat','Kanepenin önünde sehpa','Kitaplık ve iki kitap yığını']
 },en:{
  t:'Little Room',p:'An empty room, eighteen things to put in it, ten small wishes. Follow the wishes, or furnish it any way you like.',
- r:['Drag things from the tray into the room. Small ones can sit on a table.','Tap a piece to turn it, paint it or put it away.','The buttons on top change the walls, the floor and the light.'],
+ r:['Drag things from the tray into the room. Small ones can sit on a table.','Tap a piece to turn it, paint it or put it away.','The round buttons change the walls, the floor and the light.'],
  go:'Start with an empty room',cont:'Back to my room',win:'Room complete',wp:'All ten wishes are in place. This is a home now.',keep:'Stay in the room',wish:'wishes',item:'pieces',done:'Wish granted!',full:'The room is full. Put something away.',
  w:['A bed to sleep in','A lamp next to the bed','A chair at the desk','At least three plants','A cat on the rug','A pot below the window','A radio on top of a table','A picture and a clock on the wall','A low table by the sofa','A bookcase and two piles of books']
 }};
@@ -58,7 +58,7 @@ self.attract=()=>{
   const s=store(ID);self.MODES=s?[[()=>X.cont,1],[()=>X.go,0]]:[[()=>X.go,0]];
   room={w:1,f:0,n:0};wished=[];sel=-1;drag=0;R=[[0,0,.2,0,0,3],[6,3,3,0,0,0],[8,7,.1,0,0,1],[5,3.7,3.6,0,0,1],[13,4.4,5.2,0,0,1],[15,3.6,0,1.5,0,0],[4,4.1,6.6,0,2,2],[7,2.3,.1,0,0,0],[16,0,1.4,1.7,1,0]].map(a=>({k:a[0],x:a[1],y:a[2],z:a[3],r:a[4],c:a[5]}));dirty=1;
 };
-function begin(m){R=[];room={w:0,f:0,n:0};wished=[];if(m)try{({R,room,wished}=JSON.parse(store(ID)))}catch(e){}sel=-1;drag=0;dirty=1;fx=[]}
+function begin(m){modeWas=0;R=[];room={w:0,f:0,n:0};wished=[];if(m)try{({R,room,wished}=JSON.parse(store(ID)))}catch(e){}sel=-1;drag=0;dirty=1;fx=[]}
 const dim=o=>{const[a,b]=IT[o.k];return o.r%2?[b,a]:[a,b]};
 // kutuları döndür
 const boxes=o=>{const[w,d,,,B]=IT[o.k];return B.map(b=>{
@@ -87,14 +87,14 @@ function settle(o){
   o.x=clamp(o.x,0,N-w);o.y=clamp(o.y,0,N-d);o.z=0;
   let ok=1,top=0;
   for(const b of R)if(b!=o&&ty_(b.k)!=3&&hitR(o,b,.05)){
-    if(ty_(o.k)==1){if(ty_(b.k)==1)ok=0;continue}if(ty_(b.k)==1){top=max(top,.05);continue}
+    if(ty_(o.k)!=2&&b.z>.1)continue;if(ty_(o.k)==1){if(ty_(b.k)==1)ok=0;continue}if(ty_(b.k)==1){top=max(top,.05);continue}
     if(ty_(o.k)==2&&IT[b.k][3]&&b.z<.1){top=max(top,IT[b.k][3])}else if(ty_(o.k)==2&&b.z>.1&&ty_(b.k)==2)ok=0;else ok=0;
   }
   o.z=top;return ok;
 }
 const toFloor=(x,y)=>{const a=(x-cx)/C,b=(y-cy)/(C/2);return[(a+b)/2,(b-a)/2]};
 const btns=()=>[[cx-46,W<400?22:H-26,0],[cx,W<400?22:H-26,1],[cx+46,W<400?22:H-26,2]];
-const tools=()=>{const o=R[sel];if(!o)return[];const[w,d]=dim(o),[x,y]=P(o.x+w/2,o.y+d/2,o.z);const a=clamp(x,50,W<400?W-50:tx-50),b=min(y+44,W<400?ty-26:H-60);return[[a-40,b,3],[a,b,4],[a+40,b,5]]};
+const tools=()=>{const o=R[sel];if(!o)return[];const[w,d]=dim(o),[x,y]=P(o.x+w/2,o.y+d/2,o.z);const a=clamp(x,50,W<400?W-50:tx-50),b=min(y+44,W<400?ty-26:H-60);return[[a-40,b,3],[a,b,4],[a+40,b,5]].slice(ty_(o.k)==3)};
 let grab;
 self.down=(x,y)=>{
   for(const[a,b,k]of[...tools(),...btns()])if(hypot(x-a,y-b)<20){act(k);return}

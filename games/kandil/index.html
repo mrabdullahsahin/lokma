@@ -51,19 +51,19 @@ const LR=()=>(34+P.hp*.78)*(dkn>0?.62:1);
 const puff=(x,y,n,c,s=70)=>{for(let i=0;i<n;i++){const a=rnd(TAU),v=rnd(s,s*.3);parts.push({x,y,vx:cos(a)*v,vy:sin(a)*v,t:rnd(.6,.25),c,r:rnd(2.6,1)})}};
 const push=(o,r)=>{o.x=clamp(o.x,R0+r,W-R0-r);o.y=clamp(o.y,R0+12+r*.6,H-R0-r+4);for(const p of pil){const dx=o.x-p.x,dy=o.y-p.y,d=hypot(dx,dy)||1,m=p.r+r;if(d<m){o.x=p.x+dx/d*m;o.y=p.y+dy/d*m;o.bn=1}}};
 function hurt(n){if(P.inv>0||P.dt>0||mode)return;P.hp-=n*(.9+rn*.045);P.inv=.75;shake=.22;stop_=.06;noise(.3,.25,700,0,.2);tone(-7,.14,.3,'sawtooth',0,-10);puff(P.x,P.y,10,'#ffb84a',90);
-  if(P.hp<=0){P.hp=0;const b=best(rn-1);over(()=>X.lost,()=>X.lp,[[rn+'/12',()=>X.rm],[kills,()=>lang=='tr'?'gölge':'shadows'],[b,()=>X.best]])}}
+  if(P.hp<=0){P.hp=0;const b=best(rn);over(()=>X.lost,()=>X.lp,[[rn+'/12',()=>X.rm],[kills,()=>lang=='tr'?'gölge':'shadows'],[b,()=>X.best]])}}
 function dmg(e,n,a,kb=130){if(e.in>0&&e.k>3)return;if(e.k==4&&e.s==0)n*=1.5;e.hp-=n;e.h=.1;if(e.k!=2&&e.k<4){e.vx+=cos(a)*kb;e.vy+=sin(a)*kb}nums.push({x:e.x+rnd(6,-6),y:e.y-12,t:0,n:round(n)});if(n_(1))e.b=max(e.b,1.2+n_(1)*.6);if(n>4){puff(e.x,e.y,4,'#ffe2a0',90);stop_=max(stop_,.025);noise(.16,.08,2200);tone(rnd(2,-2)-4,.08,.07,'square',0,-9)}}
 const bang=(x,y,r,d)=>{ex.push({x,y,r,t:0});noise(.25,.3,900,0,.3);for(const e of es)if(hypot(e.x-x,e.y-y)<r+e.r&&e.hp>0)dmg(e,d,atan2(e.y-y,e.x-x),90)};
 const shot=(x,y,a,v,fr=0)=>ob.push({x,y,vx:cos(a)*v,vy:sin(a)*v,r:fr?7:4,fr,t:4});
 function update(dt){
   for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-3*dt;p.vy*=1-3*dt;p.t-=dt}parts=parts.filter(p=>p.t>0);for(const n of nums)n.t+=dt;nums=nums.filter(n=>n.t<.6);for(const n of ex)n.t+=dt*4;ex=ex.filter(n=>n.t<1);
-  shake=max(0,shake-dt);if(stop_>0){stop_-=dt;return}
+  shake=max(0,shake-dt);if(stop_>0){stop_-=dt;P.bf|=hit.B;return}
   self.tempo=es.length?1.3:1;dkn-=dt;P.inv-=dt;P.cd-=dt;P.dc-=dt;
   if(mode==2){fade+=dt*2.2;if(fade>=1){if(++rn>12){const b=best(12);store('kandil.w',1);over(()=>X.win,()=>X.wp,[['12/12',()=>X.rm],[round(P.hp),()=>X.li],[b,()=>X.best]]);return}room()}hud();return}
   fade=max(0,fade-dt*2);
   const[ax,ay]=axis(),sp=92+n_(4)*13;
   if(ax||ay){P.a=atan2(ay,ax);if(abs(ax)>.2)P.f=sign(ax);P.ph+=dt*11}else P.ph=0;
-  if(hit.B&&P.dc<=0){P.dt=.17;P.dc=.8-n_(4)*.16;P.da=P.a;tone(2,.06,.15,'sine',0,14);noise(.08,.15,3000)}
+  if((hit.B||P.bf)&&P.dc<=0){P.bf=0;P.dt=.17;P.dc=.8-n_(4)*.16;P.da=P.a;tone(2,.06,.15,'sine',0,14);noise(.08,.15,3000)}
   if(P.dt>0){P.dt-=dt;P.x+=cos(P.da)*330*dt;P.y+=sin(P.da)*330*dt;if(n_(2)&&random()<.6)fire.push({x:P.x,y:P.y+4,t:1.2+n_(2)*.5});parts.push({x:P.x,y:P.y-4,vx:0,vy:0,t:.25,c:'#c8402f',r:5})}
   else{const q=P.sw>0?.45:1;P.x+=ax*sp*q*dt;P.y+=ay*sp*q*dt}push(P,6);
   // vuruş
@@ -104,8 +104,8 @@ function update(dt){
   const dead=es.filter(e=>e.hp<=0);es=es.filter(e=>e.hp>0);for(const e of dead){kills++;puff(e.x,e.y,e.k>3?40:14,'#1c1420',120);puff(e.x,e.y,6,'#ffb84a',70);tone(-9,.09,.25,'triangle',0,14);for(let i=0;i<(e.k>3?14:e.k==2?4:2);i++)oil.push({x:e.x+rnd(8,-8),y:e.y+rnd(8,-8),t:0});if(n_(6))bang(e.x,e.y,30+n_(6)*8,9+n_(6)*8);if(e.k>3){es=[];ob=[];shake=.4;stop_=.2;dkn=0}}
   oil=oil.filter(o=>{o.t+=dt;const d=hypot(P.x-o.x,P.y-o.y)||1;if(o.t>.35&&(d<60||mode)){const v=min(260,60+o.t*160);o.x+=(P.x-o.x)/d*v*dt;o.y+=(P.y-o.y)/d*v*dt}if(d<9){P.hp=min(mx,P.hp+1.2*(1+n_(9)));tone(16+rnd(4),.03,.06,'sine');return 0}return 1});
   if(!mode&&!es.length&&(wt-=dt)<0){wt=.45;if(!spawn()){mode=1;const a=[...Array(11).keys()].filter(i=>n_(i)<(i==5||i==9?1:3)),c=[];while(c.length<3){const i=pick(a);if(!c.includes(i))c.push(i)}P.hp=min(mx,P.hp+(rn%4?2:25));
-      if(rn>11){mode=2;fade=0}else{ped=c.map((i,q)=>({...(tall?{x:W/2+(q-1)*58,y:H*.36}:{x:W/2+(q-1)*70,y:H*.36}),i,q:0}));for(const p of ped)for(const o of pil)if(hypot(o.x-p.x,o.y-p.y)<48)o.r=0;pil=pil.filter(o=>o.r);say(X.pick,3);for(let i=0;i<4;i++)tone([0,4,7,12][i],.09,.4,'triangle',i*.1)}}}
-  if(mode==1){let on=-1;for(const p of ped){if(hypot(p.x-P.x,p.y-P.y)<17&&!(P.dt>0)){on=p.i;p.q+=dt;if(p.q>.75){pw[p.i]=n_(p.i)+1;if(p.i==3){mx+=20;P.hp=mx}mode=2;fade=0;say();for(let i=0;i<5;i++)tone([7,12,16,19,24][i],.08,.3,'triangle',i*.05);noise(.2,.7,300)}}else p.q=max(0,p.q-dt*2)}if(on!=P.on&&mode==1){P.on=on;if(on>=0)say(X.pw[on],0);else say(X.pick,3)}}else P.on=-1;
+      if(rn>11){mode=2;fade=0}else{ped=c.map((i,q)=>({...(tall?{x:W/2+(q-1)*58,y:H*.36}:{x:W/2+(q-1)*70,y:H*.36}),i,q:-.6}));for(const p of ped)for(const o of pil)if(hypot(o.x-p.x,o.y-p.y)<48)o.r=0;pil=pil.filter(o=>o.r);say(X.pick,3);for(let i=0;i<4;i++)tone([0,4,7,12][i],.09,.4,'triangle',i*.1)}}}
+  if(mode==1){let on=-1;for(const p of ped){if(hypot(p.x-P.x,p.y-P.y)<17&&!(P.dt>0)){on=p.i;p.q+=dt;if(p.q>.75){pw[p.i]=n_(p.i)+1;if(p.i==3){mx+=20;P.hp=mx}mode=2;fade=0;say();for(let i=0;i<5;i++)tone([7,12,16,19,24][i],.08,.3,'triangle',i*.05);noise(.2,.7,300)}}else p.q=min(p.q,max(0,p.q-dt*2))}if(on!=P.on&&mode==1){P.on=on;if(on>=0)say(X.pw[on],0);else say(X.pick,3)}}else P.on=-1;
   hud();
 }
 const hud=()=>hudSet(`<span>${X.rm} ${min(12,rn)}/12</span><span>${X.li} ${ceil_(P.hp)}</span>`),ceil_=v=>-floor(-v);

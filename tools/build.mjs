@@ -72,7 +72,7 @@ function gameLd(g, l) {
 function page(l) {
   const t = T[l], up = l === ROOT ? '' : '../', U = unit[l] ?? 'KB';
   const og = fs.statSync(`site/${ogImg(l)}`).size;
-  const play = `${up}${hat.slug}/?lang=${l === 'tr' ? 'tr' : 'en'}`;
+  const play = `${up}${hat.slug}/?lang=${l}`;
   const faqHtml = s => esc(s).replace('GitHub Pages', '\0').replace('js13kGames', '<a href="https://js13kgames.com/">js13kGames</a>')
     .replace(/GitHub(?=\.|'dan)/, m => s.includes('GitHub Pages') ? m : `<a href="${REPO}">GitHub</a>`).replace('\0', 'GitHub Pages');
   const graph = {
@@ -184,7 +184,7 @@ ${fonts.map(f => `<link rel="preload" href="${up}fonts/${f}.woff2" as="font" typ
   <div class="wrap">
     <h2>${esc(t.menu.h)}</h2>
     <ul>
-      ${games.map(g => `<li><a href="${up}${g.slug}/?lang=${l === 'tr' ? 'tr' : 'en'}"><img src="${up}img/games/${g.slug}.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><strong>${esc(gname(g, l))}</strong><i></i><b>${kb(l, g.size)} ${U}</b><span>${esc(t.games[g.slug])}</span></a></li>`).join('\n      ')}
+      ${games.map(g => `<li><a href="${up}${g.slug}/?lang=${l}"><img src="${up}img/games/${g.slug}.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><strong>${esc(gname(g, l))}</strong><i></i><b>${kb(l, g.size)} ${U}</b><span>${esc(t.games[g.slug])}</span></a></li>`).join('\n      ')}
       <li class="soon"><div><strong>${esc(t.menu.next)}</strong><i></i><b>? ${U}</b><span>${esc(t.menu.nextSub)}</span></div></li>
     </ul>
     <p class="note">${esc(t.menu.free)}</p>
@@ -255,8 +255,8 @@ for (const g of games) {
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script type="application/ld+json">${ld({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Lokma', url: `${SITE}/` }, gameLd(g, 'en'), { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Lokma', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: `${g.names.tr} / ${g.names.default}`, item: url }] }] })}</script>
-<script>{const l=new URLSearchParams(location.search).get('lang');if(l=='tr'||l=='en')try{localStorage.h13l=localStorage['lokma.lang']=l}catch(e){}
-LOKMA='<a href="../'+(l=='en'?'en/':'')+'">Lokma</a>';
+<script>{const l=new URLSearchParams(location.search).get('lang');const o=${JSON.stringify(LANGS)}.includes(l);if(o)try{localStorage.h13l=localStorage['lokma.lang']=l=='tr'?l:'en'}catch(e){}
+LOKMA='<a href="../'+(o&&l!='tr'?l+'/':'')+'">Lokma</a>';
 if(location.hash=='#demo')document.write('<meta name="robots" content="noindex"><style>#pn,#leg,#msg{display:none!important}canvas{pointer-events:none}</style>')}</script>`;
   const src = inline(`games/${g.slug}/index.html`).replace(/<title>.*?<\/title>/, () => head)
     .replace('</body>', `<noscript><h1>${esc(g.names.tr + ' / ' + g.names.default)}</h1><p>${esc(desc)}</p><p>JavaScript gerekli / JavaScript required. <a href="../">Lokma</a></p></noscript>\n</body>`);

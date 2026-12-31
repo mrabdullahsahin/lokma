@@ -80,7 +80,7 @@ function next_(){lv++;build(lv);cp=0;spawn();cam=[W*.3,130];say(lv+'. '+X.names[
 const burst=(x,y,c,n=10)=>{for(let i=0;i<n;i++)bits.push({x,y,vx:rnd(90,-90),vy:rnd(20,-130),t:rnd(.7,.3),c})};
 function hurt(fall){
   if(!fall&&P.inv>0)return;lives--;burst(P.x,min(P.y,cam[1]+H/2-10),'#f3dba0',14);noise(.25,.2,1200);tone(2,.12,.4,'square',0,-14);
-  if(lives<1){const b=best(got+lv*10);over(()=>X.lost,()=>X.lp,[[lv+'/6',()=>X.st],[got,()=>X.salt],[b,()=>X.best]]);return}
+  if(lives<1){const b=best(got);over(()=>X.lost,()=>X.lp,[[lv+'/6',()=>X.st],[got,()=>X.salt],[b,()=>X.best]]);return}
   if(fall){const o=P.on||roofs[0],d=things.filter(t=>t.t==4||t.t==5);spawn();const s=[...roofs].filter(q=>!q.b&&q.x<P0+20).pop()||roofs[0];if(!cp||s.x>cp.x)P.x=s.x+16,P.y=s.y-RR}else{P.inv=1.5;P.vy=-220;P.vx=-P.vx}
 }
 let P0=0;
@@ -92,7 +92,7 @@ function update(dt){
   if(e==9)hurt(0);if(e==8)hurt(1);if(!live)return;
   if(e==6){const o=things.find(o=>o.t==6&&!o.on&&abs(o.x-P.x)<14);o.on=1;cp=o;say(X.cp,1.8);tone(9,.08,.15,'triangle');tone(14,.08,.3,'triangle',.12)}
   salts=salts.filter(s=>{if(hypot(s[0]-P.x,s[1]-P.y)<15){got++;tone(19,.06,.07,'square');tone(24,.06,.1,'square',.05);if(got%40==0&&lives<3){lives++;say('♥',1)}return 0}return 1});
-  if(P.x>end_.x-6&&P.g){[0,4,7,12,16].forEach((n,i)=>tone(n+3,.1,.2,'triangle',i*.08));if(lv>5){const b=best(got+lv*10+lives*20);over(()=>X.win,()=>X.wp,[[got,()=>X.salt],[round(clock),()=>X.time],[b,()=>X.best]])}else next_();return}
+  if(P.x>end_.x-6&&P.g){[0,4,7,12,16].forEach((n,i)=>tone(n+3,.1,.2,'triangle',i*.08));if(lv>5){const b=best(got);over(()=>X.win,()=>X.wp,[[got,()=>X.salt],[round(clock),()=>X.time],[b,()=>X.best]])}else next_();return}
   cam[0]+=(P.x+P.vx*.35+W*.08-cam[0])*min(1,dt*6);cam[1]+=(clamp(P.y,0,190)-10-cam[1])*min(1,dt*4);
   for(const o of things)if(o.b>0)o.b-=dt;for(const p of bits){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=360*dt;p.t-=dt}bits=bits.filter(p=>p.t>0);
   hudSet(`<span>${lv}/6 ${X.names[lv-1]}</span><span>✦ ${got}</span><span>${'●'.repeat(lives)}${'○'.repeat(3-lives)}</span>`);

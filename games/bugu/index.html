@@ -37,12 +37,12 @@ self.resize=(w,h)=>{if(h>w){W=360;H=360*h/w}else{H=360;W=360*w/h}};
 const layout=()=>{
   // cam ekranın tamamı; çizim birimi 1:1
   const w=M.ceil(x1-x0),h=M.ceil(y1-y0),k=[w,h,lv,free].join();if(k==key)return;const same=key.split(',').slice(2).join()==[lv,free].join();key=k;
-  sc.width=w*2;sc.height=h*2;view(sc.getContext('2d'),w,h,free?floor(rnd(12)):lv);
+  sc.width=w*2;sc.height=h*2;view(sc.getContext('2d'),w,h,lv);
   bl.width=w/7|0;bl.height=h/7|0;const b=bl.getContext('2d');b.imageSmoothingQuality='high';b.drawImage(sc,0,0,bl.width,bl.height);
   const old=same&&fog.width?fog.getContext('2d').getImageData(0,0,fog.width,fog.height):0;fog.width=w;fog.height=h;const f=fog.getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,w,h);if(old){f.clearRect(0,0,w,h);f.fillRect(0,0,w,h);f.putImageData(old,0,0)}
   const s=min(W*.82,(H)*.78);box_=[W/2-s/2,H/2-s/2+6,s/100];
   const o=[];if(!free)for(const l of PT[lv]){let r=0;for(let i=1;i<l.length;i++){const[a,b]=l[i-1],[c,d]=l[i],L=hypot(c-a,d-b);while(r<L){o.push([a+(c-a)*r/L,b+(d-b)*r/L]);r+=3.6}r-=L}o.push(l[l.length-1])}
-  if(!same||dots.length!=o.length){hits=o.map(()=>0)}dots=o;
+  if(!same||dots.length!=o.length){hits=o.map(()=>0)}dots=o;if(same&&!free){const f=fog.getContext('2d');f.fillStyle='#fff';f.fillRect(0,0,w,h);dots.forEach((d,i)=>hits[i]&&wipe(...dp(d),13))}
 };
 const dp=([x,y])=>[box_[0]+x*box_[2],box_[1]+y*box_[2]];
 self.attract=()=>{
@@ -50,7 +50,7 @@ self.attract=()=>{
   self.MODES=[...(n&&n<12?[[()=>X.cont(n+1),n]]:[]),[()=>X.go,0],[()=>X.free,-1]];
   lv=min(n,11);free=1;dots=[];drops=[];done_=0;key='';
 };
-function begin(m){free=m<0;lv=max(0,m);if(!m)stars=[];open_()}
+function begin(m){free=m<0;lv=free?floor(rnd(12)):m;if(m>0)modeWas=0;open_()}
 const open_=()=>{key='';stray=strokes=0;held=0;done_=0;run=0;say(free?X.fr:X.n[lv],2.6)};
 const wipe=(x,y,r,a=1)=>{const f=fog.getContext('2d');f.globalCompositeOperation='destination-out';const G=f.createRadialGradient(x-x0,y-y0,r*.55,x-x0,y-y0,r);G.addColorStop(0,`rgba(0,0,0,${a})`);G.addColorStop(1,'rgba(0,0,0,0)');f.fillStyle=G;f.fillRect(x-x0-r,y-y0-r,r*2,r*2);f.globalCompositeOperation='source-over'};
 function rub(x,y){

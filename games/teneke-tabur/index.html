@@ -15,15 +15,15 @@
 <script>
 const ID='teneke-tabur',TX={tr:{
  t:'Teneke Tabur',p:'Gece yarısı çalışma masası ayaklanır. Bozuk oyuncaklar masayı ele geçirmiş, tek kurulu asker sensin.',
- r:['Yürü, zıpla, ateş et. Yukarı basarsan yukarı nişan alırsın.','Zembereğin boşalırsa ateş edemezsin. Bir an dur, kendi kendine kurulur.','Tel vida can verir, renkli kutular silahını değiştirir.'],
+ r:['Boşluk ya da ● ateş, X ya da ⇑ zıpla. Yukarı ok yukarı nişan alır.','Zembereğin boşalırsa ateş edemezsin. Bir an dur, kendi kendine kurulur.','Tel vida can verir, renkli kutular silahını değiştirir.'],
  go:'Kur ve başlat',m:'Görev',pts:'puan',win:'Masa kurtuldu',wp:'Güneş doğdu, herkes yerine döndü. Kimse bir şey anlamayacak.',lost:'Zembereğin koptu',lp:'Tamir kutusunda buluşuruz.',low:'Zemberek boş! Dur ve kurul.',boss:['Zımba','Çalar Saat','Vantilatör','Daktilo'],mis:['Masa Kenarı','Kitap Dağı','Lamba Altı','Çekmece Kalesi'],wp_:['Mantar tüfeği','Üçlü mantar','Su tabancası','Kalem roketi']
 },en:{
  t:'Tin Squad',p:'At midnight the desk wakes up. Broken toys have taken it over, and you are the only soldier still wound.',
- r:['Walk, jump, shoot. Hold up to aim up.','When your spring runs down you can’t fire. Stand still for a moment and it winds itself.','Screws give health. Coloured boxes change your weapon.'],
+ r:['Space or ● fires, X or ⇑ jumps. Hold up to aim up.','When your spring runs down you can’t fire. Stand still for a moment and it winds itself.','Screws give health. Coloured boxes change your weapon.'],
  go:'Wind up and go',m:'Mission',pts:'points',win:'The desk is safe',wp:'The sun is up and everyone is back in place. Nobody will ever know.',lost:'Your spring snapped',lp:'See you in the repair box.',low:'Spring empty! Stand still to wind up.',boss:['The Stapler','The Alarm Clock','The Fan','The Typewriter'],mis:['Edge of the Desk','Mount Book','Under the Lamp','Drawer Fortress'],wp_:['Cork gun','Triple cork','Water pistol','Pencil rocket']
 }};
 /*KIT*/
-self.PAD='LRU|BA';self.PADT={A:'●',B:'▲'};
+self.PAD='LRU|BA';self.PADT={A:'●',B:'⇑'};
 self.SONG={bpm:138,v:[['sawtooth',.035,.12,'-12 . -12 -12 . -12 -9 . -12 . -12 -12 . -5 -7 . -14 . -14 -14 . -14 -10 . -14 . -14 -14 . -7 -5 .'],['square',.02,.1,'12 . . 12 15 . 19 . 17 . 15 . 12 . . . 10 . . 10 14 . 17 . 15 . 14 . 10 . 7 .'],['n',.05,.05,'1500 . 6000 . 3000 . 6000 6000']]};
 const FL=190;let lv,P,sh,es,fo,plats,items,fx,bits,cam,len,sp,score,lives,boss,shake,gunT,winT,rng;
 self.resize=(w,h)=>{if(h>w){W=270;H=clamp(270*h/w,300,400)}else{W=420;H=236}};

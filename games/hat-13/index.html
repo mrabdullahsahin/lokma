@@ -403,7 +403,7 @@ const KM={ArrowRight:'R',KeyD:'R',ArrowLeft:'L',KeyA:'L',ArrowUp:'U',KeyW:'U',Ar
 onkeydown=e=>{const k=KM[e.code];if(phase=='menu'||phase=='win'||phase=='over'||e.ctrlKey||e.metaKey)return;if(k){keys[k]=1;audio();if(paused)pause();e.preventDefault()}else if((e.code=='KeyP'||e.code=='Escape')&&!e.repeat)pause()};
 onkeyup=e=>{const k=KM[e.code];if(k)keys[k]=0};
 onblur=()=>{keys={};held=0;if(phase=='play'&&cur.run&&!paused)pause()};
-function pause(){if(phase=='menu'||phase=='win'||phase=='over')return;paused^=1;say(paused?X.paused:0);hud()}
+function pause(){if(phase=='menu'||phase=='win'||phase=='over')return;paused^=1;hud();if(paused)panel();else{$('pn').hidden=1;$('hud').hidden=0;layout()}}
 
 // ---------- arayüz ----------
 const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),name=s=>mi?loc(s.nm):X.st.split(',')[s.nm];
@@ -430,15 +430,15 @@ function panel(){
   if(m)paintTone(0);else paintTone(phase=='win'?12:cur.n);
   p.hidden=0;$('hud').hidden=1;
   p.innerHTML=(m?`<h1>${X.line}<b class="n">13</b></h1><p>${X.intro}</p><ol><li>${X.r1}<li>${X.r2}<li>${X.r3}</ol>`
-   :`<h1 style="font-size:46px">${phase=='win'?X.win:X.over}</h1><dl><dd>${lines.length}/13<dt>${X.lines}<dd>${score}<dt>${X.pax}<dd>${near}<dt>${X.near}</dl><p>${mapName(mi)} · ${X.best}: ${b}</p>`)
-   +`<div class="go">${m?btn('bd',X.daily+': '+mapName(dm))+`<div id="ms">${[1,2,3,4,5,6,7,0].map(i=>btn('m'+i,mapName(i))).join('')}</div>`:btn('ba',X.again)+btn('bv',X.view)+btn('bc',X.copy)}</div>`
-   +`<div class="ft">${m?btn('bl',lang=='tr'?'English':'Türkçe'):btn('bm',X.menu)}${btn('bs',X.snd[mute?0:1])}${self.LOKMA||''}</div>`+(m?'<small>© OpenStreetMap, GeoNames, Natural Earth, 4TU</small>':'');
+   :`<h1 style="font-size:46px">${paused?X.paused:phase=='win'?X.win:X.over}</h1><dl><dd>${lines.length}/13<dt>${X.lines}<dd>${score}<dt>${X.pax}<dd>${near}<dt>${X.near}</dl><p>${mapName(mi)} · ${X.best}: ${b}</p>`)
+   +`<div class="go">${m?btn('bd',X.daily+': '+mapName(dm))+`<div id="ms">${[1,2,3,4,5,6,7,0].map(i=>btn('m'+i,mapName(i))).join('')}</div>`:paused?btn('br',X.res)+btn('ba',X.again):btn('ba',X.again)+btn('bv',X.view)+btn('bc',X.copy)}</div>`
+   +`<div class="ft">${m||paused?btn('bl',lang=='tr'?'English':'Türkçe'):''}${m?'':btn('bm',X.menu)}${btn('bs',X.snd[mute?0:1])}${self.LOKMA||''}</div>`+(m?'<small>© OpenStreetMap, GeoNames, Natural Earth, 4TU</small>':'');
   const on=(i,f)=>{const e=$(i);if(e)e.onclick=()=>{audio();f(e)}};
   on('bd',()=>start(today(),today(),dm));
   for(let i=0;i<8;i++)on('m'+i,()=>start(any(),0,i));
   on('ba',()=>start(mi&&!daily?any():seed,daily,mi));
   on('bv',()=>{p.hidden=1;layout()});
-  on('bm',menu);
+  on('bm',menu);on('br',pause);
   on('bc',e=>navigator.clipboard.writeText(`${X.line} 13 · ${mapName(mi)} · ${daily||'#'+seed} · ${lines.length}/13 ${X.lines} · ${score} ${X.pax}`).then(()=>e.textContent=X.copied,()=>e.textContent=X.nocopy));
   on('bl',()=>{lang=lang=='tr'?'en':'tr';X=TX[lang];store.set('l',lang);panel();paint()});
   on('bs',()=>{mute=!mute;store.set('m',mute?1:0);if(ac)out.gain.value=mute?0:.8;panel()});
@@ -450,7 +450,7 @@ function start(s,d,m){
 }
 function menu(){
   // arkada kendi kendine kurulmuş bir ağ çalışır
-  phase='menu';daily=0;newMap(any(),1);
+  phase='menu';daily=paused=0;newMap(any(),1);
   for(let i=0;i<7&&newLine();i++){open(cur.sol,i);for(const n of cur.sol)if(stAt[n]?.on)stAt[n].l++}
   for(let i=0;i<900;i++)ghosts(.02);
   cur=0;phase='menu';say();panel();

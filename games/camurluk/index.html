@@ -44,8 +44,8 @@ function build(s){
 const gy=x=>{const q=clamp(x/4,0,ht.length-2),i=floor(q);return lerp(ht[i],ht[i+1],ht[i+1]-ht[i]>9?0:q-i)},sl=x=>{const i=clamp(floor(x/4),1,ht.length-2),q=ht[i+1]-ht[i];return(abs(q)>9?ht[i]-ht[i-1]:q)/4},inM=x=>mud.some(m=>x>m[0]&&x<m[1]);
 const fmt=t=>(lang=='tr'?t.toFixed(2).replace('.',','):t.toFixed(2)),medal=(i,t)=>t<=GOLD[i]*1.02?0:t<=GOLD[i]*1.09?1:t<=GOLD[i]*1.22?2:3,bt=i=>+store('camurluk.t'+i)||0;
 self.attract=()=>{tn=0;reset();b.x=420;b.y=gy(420);cam=300;cd=0;say();let u=0;while(u<5&&bt(u)&&medal(u,bt(u))<3)u++;self.MODES=X.n.slice(0,u+1).map((_,i)=>[()=>`${i+1}. ${X.n[i]}${bt(i)?`<br><small>${fmt(bt(i))} · ${X.md[medal(i,bt(i))]}</small>`:''}`,i])};
-function reset(){build(TR[tn]);b={x:90,y:0,v:0,vx:0,vy:0,a:0,w:0,air:0,heat:20,off:0,down:0,rot:0,wh:0,best:0};cam=0;cy=0;tm=0;cd=1.8;dirt=0;parts=[];msg=0;fin=0;shake=0;rec=[];gh=0;try{gh=JSON.parse(store('camurluk.g'+tn))}catch(e){}}
-function begin(m){tn=m;reset();say(X.n[tn],1.6)}
+function reset(){build(TR[tn]);b={x:90,y:0,v:0,vx:0,vy:0,a:0,w:0,air:0,heat:20,off:0,down:0,rot:0,wh:0,best:0};cam=0;cy=0;tm=0;cd=1.8;dirt=0;parts=[];msg=0;fin=0;shake=0;rec=[90,0,0];gh=0;try{gh=JSON.parse(store('camurluk.g'+tn))}catch(e){}}
+function begin(m){tn=m;reset();hud();say(X.n[tn],1.6)}
 const note=(s,c)=>msg={s,c,t:0},dust=(n,c,s=60)=>{for(let i=0;i<n;i++)parts.push({x:b.x-9+rnd(6,-6),y:b.y-1,vx:rnd(20,-s)+b.vx*.25,vy:rnd(-10,-s*1.3),t:rnd(.7,.3),c,r:rnd(3.4,1.2)})};
 function crash(){b.down=1.5;b.air=0;b.v=0;b.cr=b.a;shake=.3;note(X.crash,1);noise(.35,.4,900,0,.2);tone(-4,.1,.3,'sawtooth',0,-14);dust(16,1,110)}
 function update(dt){
@@ -82,7 +82,7 @@ function update(dt){
   if(b.x>=len&&!fin){fin=.01;for(let i=0;i<5;i++)tone([0,4,7,12,16][i]+7,.09,.18,'square',i*.09);const o=bt(tn);prev=o;if(!o||tm<o){store('camurluk.t'+tn,tm.toFixed(2));store('camurluk.g'+tn,JSON.stringify(rec))}}
   if(fin&&(fin+=dt)>1.6){const t=tm,k=medal(tn,t),B=bt(tn),ex=[];if(tn<5&&medal(tn,B)<3)ex.push([()=>X.next,()=>start(tn+1)]);
     const all=tn==5&&k<3;let s=0;for(let i=0;i<6;i++)s+=bt(i);
-    over(()=>all?X.win:X.md[k],()=>all?X.wp:k==3?X.need:X.n[tn],[[fmt(t),()=>X.time],[fmt(B),()=>X.best],k>0&&!all?[fmt(GOLD[tn]*1.02),()=>X.md[0]]:[fmt(s),()=>X.sum]],ex);return}
+    over(()=>all?X.win:X.md[k],()=>all?X.wp:k==3&&tn<5&&!ex[0]?X.need:X.n[tn],[[()=>fmt(t),()=>X.time],[()=>fmt(B),()=>X.best],k>0&&!all?[()=>fmt(GOLD[tn]*1.02),()=>X.md[0]]:[()=>fmt(s),()=>X.sum]],ex);return}
   hud();
 }
 let sid_=0;

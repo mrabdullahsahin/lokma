@@ -39,7 +39,7 @@ self.attract=()=>{
   const s=store(ID);self.MODES=s?[[()=>X.cont,1],[()=>X.go,0]]:[[()=>X.go,0]];
   G=[...Array(16)].map((_,i)=>i%3?{h:i*5%8,s:i%3-1+(i%2),g:3,w:1,p:i}:0);G.forEach(c=>c&&(c.s%=3));known=[];sel=-1;step=9;
 };
-function begin(m){
+function begin(m){modeWas=0;
   clock=picked=won=0;known=[K(0,0),K(5,1)];sel=known[0];G=Array(16).fill(0);step=0;
   if(m)try{({G,known,sel,clock,picked,won}=JSON.parse(store(ID)));step=9}catch(e){}
   parts=[];bees=[];if(!m)say(X.hint[0],6);

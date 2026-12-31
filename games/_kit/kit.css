@@ -7,9 +7,9 @@ button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border:0;curs
 #hud{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:4px 18px;padding:4px 6px 4px 14px;min-height:52px;font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none}
 #hh{flex:1;display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
 #hud button{pointer-events:auto;padding:0 10px}
-#msg{position:absolute;left:50%;top:64px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:8px 16px;background:var(--pf);color:var(--pb);font-weight:700;text-align:center;pointer-events:none}
+#msg{position:absolute;left:50%;top:var(--mt,64px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:8px 16px;background:var(--pf);color:var(--pb);font-weight:700;text-align:center;pointer-events:none}
 #pn{position:absolute;inset:0;margin:auto;width:min(430px,calc(100% - 24px));height:fit-content;max-height:calc(100% - 24px);overflow:auto;padding:26px;background:var(--pb);color:var(--pf);display:grid;gap:14px}
-#pn h1{font-size:44px;line-height:1;text-wrap:balance}
+#pn h1{font-size:min(44px,11vw);line-height:1;text-wrap:balance}
 #pn ul{padding-left:1.1em;display:grid;gap:6px}
 .go{display:grid;gap:8px}
 .go button{min-height:50px;border:2px solid;border-radius:inherit}
@@ -27,3 +27,4 @@ dd{font-size:32px;font-weight:700;line-height:1.1}
 #pad .x b{width:46px;height:46px;border-radius:10px}
 #pad .U{grid-area:1/2}#pad .L{grid-area:2/1}#pad .R{grid-area:2/3}#pad .D{grid-area:3/2}
 @media(max-height:480px){#pn{padding:14px 18px;gap:8px;width:min(560px,96%)}#pn h1{font-size:30px}#pn ul{font-size:14px;gap:2px}.go button{min-height:44px}}
+@media(max-width:340px){#pn{padding:16px;gap:8px}}

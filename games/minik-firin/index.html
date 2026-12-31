@@ -27,7 +27,7 @@ const RC=[[0,[[0,.6],[1,.4]],.55],[1,[[0,.5],[3,.5],[1,.35]],.45],[0,[[0,.7],[2,
 const IC=['#fff6e3','#f4f8ff','#ffffff','#ffc93c','#6b3a1e','#e8304f'];
 let n,ph,i,lvl,pour,err,mix,ang,heat,wait,stars,got,ps=[],jars,bowl,oven,card,dough,fx,spill,spin=0;
 self.resize=(w,h)=>{
-  if(h>w){W=330;H=clamp(330*h/w,540,640);card=[165,74];jars=[0,1,2,3,4,5].map(k=>[58+k%3*107,190+floor(k/3)*84]);bowl=[92,H-96];oven=[246,H-100]}
+  if(h>w){W=330;H=clamp(330*h/w,540,640);card=[165,74];jars=[0,1,2,3,4,5].map(k=>[58+k%3*107,178+floor(k/3)*94]);bowl=[76,H-96];oven=[250,H-100]}
   else{W=600;H=318;card=[92,150];jars=[0,1,2,3,4,5].map(k=>[214+k*68,66]);bowl=[290,226];oven=[486,212]}
 };
 self.attract=()=>{n=2;ph='m';i=1;lvl=.4;got=[1];pour=-1;err=0;mix=0;heat=0;stars=0;fx=[];dough='#fff6e3';spill=0};
@@ -64,7 +64,7 @@ function update(dt){
     if(hit.A)pour=R()[1][i][0];else if(pour>=0&&keyPour&&!keys.A)letGo();keyPour=keys.A;
     if(pour>=0){lvl+=dt*(.34+n*.022);if(random()<.4)noise(.05,.05,pour==2?700:3000);
       const[a,b]=jars[pour];for(let j=0;j<2;j++)ps.push({x:a+rnd(4,-4),y:b+30,tx:bowl[0]+rnd(22,-22),t:0,c:IC[pour]});if(lvl>1){lvl=1;letGo()}}
-  }else if(ph=='s'){if(hit.L||hit.R||hit.U||hit.D||hit.A){stirBy(.42);spin+=.8}}
+  }else if(ph=='s'){if(hit.L||hit.R||hit.U||hit.D||hit.A){stirBy(2.5);spin+=.8}}
   else if(ph=='b'){heat+=dt*(.105+n*.009);if(hit.A)take();else if(heat>1.12)take()}
   else if((wait-=dt)<=0){if(++n>7){const b=best(stars);over(()=>X.win,()=>X.wp(stars),[[stars+'/24',()=>X.star],[b,()=>X.best]])}else load()}
   if(!live)return;

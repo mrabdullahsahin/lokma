@@ -15,12 +15,12 @@
 <script>
 const ID='patlak-misir',TX={tr:{
  t:'Patlak Mısır',p:'Film başlamak üzere, kova boş. Kızgın tavaya mısır bırak, patlat, topla. Tek kural: patlarken yolunda durma.',
- r:['Mısır bırak, geri çekil. Dört yana patlar, tereyağını eritir.','Patlayanları topla. Üstüne bir daha patlatırsan yanar.','Yanık taneler dokunur, tuzluklar mısırını yer. İkisini de patlatabilirsin.'],
+ r:['Boşluk ya da ● ile mısır bırak, geri çekil. Dört yana patlar, tereyağını eritir.','Patlayanları topla. Üstüne bir daha patlatırsan yanar.','Yanık taneler dokunur, tuzluklar mısırını yer. İkisini de patlatabilirsin.'],
  go:'Tavayı ısıt',m:'Film',win:'Alkışlar sana',wp:'Sekiz film, sekiz dolu kova. Sinemacı seni maaşa bağladı.',lost:'Tava soğudu',lp:'Seyirci çerezle idare edecek.',late:'Film başladı! Bir can gitti.',pop:'mısır',full:'Kova doldu!',up:['+1 mısır','Daha uzağa','Daha hızlı','Tekme!'],
  f:['Uzaylı Tost','Kaptan Terlik','Son Vapur','Turşunun Dönüşü','Kayıp Çorap','Dev Nohut','Çöl Faresi Zühtü','Gala Gecesi']
 },en:{
  t:'Popcorn',p:'The film is about to start and the bucket is empty. Drop kernels in the hot pan, pop them, pick them up. One rule: don’t stand in the way.',
- r:['Drop a kernel and step back. It pops four ways and melts butter.','Pick up what pops. Pop over it again and it burns.','Burnt kernels hurt, salt shakers eat your popcorn. You can pop them both.'],
+ r:['Drop a kernel with space or ● and step back. It pops four ways and melts butter.','Pick up what pops. Pop over it again and it burns.','Burnt kernels hurt, salt shakers eat your popcorn. You can pop them both.'],
  go:'Heat the pan',m:'Film',win:'A standing ovation',wp:'Eight films, eight full buckets. The cinema has put you on the payroll.',lost:'The pan went cold',lp:'The audience will have to make do with nuts.',late:'The film has started! You lose a life.',pop:'popcorn',full:'Bucket full!',up:['+1 kernel','Longer pop','Faster','Kick!'],
  f:['The Alien Toast','Captain Slipper','The Last Ferry','Return of the Pickle','The Missing Sock','Giant Chickpea','Desert Mouse Zoe','Opening Night']
 }};
@@ -28,7 +28,7 @@ const ID='patlak-misir',TX={tr:{
 self.PAD='|A';self.PADT={A:'●'};self.STICK=1;
 self.SONG={bpm:126,v:[['triangle',.07,.12,'-12 . 0 . -17 . 0 . -12 . 0 . -17 . -15 -13 -10 . 2 . -15 . 2 . -10 . 2 . -5 . -7 -10'],['square',.02,.07,'12 . 16 19 . 16 21 19 . 16 12 . 14 . 16 . 14 . 17 21 . 17 23 21 . 17 14 . 11 . 7 .'],['n',.02,.03,'. . 5000 . . . 5000 .']]};
 const Z=24;let tall=0,C=13,R=9,gr,hd,pc,hot,ks,en,P,lv,lives,got,need,tl,total,fx,shake,done,sq,rg,pops;
-self.resize=(w,h)=>{const t=+(h>w);if(t!=tall){const[c,r]=[C,R],tr=a=>a&&Array.from({length:c*r},(_,i)=>a[(i%r)*c+floor(i/r)]);gr=tr(gr);hd=tr(hd);pc=tr(pc);hot=tr(hot);for(const o of[P,...(ks||[]),...(en||[]),...(fx||[]),...(pops||[])])if(o){[o.x,o.y]=[o.y,o.x];if(o.dx!=null)[o.dx,o.dy]=[o.dy,o.dx]}C=r;R=c}tall=t;W=C*Z+16;H=R*Z+34};
+self.resize=(w,h)=>{const t=+(h>w);if(t!=tall){const[c,r]=[C,R],tr=a=>a&&Array.from({length:c*r},(_,i)=>a[(i%r)*c+floor(i/r)]);gr=tr(gr);hd=tr(hd);pc=tr(pc);hot=tr(hot);for(const o of[P,...(ks||[]),...(en||[]),...(fx||[]),...(pops||[])])if(o){[o.x,o.y]=[o.y,o.x];if(o.dx!=null){[o.dx,o.dy]=[o.dy,o.dx];if(o.tx!=null)[o.tx,o.ty]=[o.ty,o.tx]}}C=r;R=c}tall=t;W=C*Z+16;H=R*Z+34};
 const seed=s=>()=>(s=s*16807%2147483647)/2147483647,I=(x,y)=>round(y)*C+round(x),inn=(x,y)=>x>=0&&y>=0&&x<C&&y<R,D4=[[1,0],[-1,0],[0,1],[0,-1]];
 const kAt=(x,y)=>ks.find(k=>round(k.x)==x&&round(k.y)==y),free=(x,y)=>inn(x,y)&&!gr[I(x,y)];
 function load(){

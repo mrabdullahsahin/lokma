@@ -7,7 +7,7 @@
 <style>
 :root{--bg:#f0b45a;--fg:#0f3b47;--pb:#f7e8c9;--pf:#0f3b47;--ac:#d9432a;--at:#fff;--f:"Franklin Gothic Medium","Arial Narrow","Roboto Condensed",Arial,sans-serif}
 /*KITCSS*/
-#pn{border-radius:0;border-top:12px solid #d9432a;border-bottom:12px solid #0f3b47}#pn h1{font-size:64px;text-transform:uppercase}#hh{font-size:18px}
+#pn{border-radius:0;border-top:12px solid #d9432a;border-bottom:12px solid #0f3b47}#pn h1{font-size:min(64px,12.5vw);text-transform:uppercase}#hh{font-size:18px}
 </style>
 </head>
 <body>
@@ -34,7 +34,7 @@ const bad=(s,x,y)=>s.some(([a,b])=>x+a<0||x+a>=N||y+b>=R||y+b>=0&&B[y+b][x+a]!=n
 const blank=()=>[...Array(R)].map(()=>Array(N).fill(null));
 self.attract=()=>{lv=1;B=blank();for(let x=0;x<N;x++)for(let y=0;y<[3,4,2,5,3,4,2,3][x];y++)B[R-1-y][x]=(x*3+y*2)%4;cur=0;nx=mk();tilt=0;hold=0;need=1;clr=0;score=0;lean=0};
 function begin(){lv=0;score=0;port()}
-function port(){lv++;B=blank();hold=0;need=18+lv*6;tilt=tv=lean=0;clr=0;nx=mk();spawn();say(X.ports[lv-1],2)}
+function port(){lv++;B=blank();hold=0;need=18+lv*6;tilt=tv=lean=wet=0;clr=0;nx=mk();spawn();say(X.ports[lv-1],2)}
 function spawn(){cur=nx;nx=mk();cur.x=floor((N-wd(cur.s))/2);cur.y=-ht(cur.s)+1;fall=0;chain=0;if(bad(cur.s,cur.x,cur.y+1)&&bad(cur.s,cur.x,cur.y))end(X=>[X.full,X.fp])}
 const end=f=>{const b=best(score);noise(.3,.8,500,0,.2);tone(-8,.14,.8,'sawtooth',0,-9);over(()=>f(X)[0],()=>f(X)[1],[[score,()=>X.pts],[lv+'/8',()=>X.port],[b,()=>X.best]])};
 const turn=()=>{const h=ht(cur.s),s=cur.s.map(([a,b])=>[h-1-b,a]);for(const d of[0,-1,1,-2,2])if(!bad(s,cur.x+d,cur.y)){cur.s=s;cur.x+=d;tone(9,.04,.05,'square');return}};
@@ -96,7 +96,7 @@ function draw(){
   if(wet>0&&!calm){g.globalAlpha=min(.6,wet*.3)*(.6+.4*sin(T*16));rect(tilt>0?0:-w,-R*Q,w,R*Q,'#d9432a');g.globalAlpha=1}
   // gövde
   poly([-w-34,0,w+40,0,w+22,Q*1.6,w+6,Q*2.7,-w-8,Q*2.7,-w-24,Q*1.6],'#0f3b47');poly([-w-28,Q*1.15,w+29,Q*1.15,w+22,Q*1.6,w+6,Q*2.7,-w-8,Q*2.7,-w-22,Q*1.6],'#d9432a');rect(-w-34,-3,w*2+74,6,'#f7e8c9');
-  for(let i=0;i<7;i++)disc(-w+10+i*(w*2-20)/6,Q*.65,3.4,'#f7e8c9');text(X.t.toUpperCase(),0,Q*1.85,Q*.78,'#f7e8c9');
+  for(let i=0;i<7;i++)disc(-w+10+i*(w*2-20)/6,Q*.65,3.4,'#f7e8c9');text(X.t.toLocaleUpperCase(lang),0,Q*1.85,Q*.78,'#f7e8c9');
   box(-w-30,-Q*1.9,24,Q*1.9,2,'#f7e8c9');rect(-w-26,-Q*1.5,16,Q*.5,'#0f3b47');rect(-w-24,-Q*3.1,11,Q*1.2,'#d9432a');rect(-w-24,-Q*2.8,11,4,'#f7e8c9');
   const cell=(x,y,k)=>{g.save();g.translate((x-N/2+.5)*Q,(y-R+.5)*Q);crate(k,Q);g.restore()};
   for(let y=0;y<R;y++)for(let x=0;x<N;x++)if(B[y][x]!=null)cell(x,y,B[y][x]);

@@ -36,10 +36,11 @@ function spawn(any){
 }
 const add=(t,x,y,c='#22335c')=>fx.push({t,x,y,a:0,c});
 function caught(){warn++;pull=0;shake=.3;add(X.see,W/2,H*.4,'#d43d3d');tone(-7,.14,.5,'sawtooth',0,-6);tc=2;tt=1.3;if(warn>2)end(0)}
-const end=w=>{const b=best(score);over(()=>w?X.win:X.lost,()=>w?X.wp:X.lp,[[score,()=>X.pts],['%'+round(hitsN/max(1,shotsN)*100),()=>X.acc],[b,()=>X.best]])};
+const pct=()=>{const n=round(hitsN/max(1,shotsN)*100);return lang=='tr'?'%'+n:n+'%'};
+const end=w=>{const b=best(score);over(()=>w?X.win:X.lost,()=>w?X.wp:X.lp,[[score,()=>X.pts],[pct,()=>X.acc],[b,()=>X.best]])};
 self.down=(x,y)=>{pull={x,y,dx:0,dy:0}};
 self.move=(x,y)=>{if(!pull)return;const a=pull.x-x,b=pull.y-y,l=hypot(a,b),q=min(90,l);pull.dx=l?a/l*q:0;pull.dy=l?b/l*q:0};
-self.up=()=>{if(pull&&hypot(pull.dx,pull.dy)>14)fire(pull.dx,pull.dy);pull=0};
+self.up=x=>{if(x==x&&pull&&hypot(pull.dx,pull.dy)>14)fire(pull.dx,pull.dy);pull=0};
 function fire(a,b){if(tc==2){caught();return}if(shots.length>5)return;const k=7.4;shotsN++;shots.push({x:base[0],y:base[1]-14,vx:a*k,vy:b*k,r:0});tone(7,.12,.12,'triangle',0,-14);noise(.1,.05,3000)}
 function update(dt){
   shake=max(0,shake-dt);time-=dt;
@@ -58,8 +59,8 @@ function update(dt){
   for(const s of shots){
     s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=300*dt;s.r+=dt*14;
     for(const b of birds)if(!b.dead&&hypot(s.x-b.x,(s.y-b.y)*1.1)<(b.k<4?19:15)*b.z){
-      if(b.k>3){add(X.no+' -20',b.x,b.y,'#d43d3d');score=max(0,score-20);tone(-4,.12,.3,'triangle',0,-5);b.v*=1.7;s.n=9;continue}
-      b.dead=1;b.vy=-60;b.r=0;s.n=(s.n||0)+1;hitsN++;got++;const v=(b.k==3?30:b.k==2?20:b.k==1?15:10)*s.n;score+=v;add('+'+v+(s.n>1?' ×'+s.n:''),b.x,b.y-10,b.k==3?'#c98a00':'#22335c');
+      if(b.k>3){add(X.no+' -20',b.x,b.y,'#d43d3d');score=max(0,score-20);tone(-4,.12,.3,'triangle',0,-5);b.v*=1.7;s.x_=1;break}
+      b.dead=1;b.vy=-60;b.r=0;s.n=(s.n||0)+1;hitsN+=s.n<2;got++;const v=(b.k==3?30:b.k==2?20:b.k==1?15:10)*s.n;score+=v;add('+'+v+(s.n>1?' ×'+s.n:''),b.x,b.y-10,b.k==3?'#c98a00':'#22335c');
       tone(10+s.n*3+b.k*2,.1,.15,'square');noise(.12,.12,2600);for(let i=0;i<6;i++)ink.push({x:b.x,y:b.y,vx:rnd(90,-90),vy:rnd(20,-90),t:1,r:rnd(6),c:b.k==3?'#ffce3d':'#fff'})}
     if(s.y>H+20||s.x<-20||s.x>W+20)s.x_=1;
   }

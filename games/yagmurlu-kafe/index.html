@@ -42,8 +42,8 @@ function arrive(){
 const add=(t,x,y,c='#fdf3dc')=>fx.push({t,x,y,a:0,c});
 self.down=(x,y)=>{
   // müşteriye dokun: tepsiyi ver
-  for(const q of guests){const[a,b]=seat(q.s);if(q.in>=1&&!q.out&&abs(x-a)<48&&abs(y-b)<64){give(q,a,b);return}}
-  for(const[a,b,k]of stations)if(abs(x-a)<(k>1?33:44)&&abs(y-b)<42){use(k,a,b);return}
+  for(const q of guests){const[a,b]=seat(q.s);if(q.in>=1&&!q.out&&abs(x-a)<48&&y-b<40&&b-y<64){give(q,a,b);return}}
+  for(const[a,b,k]of stations)if(abs(x-a)<(k>1?33:44)&&abs(y-b)<(k>8?24:42)){use(k,a,b);return}
   const[a,b]=trayP();if(abs(x-a)<50&&abs(y-b)<36&&guests.length==1){const q=guests[0];if(q.in>=1&&!q.out)give(q,...seat(q.s))}
 };
 function use(k,a,b){
@@ -53,7 +53,7 @@ function use(k,a,b){
   if(!c.on){c.on=1;c.f=0;noise(.05,.5,1800);return}
   if(tray.length>4)return;
   c.on=0;
-  if(c.f<.72){add(X.weak,a,b-50);noise(.1,.1,400)}else{tray.push(k);const perf=c.f>.84;if(perf){coins+=2;add('+2',a,b-50,'#ffd76a')}tone(perf?16:9,.1,.2,'triangle')}
+  if(c.f<.72){add(X.weak,a,b-50);noise(.1,.1,400)}else{tray.push(k);const perf=c.f>.76;if(perf){coins+=2;add('+2',a,b-50,'#ffd76a')}tone(perf?16:9,.1,.2,'triangle')}
   c.f=0;
 }
 function give(q,a,b){
@@ -105,9 +105,9 @@ function guest(q){
   g.strokeStyle='#2b2119';g.lineWidth=1.8;g.beginPath();q.ok||m>0?g.arc(a,b-6+bob,5,.3,PI-.3):m?g.arc(a,b+1+bob,5,PI+.4,-.4):(g.moveTo(a-4,b-3+bob),g.lineTo(a+4,b-3+bob));g.stroke();g.restore();
   if(q.in>=1&&!q.out){
     // ileri günlerde balon bir süre sonra kapanır; dokunmadan önce akılda tutmak gerekir
-    const hide=day>3&&q.mem>4.5+q.o.length&&q.mem%6>1.6,n=q.o.length,w=max(44,n*25+12),y=b0-68,c=clamp(a,x0+w/2+4,x1-w/2-4);
+    const hide=day>3&&q.mem>4.5+q.o.length&&q.mem%6>1.6,n=q.o.length,st=tall()?min(25,86/n):25,w=max(44,n*st+12),y=b0-68,c=clamp(a,x0+w/2+4,x1-w/2-4);
     box(c-w/2,y-19,w,38,12,'#fffaf0');poly([a-6,y+17,a+6,y+17,a,y+26],'#fffaf0');
-    if(hide)text('· · ·',c,y,20,'#a89a84');else q.o.forEach((k,i)=>item(k,c+(i-(n-1)/2)*25,y,.72));
+    if(hide)text('· · ·',c,y,20,'#a89a84');else q.o.forEach((k,i)=>item(k,c+(i-(n-1)/2)*st,y,.0288*st));
     rect(c-w/2+8,y+13,w-16,3,'#e8dcc4');rect(c-w/2+8,y+13,(w-16)*max(0,q.p),3,q.p>.5?'#5a8f7b':q.p>.25?'#d9a441':'#c4492d');
   }
 }

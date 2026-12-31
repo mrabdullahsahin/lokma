@@ -23,13 +23,13 @@ const vx=e=>(e.clientX-ox)/S,vy=e=>(e.clientY-oy)/S;
 
 // ---------- panel ----------
 const hudSet=h=>{if($('hh').h!=h)$('hh').innerHTML=$('hh').h=h};
-let sayT;
-const say=(t,s=3)=>{clearTimeout(sayT);$('msg').hidden=!t;$('msg').textContent=t||'';if(t&&s)sayT=setTimeout(say,s*1e3)};
+let sayT,ov=0; // ov: oyun bitince hemen gelen tuş basışı düğmeyi tetiklemesin
+const say=(t,s=3)=>{clearTimeout(sayT);$('msg').hidden=!t;$('msg').textContent=t||'';$('msg').style.setProperty('--mt',max(64,$('hud').offsetHeight+10)+'px');if(t&&s)sayT=setTimeout(say,s*1e3)};
 const panel=(html,btns)=>{
   panelNow=()=>panel(html,btns);
   const p=$('pn');p.hidden=0;
   p.innerHTML=html()+'<div class="go">'+btns.map((b,i)=>`<button id="b${i}">${b[0]()}</button>`).join('')+`</div><div class="ft"><button id="bl">${X.o}</button><button id="bs">${mute?X.on:X.off}</button>${self.LOKMA||''}</div>`;
-  btns.forEach((b,i)=>$('b'+i).onclick=e=>{audio();b[1](e.target)});
+  btns.forEach((b,i)=>$('b'+i).onclick=e=>{audio();if(performance.now()-ov>500)b[1](e.target)});
   $('bl').onclick=()=>{lang=lang=='tr'?'en':'tr';store('lang',lang);setLang();panelNow()};
   $('bs').onclick=()=>{mute=!mute;store('mute',+mute);audio();if(out)out.gain.value=mute?0:.7;panelNow()};
   $('ps').textContent=X.pause;
@@ -45,9 +45,9 @@ const start=m=>{
 };
 const best=(v,k='')=>{k=ID+'.best'+k;const b=+store(k)||0;if(v>b)store(k,v);return max(v,b)};
 // bitiş ekranı: s=[[değer,etiket],...]
-const over=(h,p,s,extra=[])=>{live=0;$('pad').hidden=1;say();panel(()=>`<h1>${h()}</h1>${p?`<p>${p()}</p>`:''}<dl>${s.map(([v,l])=>`<div><dt>${l()}</dt><dd>${v}</dd></div>`).join('')}</dl>`,[...extra,[()=>X.again,()=>start(modeWas)],[()=>X.menu,title]])};
+const over=(h,p,s,extra=[])=>{live=0;ov=performance.now();$('pad').hidden=1;say();panel(()=>`<h1>${h()}</h1>${p?`<p>${p()}</p>`:''}<dl>${s.map(([v,l])=>`<div><dt>${l()}</dt><dd>${v.call?v():v}</dd></div>`).join('')}</dl>`,[...extra,[()=>X.again,()=>start(modeWas)],[()=>X.menu,title]])};
 const pause=v=>{
-  if(!live||paused==v)return;paused=v;for(const k in keys)keys[k]=0;
+  if(!live||paused==v)return;paused=v;if(v)self.up?.(NaN,NaN);for(const k in keys)keys[k]=0;
   if(v)panel(()=>`<h1>${X.pause}</h1><ul>${X.r.map(r=>`<li>${r}`).join('')}</ul>`,[[()=>X.res,()=>pause(0)],[()=>X.menu,title]]);
   else $('pn').hidden=1;
 };
@@ -58,7 +58,7 @@ let touch=matchMedia('(pointer:coarse)').matches;
 const keys={},hit={},KM={ArrowRight:'R',KeyD:'R',ArrowLeft:'L',KeyA:'L',ArrowUp:'U',KeyW:'U',ArrowDown:'D',KeyS:'D',Space:'A',KeyZ:'A',KeyJ:'A',Enter:'A',KeyX:'B',KeyK:'B',ShiftLeft:'B',ShiftRight:'B'};
 const press=(k,v)=>{if(v&&!keys[k])hit[k]=1;keys[k]=v};
 addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;if(!live&&e.repeat)e.preventDefault();
   const k=KM[e.code];
   if(e.code=='Escape'||e.code=='KeyP'){if(!e.repeat&&live)pause(paused?0:1)}
   else if(live&&!paused&&k&&e.target!=$('ps')){press(k,1);audio();e.preventDefault()}

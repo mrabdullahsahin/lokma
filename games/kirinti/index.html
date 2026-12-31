@@ -46,7 +46,7 @@ const under=o=>hypot(o.x-nest.x,o.y-nest.y)<27||shade.some(s=>o.x>s.x&&o.x<s.x+s
 const add=(t,x,y)=>fx.push({t,x,y,a:0});
 function hurt(m){
   if(inv>0)return;lives--;shake=.3;add(m,ant.x,ant.y);noise(.3,.3,900,0,.2);tone(-6,.12,.4,'sawtooth',0,-12);
-  for(const k of ant.c)crumbs.push({x:clamp(ant.x+rnd(16,-16),9,W-9),y:clamp(ant.y+rnd(16,-16),9,H-9),k,r:rnd(6)});
+  for(const k of ant.c){let x,y;do{x=ant.x+rnd(16,-16);y=ant.y+rnd(16,-16)}while(blocked(x,y,4));crumbs.push({x,y,k,r:rnd(6)})}
   ant={x:nest.x-(tall?16:22),y:nest.y-(tall?22:16),a:PI,c:[]};inv=2;trail=[];
   if(lives<1){const b=best(total);over(()=>X.lost,()=>X.lp,[[n+'/8',()=>X.night],[total,()=>X.crumbs],[b,()=>X.best]])}
 }
