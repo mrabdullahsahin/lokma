@@ -1,5 +1,6 @@
 // Bağımlılıksız statik derleyici: node tools/build.mjs  →  dist/
 import fs from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { inline } from './inline.mjs';
 
 const SITE = (process.env.SITE_URL ?? 'https://abdullahsahin.org/lokma').replace(/\/$/, '');
@@ -18,6 +19,9 @@ const ld = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const T = Object.fromEntries(LANGS.map(l => [l, json(`site/i18n/${l}.json`)]));
 const games = json('games/games.json').map(g => ({ ...g, size: fs.statSync(`games/${g.slug}/${g.zip}`).size }));
 for (const g of games) if (g.size > LIMIT) throw new Error(`${g.slug} 13 KB sınırını aşıyor: ${g.size}`);
+// ana yemekler: 13 KB sınırı dışında. Boyut, tarayıcının gerçekten indirdiği (gzip) bayt
+const mains = json('games/mains.json').map(g => { const d = `games/${g.slug}/build`; return { ...g, main: true, dir: d, size: fs.readdirSync(d).reduce((n, f) => n + (f.endsWith('.woff2') ? fs.statSync(`${d}/${f}`).size : gzipSync(fs.readFileSync(`${d}/${f}`)).length), 0) }; });
+const dish = mains[0], all = [...games, ...mains];
 const hat = games[0];
 const today = (process.env.BUILD_DATE ? new Date(process.env.BUILD_DATE) : new Date()).toISOString().slice(0, 10);
 const ver = Date.now().toString(36);
@@ -80,8 +84,8 @@ function page(l) {
       { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Lokma', url: `${SITE}/`, logo: `${SITE}/icon-512.png`, sameAs: [REPO] },
       { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Lokma', alternateName: ['Lokma Games', 'لقمة'], url: `${SITE}/`, inLanguage: LANGS, publisher: { '@id': `${SITE}/#org` } },
       { '@type': 'CollectionPage', '@id': `${urlOf(l)}#page`, url: urlOf(l), name: t.title, description: t.desc, inLanguage: l, isPartOf: { '@id': `${SITE}/#site` }, primaryImageOfPage: `${SITE}/${ogImg(l)}`,
-        mainEntity: { '@type': 'ItemList', numberOfItems: games.length, itemListElement: games.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/${g.slug}/`, name: gname(g, l) })) } },
-      ...games.map(g => gameLd(g, l)),
+        mainEntity: { '@type': 'ItemList', numberOfItems: all.length, itemListElement: all.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/${g.slug}/`, name: gname(g, l) })) } },
+      ...all.map(g => gameLd(g, l)),
       { '@type': 'FAQPage', '@id': `${urlOf(l)}#faq`, inLanguage: l, mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
   };
@@ -134,6 +138,7 @@ ${fonts.map(f => `<link rel="preload" href="${up}fonts/${f}.woff2" as="font" typ
   <a class="logo" href="${up || './'}${l === ROOT ? '' : l + '/'}" translate="no">L<span class="vh">o</span>${biteBall}kma</a>
   <nav aria-label="Lokma">
     <a class="nl" href="#menu">${esc(t.nav.menu)}</a>
+    <a class="nl" href="#ana-yemek">${esc(t.nav.main)}</a>
     <a class="nl" href="#bytes">${esc(t.nav.bytes)}</a>
     <a class="nl" href="#faq">${esc(t.nav.faq)}</a>
     <details class="lang"><summary aria-label="${l.toUpperCase()}, ${esc(t.nav.lang)}: ${esc(t.name)}">${icon.globe}<span>${l.toUpperCase()}</span></summary>
@@ -191,6 +196,18 @@ ${fonts.map(f => `<link rel="preload" href="${up}fonts/${f}.woff2" as="font" typ
   </div>
 </section>
 
+<section class="main" id="ana-yemek">
+  <div class="wrap duo">
+    <div>
+      <h2>${esc(t.main.h).replace(/: | : /, m => m.trimEnd() + '<br>')}</h2>
+      <p class="lead">${esc(t.main.p)}</p>
+      <a class="btn" href="${up}${dish.slug}/?lang=${l}">${esc(t.main.play)}</a>
+    </div>
+    <ul>${t.main.facts.map(x => `<li>${esc(fill(x, { kb: kb(l, dish.size, 0) }))}</li>`).join('')}</ul>
+  </div>
+  <a class="pic" href="${up}${dish.slug}/?lang=${l}" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="${up}img/kaf-m.webp" width="900" height="1000"><img src="${up}img/kaf.webp" width="1920" height="900" alt="${esc(t.main.alt)}" loading="lazy" decoding="async"></picture></a>
+</section>
+
 <section class="bytes" id="bytes">
   <div class="wrap duo">
     <h2>${esc(t.bytes.h)}</h2>
@@ -232,11 +249,11 @@ for (const l of LANGS) {
 }
 
 // ---------- oyun sayfaları: kaynak oyun + SEO başlığı + siteye dönüş + vitrin kipi ----------
-for (const g of games) {
+for (const g of all) {
   const d = `dist/${g.slug}`, url = `${SITE}/${g.slug}/`;
   fs.mkdirSync(d, { recursive: true });
-  copyFile(`games/${g.slug}/${g.zip}`, `${d}/${g.zip}`);
-  const desc = `${T.tr.games[g.slug]} ${T.en.games[g.slug]} ${(g.size / 1024).toFixed(1)} KB.`;
+  if (g.main) copyDir(g.dir, d); else copyFile(`games/${g.slug}/${g.zip}`, `${d}/${g.zip}`);
+  const desc = `${T.tr.games[g.slug]} ${T.en.games[g.slug]} ${g.main ? '' : (g.size / 1024).toFixed(1) + ' KB.'}`.trim();
   const title = `${g.names.tr} / ${g.names.default} | Lokma`;
   const head = `<title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -255,10 +272,10 @@ for (const g of games) {
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script type="application/ld+json">${ld({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Lokma', url: `${SITE}/` }, gameLd(g, 'en'), { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Lokma', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: `${g.names.tr} / ${g.names.default}`, item: url }] }] })}</script>
-<script>{const l=new URLSearchParams(location.search).get('lang');const o=${JSON.stringify(LANGS)}.includes(l);if(o)try{localStorage.h13l=localStorage['lokma.lang']=l=='tr'?l:'en'}catch(e){}
+${g.main ? '' : `<script>{const l=new URLSearchParams(location.search).get('lang');const o=${JSON.stringify(LANGS)}.includes(l);if(o)try{localStorage.h13l=localStorage['lokma.lang']=l=='tr'?l:'en'}catch(e){}
 LOKMA='<a href="../'+(o&&l!='tr'?l+'/':'')+'">Lokma</a>';
-if(location.hash=='#demo')document.write('<meta name="robots" content="noindex"><style>#pn,#leg,#msg{display:none!important}canvas{pointer-events:none}</style>')}</script>`;
-  const src = inline(`games/${g.slug}/index.html`).replace(/<title>.*?<\/title>/, () => head)
+if(location.hash=='#demo')document.write('<meta name="robots" content="noindex"><style>#pn,#leg,#msg{display:none!important}canvas{pointer-events:none}</style>')}</script>`}`;
+  const src = (g.main ? read(`${g.dir}/index.html`).replace('src="kaf.js"', `src="kaf.js?${ver}"`) : inline(`games/${g.slug}/index.html`)).replace(/<title>.*?<\/title>/, () => head)
     .replace('</body>', `<noscript><h1>${esc(g.names.tr + ' / ' + g.names.default)}</h1><p>${esc(desc)}</p><p>JavaScript gerekli / JavaScript required. <a href="../">Lokma</a></p></noscript>\n</body>`);
   fs.writeFileSync(`${d}/index.html`, src);
 }
@@ -283,7 +300,7 @@ ${LANGS.map(l => `  <url>
 ${alt}
     <image:image><image:loc>${SITE}/${ogImg(l)}</image:loc></image:image>
   </url>`).join('\n')}
-${games.map(g => `  <url>
+${all.map(g => `  <url>
     <loc>${SITE}/${g.slug}/</loc>
     <lastmod>${today}</lastmod>
     <image:image><image:loc>${SITE}/og/${g.slug}.jpg</image:loc></image:image>
@@ -296,11 +313,15 @@ const llms = `# Lokma
 
 > ${E.desc}
 
-Lokma is a small collection of free browser games. Every game ships as a zip of 13 KB (13,312 bytes) or less, the limit used by the js13kGames contest. "Lokma" is Turkish for "bite" and also a syrup-soaked fried dough dessert that is often handed out free on the street. There are no ads, accounts, cookies or analytics.
+Lokma is a small collection of free browser games. Every bite-sized game ships as a zip of 13 KB (13,312 bytes) or less, the limit used by the js13kGames contest. One larger game, the "main course", is not bound by that limit. "Lokma" is Turkish for "bite" and also a syrup-soaked fried dough dessert that is often handed out free on the street. There are no ads, accounts, cookies or analytics.
 
 ## Games
 
 ${games.map(g => `- [${g.names.default} (Turkish: ${g.names.tr})](${SITE}/${g.slug}/): ${E.games[g.slug]} ${(g.size / 1024).toFixed(1)} KB zipped, playable in ${g.languages.join(' and ')}, with touch, mouse or keyboard.`).join('\n')}
+
+## Main course
+
+${mains.map(g => `- [${g.names.default} (Turkish: ${g.names.tr})](${SITE}/${g.slug}/): ${E.games[g.slug]} A 3D action roguelike in a fairy-tale world drawn from Turkish and Near Eastern tales. ${kb('en', g.size, 0)} KB download, playable in ${g.languages.join(' and ')}, with keyboard and mouse, gamepad or touch.`).join('\n')}
 
 ## Pages
 
@@ -331,9 +352,9 @@ ${E.faq.items.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
 fs.writeFileSync('dist/site.webmanifest', JSON.stringify({
   name: 'Lokma', short_name: 'Lokma', description: T[ROOT].desc, lang: ROOT, start_url: './', scope: './', display: 'standalone', background_color: '#bcd46a', theme_color: '#bcd46a', categories: ['games'],
   icons: [{ src: 'icon.svg', type: 'image/svg+xml', sizes: 'any' }, { src: 'icon-192.png', type: 'image/png', sizes: '192x192' }, { src: 'icon-512.png', type: 'image/png', sizes: '512x512' }, { src: 'icon-maskable.png', type: 'image/png', sizes: '512x512', purpose: 'maskable' }],
-  shortcuts: games.map(g => ({ name: `${g.names.tr} / ${g.names.default}`, url: `./${g.slug}/` })),
+  shortcuts: all.map(g => ({ name: `${g.names.tr} / ${g.names.default}`, url: `./${g.slug}/` })),
 }, null, 1));
 fs.writeFileSync('dist/.nojekyll', '');
 const host = new URL(SITE).hostname;
 if (!BASE && !host.endsWith('github.io')) fs.writeFileSync('dist/CNAME', host + '\n');
-console.log(`dist hazır: ${LANGS.length} dil, ${games.length} oyun, ${SITE}`);
+console.log(`dist hazır: ${LANGS.length} dil, ${games.length} lokma, ${mains.length} ana yemek, ${SITE}`);

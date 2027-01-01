@@ -1,0 +1,19 @@
+[
+  {
+    "slug": "kaf",
+    "names": {
+      "tr": "Kaf Dağı'nın Ardı",
+      "default": "Beyond Mount Kaf"
+    },
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Roguelike"
+    ],
+    "published": "2027-01-01",
+    "color": "#35252f"
+  }
+]
