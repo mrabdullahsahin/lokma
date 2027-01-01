@@ -1,11 +1,273 @@
 [
   {
     "slug": "hat-13",
-    "names": { "tr": "Hat 13", "default": "Line 13" },
+    "names": {
+      "tr": "Hat 13",
+      "default": "Line 13"
+    },
     "zip": "hat13.zip",
     "maps": 8,
-    "languages": ["TR", "EN"],
-    "genre": ["Arcade", "Puzzle"],
-    "published": "2026-12-31"
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Arcade",
+      "Puzzle"
+    ],
+    "published": "2026-12-31",
+    "color": "#d3202c"
+  },
+  {
+    "slug": "avuc-bahce",
+    "names": {
+      "tr": "Avuç Bahçe",
+      "default": "Pocket Garden"
+    },
+    "zip": "avuc-bahce.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Casual",
+      "Simulation"
+    ],
+    "published": "2026-12-31",
+    "color": "#f4b3b8"
+  },
+  {
+    "slug": "yagmurlu-kafe",
+    "names": {
+      "tr": "Yağmurlu Kafe",
+      "default": "Rainy Day Café"
+    },
+    "zip": "yagmurlu-kafe.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Casual",
+      "Simulation"
+    ],
+    "published": "2026-12-31",
+    "color": "#24404f"
+  },
+  {
+    "slug": "kucuk-oda",
+    "names": {
+      "tr": "Küçük Oda",
+      "default": "Little Room"
+    },
+    "zip": "kucuk-oda.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Casual",
+      "Simulation"
+    ],
+    "published": "2026-12-31",
+    "color": "#5b4b8a"
+  },
+  {
+    "slug": "minik-firin",
+    "names": {
+      "tr": "Minik Fırın",
+      "default": "Tiny Bakery"
+    },
+    "zip": "minik-firin.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Casual",
+      "Simulation"
+    ],
+    "published": "2026-12-31",
+    "color": "#ffd34f"
+  },
+  {
+    "slug": "bugu",
+    "names": {
+      "tr": "Buğu",
+      "default": "Fogged Up"
+    },
+    "zip": "bugu.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Casual",
+      "Puzzle"
+    ],
+    "published": "2026-12-31",
+    "color": "#17263b"
+  },
+  {
+    "slug": "kirinti",
+    "names": {
+      "tr": "Kırıntı",
+      "default": "Crumbs"
+    },
+    "zip": "kirinti.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Arcade"
+    ],
+    "published": "2026-12-31",
+    "color": "#141b3c"
+  },
+  {
+    "slug": "kagit-ucak",
+    "names": {
+      "tr": "Kâğıt Uçak",
+      "default": "Paper Planes"
+    },
+    "zip": "kagit-ucak.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Arcade"
+    ],
+    "published": "2026-12-31",
+    "color": "#f7f3e3"
+  },
+  {
+    "slug": "istif",
+    "names": {
+      "tr": "İstif",
+      "default": "Stow"
+    },
+    "zip": "istif.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Puzzle",
+      "Arcade"
+    ],
+    "published": "2026-12-31",
+    "color": "#f0b45a"
+  },
+  {
+    "slug": "leblebi",
+    "names": {
+      "tr": "Leblebi",
+      "default": "Chickpea"
+    },
+    "zip": "leblebi.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Platformer"
+    ],
+    "published": "2026-12-31",
+    "color": "#f7a072"
+  },
+  {
+    "slug": "teneke-tabur",
+    "names": {
+      "tr": "Teneke Tabur",
+      "default": "Tin Squad"
+    },
+    "zip": "teneke-tabur.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Shooter"
+    ],
+    "published": "2026-12-31",
+    "color": "#1d2b2a"
+  },
+  {
+    "slug": "patlak-misir",
+    "names": {
+      "tr": "Patlak Mısır",
+      "default": "Popcorn"
+    },
+    "zip": "patlak-misir.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Arcade"
+    ],
+    "published": "2026-12-31",
+    "color": "#6d1119"
+  },
+  {
+    "slug": "cambaz",
+    "names": {
+      "tr": "Cambaz",
+      "default": "Big Top"
+    },
+    "zip": "cambaz.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Rhythm",
+      "Arcade"
+    ],
+    "published": "2026-12-31",
+    "color": "#e8503f"
+  },
+  {
+    "slug": "camurluk",
+    "names": {
+      "tr": "Çamurluk",
+      "default": "Mudguard"
+    },
+    "zip": "camurluk.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Racing",
+      "Arcade"
+    ],
+    "published": "2026-12-31",
+    "color": "#ff5533"
+  },
+  {
+    "slug": "kandil",
+    "names": {
+      "tr": "Kandil",
+      "default": "Lantern"
+    },
+    "zip": "kandil.zip",
+    "languages": [
+      "TR",
+      "EN"
+    ],
+    "genre": [
+      "Action",
+      "Roguelite"
+    ],
+    "published": "2026-12-31",
+    "color": "#ffb84a"
   }
 ]

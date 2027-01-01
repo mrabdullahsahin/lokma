@@ -1,0 +1,1 @@
+()=>{mute=1;gh=0;start(4);let n=0;cd=0;const h=[];while(n++<4000&&!(b.air&&b.at>.5&&b.vy>-60&&b.x>600)){press('A',1);press('B',b.heat<80?1:0);tick(1/60);if(b.down>0)b.down=.01}keys.L=1;b.a=-.5;dirt=.6;b.heat=62;cam=b.x-W*.36;msg=0;gh=0}

@@ -1,0 +1,1 @@
+()=>{mute=1;start(0);day=3;lives=3;guests=[{s:0,o:[0,2],p:.9,look:1,in:1,mem:0,out:0},{s:1,o:[1,3,2],p:.6,look:5,in:1,mem:0,out:0},{s:2,o:[0,4],p:.35,look:3,in:1,mem:0,out:0}];tray=[1,3];cups=[{on:1,f:.6},{on:0,f:0}];drops(.1)}

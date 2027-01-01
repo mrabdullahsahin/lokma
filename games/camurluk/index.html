@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Çamurluk</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f2e8d2;--fg:#20242e;--pb:#fbf4e2;--pf:#20242e;--ac:#ff5533;--at:#20130e;--f:"Avenir Next Condensed","Franklin Gothic Medium","Arial Narrow",Impact,sans-serif}
+/*KITCSS*/
+#pn{border-radius:0;box-shadow:7px 7px 0 #1f7a74}
+#pn h1{text-transform:uppercase;font-style:italic;font-weight:900;color:#ff5533;text-shadow:2.5px 2px 0 #1f7a74}
+#pn .go{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pn .go button{margin:0;text-align:start;font-size:.95em}#pn .go button:only-child{grid-column:1/3;text-align:center}
+</style>
+</head>
+<body>
+<script>
+const ID='camurluk',TX={tr:{
+ t:'Çamurluk',p:'Köyler arası motokros. Turbo hızlı ama motoru yakar. Serinlemenin tek yolu: çamur.',
+ r:['Gaz: boşluk ya da ●. Turbo: X ya da ▲. Isı dolarsa motor susar.','Havada sağ sol ile dengelen, tekerler yere paralel insin.','Çamur yavaşlatır ama motoru soğutur. Takla da soğutur.'],
+ n:['Tarla Yolu','Çeltik','Taş Ocağı','Baraj Seti','Saman Vadisi','Muhtar Kupası'],heat:'Isı',md:['Altın','Gümüş','Bronz','Madalya yok'],time:'süre',next:'Sıradaki parkur',hot:'Motor yandı! Bekle.',flip:n=>n>1?n+' takla!':'Takla!',clean:'Temiz iniş',crash:'Yuvarlandın',go321:'Gaz!',win:'Altı parkur bitti',wp:'Kupa muhtarlığın vitrininde. Motor yıkanmayı bekliyor.',need:'Bronz al, sıradaki parkur açılsın.',sum:'toplam'
+},en:{
+ t:'Mudguard',p:'Village to village motocross. Turbo is fast but cooks the engine. There’s only one way to cool it: mud.',
+ r:['Throttle: space or ●. Turbo: X or ▲. If the heat fills up, the engine quits.','Balance with left and right in the air and land flat on your wheels.','Mud slows you down but cools the engine. So does a flip.'],
+ n:['Field Road','Rice Paddy','The Quarry','Dam Ridge','Hay Valley','Mayor’s Cup'],heat:'Heat',md:['Gold','Silver','Bronze','No medal'],time:'time',next:'Next track',hot:'Engine’s cooked! Wait.',flip:n=>n>1?n+' flips!':'Flip!',clean:'Clean landing',crash:'You tumbled',go321:'Go!',win:'All six tracks done',wp:'The cup is in the mayor’s window. The bike could use a wash.',need:'Win bronze to open the next track.',sum:'total'
+}};
+/*KIT*/
+self.PAD='LR|BA';self.PADT={A:'●',B:'▲'};
+self.SONG={bpm:152,v:[['sawtooth',.035,.09,'-12 -12 . -12 0 . -12 . -12 -12 . -12 -2 . -5 . -16 -16 . -16 -4 . -16 . -14 -14 . -14 -2 . -7 .'],['square',.018,.09,'12 . 15 . 19 . 17 15 12 . 10 . 12 . . . 8 . 12 . 15 . 12 8 10 . 14 . 17 . 19 .'],['n',.045,.04,'1200 . 5000 . 2500 . 5000 5000']]};
+// parkur dili: f düz, h/H tepe, k/K rampa, t masa, w tümsek, m çamur, g çukur, u/d çıkış iniş, s basamak, j çift rampa
+const TR=['ffkffhfmfKffwfthffmKffjffhkff','ffmkmffwmfHfmgffwmkfgffmtfKmff','fffuuKfssfkfjfwwfuKfmddfgfjfssfKff','ffuKfdmfHjfwgfuutfKfddmfkkfwfHKfff','ffKfjfwmtfgfuKfdjfmgfwwfKfHmfjftKfff','fftKfwmjfguuKfssfmHkgfwwfjfddKmfgftjfHKfff'],
+GOLD=[21.1,23.6,28.9,29,33.8,42.4],PAL=[['#f2e8d2','#ff5533','#1f7a74'],['#eef0dc','#f03e7d','#2a6fb0'],['#f6e6cf','#f28c1e','#5a4a9c'],['#e6eef0','#ff6b4a','#24557a'],['#f8edc6','#e0442e','#3f7d3a'],['#f3e3ea','#ff4d5e','#2d3f8f']],K='#20242e';
+let tn=0,ht,mud,len,b,cam,cy,tm,cd,dirt,parts,msg,gh,rec,fin,shake,prev;
+self.resize=(w,h)=>{if(h>w){W=290;H=clamp(290*h/w,300,480)}else{W=430;H=242}};
+function build(s){
+  ht=[];mud=[];let y=0;const A=(n,f)=>{for(let i=1;i<=n/4;i++)ht.push(y+f(i*4/n))},Mx=n=>mud.push([ht.length*4,ht.length*4+n]),S_=t=>t*t*(3-2*t);A(200,t=>0);
+  const G={f:()=>A(110,t=>sin(t*TAU)*2),h:()=>A(190,t=>-34*S_(sin(t*PI))),H:()=>A(330,t=>-78*S_(sin(t*PI))),
+    k:()=>{A(76,t=>-24*t**1.7);A(70,t=>0)},K:()=>{A(116,t=>-60*t**2);A(150,t=>0)},
+    t:()=>{A(76,t=>-32*S_(t));A(84,t=>-32);A(76,t=>-32*S_(1-t))},w:()=>A(260,t=>-10*(1-cos(t*TAU*5))/2),
+    m:()=>{Mx(130);A(130,t=>4*sin(t*PI))},g:()=>{A(104,t=>-50*t**1.9);Mx(120);A(130,t=>12);A(60,t=>12-46*S_(t));A(90,t=>-34*S_(1-t))},
+    u:()=>{A(170,t=>-46*S_(t));y-=46},d:()=>{A(170,t=>46*S_(t));y+=46},s:()=>{for(let i=0;i<3;i++){y+=15;A(64,t=>0)}},
+    j:()=>{A(90,t=>-36*t**1.6);A(110,t=>-4);A(56,t=>-4-26*S_(t));A(84,t=>-30*S_(1-t))}};
+  for(const c of s)G[c]();len=ht.length*4;A(700,t=>0);
+}
+const gy=x=>{const q=clamp(x/4,0,ht.length-2),i=floor(q);return lerp(ht[i],ht[i+1],ht[i+1]-ht[i]>9?0:q-i)},sl=x=>{const i=clamp(floor(x/4),1,ht.length-2),q=ht[i+1]-ht[i];return(abs(q)>9?ht[i]-ht[i-1]:q)/4},inM=x=>mud.some(m=>x>m[0]&&x<m[1]);
+const fmt=t=>(lang=='tr'?t.toFixed(2).replace('.',','):t.toFixed(2)),medal=(i,t)=>t<=GOLD[i]*1.02?0:t<=GOLD[i]*1.09?1:t<=GOLD[i]*1.22?2:3,bt=i=>+store('camurluk.t'+i)||0;
+self.attract=()=>{tn=0;reset();b.x=420;b.y=gy(420);cam=300;cd=0;say();let u=0;while(u<5&&bt(u)&&medal(u,bt(u))<3)u++;self.MODES=X.n.slice(0,u+1).map((_,i)=>[()=>`${i+1}. ${X.n[i]}${bt(i)?`<br><small>${fmt(bt(i))} · ${X.md[medal(i,bt(i))]}</small>`:''}`,i])};
+function reset(){build(TR[tn]);b={x:90,y:0,v:0,vx:0,vy:0,a:0,w:0,air:0,heat:20,off:0,down:0,rot:0,wh:0,best:0};cam=0;cy=0;tm=0;cd=1.8;dirt=0;parts=[];msg=0;fin=0;shake=0;rec=[90,0,0];gh=0;try{gh=JSON.parse(store('camurluk.g'+tn))}catch(e){}}
+function begin(m){tn=m;reset();hud();say(X.n[tn],1.6)}
+const note=(s,c)=>msg={s,c,t:0},dust=(n,c,s=60)=>{for(let i=0;i<n;i++)parts.push({x:b.x-9+rnd(6,-6),y:b.y-1,vx:rnd(20,-s)+b.vx*.25,vy:rnd(-10,-s*1.3),t:rnd(.7,.3),c,r:rnd(3.4,1.2)})};
+function crash(){b.down=1.5;b.air=0;b.v=0;b.cr=b.a;shake=.3;note(X.crash,1);noise(.35,.4,900,0,.2);tone(-4,.1,.3,'sawtooth',0,-14);dust(16,1,110)}
+function update(dt){
+  shake=max(0,shake-dt);for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt;p.t-=dt}parts=parts.filter(p=>p.t>0);if(msg&&(msg.t+=dt)>1)msg=0;
+  cam=lerp(cam,b.x-W*.3+b.vx*.22,min(1,dt*6));cy=lerp(cy,b.y,min(1,dt*(b.air?3:6)));
+  if(cd>0){const o=cd;cd-=dt;if(floor(o/.6)!=floor(cd/.6)||cd<=0)tone(cd<=0?12:0,.1,cd<=0?.3:.1,'square');if(cd<=0)note(X.go321,0);hud();return}
+  if(!fin)tm+=dt;
+  const m=!b.air&&inM(b.x),dead=b.off>0||b.down>0||fin,gas=(keys.A||keys.U)&&!dead,tb=keys.B&&!dead;
+  if(b.down>0){b.down-=dt;b.vx=0;b.heat=max(20,b.heat-30*dt);if(b.down<=0){b.a=atan2(sl(b.x),1);b.y=gy(b.x);b.w=0}}
+  if(b.off>0){b.off-=dt;b.heat-=52*dt;if(random()<.4)parts.push({x:b.x,y:b.y-10,vx:rnd(8,-8),vy:-50,t:.7,c:2,r:4})}
+  b.heat=clamp(b.heat+(tb?29:gas?(b.heat<55?7:-3):-15)*dt-(m?62:0)*dt,0,100);
+  if(b.heat>=100&&b.off<=0){b.off=1.7;say(X.hot,1.5);noise(.3,.7,2500,0,.2);tone(-6,.1,.5,'sawtooth',0,-10)}
+  if(b.air){
+    b.vy+=520*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;const i=(keys.R|0)-(keys.L|0),o=b.a;
+    if(i)b.w+=i*24*dt;else{const q=atan2(b.vy,b.vx+40)-b.a;b.w+=(atan2(sin(q),cos(q))*2.2-b.w*1.5)*dt}b.w=clamp(b.w,-8.5,8.5);b.a+=b.w*dt;b.rot+=b.a-o;b.at+=dt;
+    if(b.y>=gy(b.x)){const s=atan2(sl(b.x),1),e=abs(atan2(sin(b.a-s),cos(b.a-s))),im=b.vy*cos(s)-b.vx*sin(s);b.y=gy(b.x);
+      if(e>1&&b.at>.12){crash();return}
+      b.v=max(30,b.vx*cos(s)+b.vy*sin(s));b.air=0;b.w=0;const n=round(abs(b.rot)/TAU);
+      if(b.at>.35){if(n){b.heat=max(0,b.heat-34*n);b.v+=45;note(X.flip(n),0);for(let i=0;i<4;i++)tone([7,12,16,19][i],.07,.12,'square',i*.06)}else if(e<.2){b.v+=14;note(X.clean,2);tone(14,.05,.1,'triangle')}else if(e>.5)b.v*=.68;noise(min(.3,im/900),.15,500);dust(6,3,50);b.sq=min(1,im/300)}
+      b.a=s}
+  }else if(b.down<=0){
+    const s=sl(b.x),q=atan2(s,1),mx=m?96:tb?300:215;
+    let ac_=0;if(tb)ac_=b.v<mx?380:-60;else if(gas)ac_=b.v<mx?265:-90;else ac_=-70;if(m&&b.v>mx)ac_=-520;if(dead&&fin)ac_=-160;
+    b.v=max(0,b.v+(ac_+sin(q)*230)*dt);if(b.v<24&&(gas||tb))b.v=24;b.vx=b.v*cos(q);b.vy=b.v*sin(q);
+    const nx=b.x+b.vx*dt,ny=gy(nx),by=b.y+b.vy*dt+4*dt;
+    if(ny>by+.9+b.v*.0022){b.air=1;b.at=0;b.rot=0;b.w=0;b.x=nx;b.y=by;b.a=q}
+    else{b.x=nx;b.y=ny;let t=atan2(gy(nx+8)-gy(nx-8),16);if(abs(gy(nx+8)-gy(nx))>12)t=q;b.a=lerp(b.a,t,min(1,dt*18))}
+    if(m&&b.v>20){dirt=min(1,dirt+dt*.35);if(random()<.8)dust(2,3,120);if(random()<.2)noise(.05,.08,700)}else if((gas||tb)&&random()<.3)dust(1,1,40);
+    dirt=max(0,dirt-dt*.02)
+  }
+  b.sq=max(0,(b.sq||0)-dt*4);b.wh+=b.v*dt/6;
+  if((sid_-=dt)<0&&!fin){sid_=.055;const f=b.off>0?0:(b.air?16:8)+b.v*.055;if(f)tone(-26+f+(tb?5:0),.022,.06,'sawtooth')}
+  if(floor(tm*10)!=floor((tm-dt)*10)&&!fin)rec.push(round(b.x),round(b.y),round(b.a*50));
+  if(b.x>=len&&!fin){fin=.01;for(let i=0;i<5;i++)tone([0,4,7,12,16][i]+7,.09,.18,'square',i*.09);const o=bt(tn);prev=o;if(!o||tm<o){store('camurluk.t'+tn,tm.toFixed(2));store('camurluk.g'+tn,JSON.stringify(rec))}}
+  if(fin&&(fin+=dt)>1.6){const t=tm,k=medal(tn,t),B=bt(tn),ex=[];if(tn<5&&medal(tn,B)<3)ex.push([()=>X.next,()=>start(tn+1)]);
+    const all=tn==5&&k<3;let s=0;for(let i=0;i<6;i++)s+=bt(i);
+    over(()=>all?X.win:X.md[k],()=>all?X.wp:k==3&&tn<5&&!ex[0]?X.need:X.n[tn],[[()=>fmt(t),()=>X.time],[()=>fmt(B),()=>X.best],k>0&&!all?[()=>fmt(GOLD[tn]*1.02),()=>X.md[0]]:[()=>fmt(s),()=>X.sum]],ex);return}
+  hud();
+}
+let sid_=0;
+const hud=()=>hudSet(`<span>${X.n[tn]}</span><span>${fmt(tm)}</span><span>${X.md[0]} ${fmt(GOLD[tn]*1.02)}</span><span>${X.heat} <i style="display:inline-block;width:5em;height:.62em;border:1.5px solid"><i style="display:block;height:100%;width:${round(b.heat)}%;background:${b.heat>75||b.off>0?'#ff2a10':'#20242e'}"></i></i></span>`);
+self.idle=dt=>{if(!live&&b){cam+=dt*18;if(cam>len-300)cam=0}};
+// ---------- çizim: üç renk risograf ----------
+let dots={};const ht_=(c,s,r)=>{const k=c+s+r;if(dots[k])return dots[k];const t=document.createElement('canvas');t.width=t.height=s;const q=t.getContext('2d');q.fillStyle=c;for(const[x,y]of[[0,0],[s,0],[0,s],[s,s],[s/2,s/2]]){q.beginPath();q.arc(x,y,r,0,TAU);q.fill()}return dots[k]=g.createPattern(t,'repeat')};
+const rider=(A,B,al=1)=>{g.globalAlpha*=al;
+  const wh=x=>{disc(x,-6,6.6,K);disc(x,-6,4,'#0000');g.fillStyle=PAL[tn][0];g.beginPath();g.arc(x,-6,3.8,0,TAU);g.fill();for(let i=0;i<3;i++){const t=b.wh+i*PI/3;poly([x+cos(t)*4,-6+sin(t)*4,x-cos(t)*4,-6-sin(t)*4],K,1)}};
+  const q=(b.sq||0)*3;wh(-11);wh(12);g.lineCap=g.lineJoin='round';
+  poly([-11,-6,-3,-11+q,3,-9+q],B,2.6);poly([12,-6,7,-20+q],B,2.6);poly([-5,-7+q,4,-7+q,5,-12+q,-4,-13+q],K);poly([-14,-17+q,-4,-16+q,5,-17+q,8,-20+q,6,-13+q,-4,-13+q],A);
+  g.strokeStyle=A;g.lineWidth=2.6;g.beginPath();g.arc(-11,-6+q*.5,9.5,-PI*.95,-PI*.25);g.stroke();g.beginPath();g.arc(12,-6+q*.5,9.5,-PI*.85,-PI*.15);g.stroke();poly([6,-22+q,10,-23+q],K,2);
+  const L=(keys.L|0)-(keys.R|0),h=(b.air?-3:0)-L*0,lx=-L*4;poly([-2,-17+q,3+lx*.2,-14+q,1,-8+q],K,4);poly([-3+lx*.4,-19+q+h*.4,-1+lx,-29+q+h],B,6);poly([-1+lx,-28+q+h,5+lx*.5,-24+q+h*.5,8,-22+q],B,3);
+  disc(1+lx,-35+q+h,5.400,A);poly([2+lx,-39+q+h,9+lx,-39+q+h,5+lx,-36+q+h],K);poly([2+lx,-36+q+h,7+lx,-35+q+h,5+lx,-32+q+h,2+lx,-33+q+h],K);
+  poly([-3+lx,-31+q+h,-12+lx-sin(T*18)*1.5,-31+q+h+cos(T*15)*2,-10+lx,-28+q+h,-2+lx,-29+q+h],A);
+  if(dirt>.05){g.save();g.beginPath();g.rect(-20,-22+q,40,22);g.clip();for(let i=0;i<dirt*26;i++)disc(-15+(i*37%31),-2-(i*23%18),1+(i%3)*.8,B);g.restore()}};
+function draw(){
+  const[Pp,A,B]=PAL[tn],by=H*.66-cy*.8-0;rect(x0,y0,x1-x0,y1-y0,Pp);if(!b)return;
+  g.save();if(shake&&!calm)g.translate(rnd(3,-3),rnd(3,-3));
+  const mul=v=>g.globalCompositeOperation=v?'multiply':'source-over';mul(1);
+  const sx=W*.74,sy=H*.24;disc(sx,sy,30,A);g.save();g.translate(3,2);disc(sx,sy,30,ht_(B,6,1.1));g.restore();
+  // uzak tepeler ve kavaklar
+  const hill=(k,a,h,c)=>{const o=cam*k;g.fillStyle=c;g.beginPath();g.moveTo(x0,y1);for(let x=x0;x<=x1+8;x+=8)g.lineTo(x,h-sin((x+o)*a)*15-sin((x+o)*a*2.300+2)*9-cy*k*.3);g.lineTo(x1,y1);g.fill()};
+  hill(.12,.011,H*.5,ht_(B,7,1.7));hill(.25,.017,H*.6,ht_(A,6,1.6));
+  for(let i=floor((cam*.45+x0)/64)-1;i<(cam*.45+x1)/64+1;i++){const x=i*64+(i*i*17%30)-cam*.45,y=H*.66-cy*.35+8,h=34+(i*i*7%26);if(((i*5)%7+7)%7<4){oval(x,y-h*.55,6,h*.6,B);oval(x+2,y-h*.55+1,6,h*.6,ht_(A,5,1.2));rect(x-1,y-8,2,12,K)}else if(((i*5)%7+7)%7==5){poly([x-20,y+2,x-20,y-13,x,y-24,x+20,y-13,x+20,y+2],Pp);poly([x-23,y-12,x,y-26,x+23,y-12],A);rect(x-5,y-9,9,11,B)}else{oval(x,y-4,11,10,ht_(A,4,1.5));disc(x,y-4,10,A+'55')}}
+  mul(0);g.translate(-cam,by);
+  const a0=max(0,floor((cam+x0)/4)-1),a1=min(ht.length-1,floor((cam+x1)/4)+2),bot=y1-by+20;
+  const path=()=>{g.beginPath();if(cam+x0<0)g.lineTo(cam+x0-5,ht[0]);for(let i=a0;i<=a1;i++)g.lineTo(i*4,ht[i])};
+  path();g.lineTo(a1*4,bot);g.lineTo(min(a0*4,cam+x0-5),bot);g.closePath();g.fillStyle=B;g.fill();mul(1);g.save();g.translate(2,9);g.fillStyle=ht_(A,6,1.5);g.fill();g.restore();mul(0);
+  path();g.strokeStyle=K;g.lineWidth=2.6;g.lineJoin='round';g.stroke();
+  for(const[a,e]of mud)if(e>cam+x0&&a<cam+x1){g.beginPath();for(let x=a+4;x<=e;x+=4)g.lineTo(x,gy(x)-2.5+sin(x*.3+T*3)*.8);g.lineTo(e-4,gy(e-4)+8);g.lineTo(a+6,gy(a+6)+8);g.fillStyle=K;g.fill();for(let x=a+14;x<e-8;x+=23)oval(x,gy(x)+1+sin(x+T*2),6,1.3,A)}
+  for(let i=floor((cam+x0)/90);i<(cam+x1)/90;i++){const x=i*90+37;if(x>0&&!inM(x)&&abs(sl(x))<.1){for(const k of[-3,0,3])poly([x+k,gy(x),x+k*2,gy(x)-6-(k?0:3)],K,1.3)}}
+  // çıkış ve varış
+  for(const[x,s]of[[74,0],[len,1]]){const y=gy(x);rect(x-1,y-62,3,62,K);for(let i=0;i<4;i++)for(let j=0;j<3;j++)rect(x+2+i*7,y-62+j*7,7,7,(i+j)%2?(s?K:B):'#fff')}
+  if(gh&&live&&cd<=0){const i=floor(tm*10),u=tm*10-i;if(gh[i*3+3]!=null){g.save();g.translate(lerp(gh[i*3],gh[i*3+3],u),lerp(gh[i*3+1],gh[i*3+4],u));g.rotate(gh[i*3+2]/50);g.globalAlpha=.28;disc(-11,-6,6,K);disc(12,-6,6,K);poly([-14,-17,8,-20,6,-10,-6,-9],B);poly([-3,-17,0,-29],B,6);disc(1,-35,5,B);g.restore()}}
+  g.save();if(b.down>0){const t=1.5-b.down;g.translate(b.x,b.y);g.save();g.translate(0,0);g.rotate(b.cr+min(1,t*3)*1.6);g.translate(0,8);disc(-11,-6,6.600,K);disc(12,-6,6.600,K);poly([-14,-17,8,-20,6,-10,-6,-9],A);g.restore();const u=min(1,t*1.6);g.translate(u*36,-sin(u*PI)*26-6);g.rotate(u*7);oval(0,0,8,6,B);disc(8,-3,5.400,A);g.restore()}
+  else{g.translate(b.x,b.y+1);g.rotate(b.a);if(keys.B&&live&&!b.off&&!fin&&cd<=0)poly([-16,-12,-30-rnd(9),-9,-16,-7],A);rider(A,B);g.restore()}
+  for(const p of parts)disc(p.x,p.y,p.r,[K,A,'#20242e66',K][p.c]);
+  if(msg){g.globalAlpha=min(1,(1-msg.t)*4);const y=b.y-58-msg.t*14;text(msg.s,b.x+1.5,y+1.5,17,B);text(msg.s,b.x,y,17,[A,K,K][msg.c]);g.globalAlpha=1}
+  g.restore();
+  if(live){const w=W*.6,x=W*.2;rect(x,6,w,2,K);disc(x+w*clamp(b.x/len,0,1),7,4,A);if(gh){const i=floor(tm*10)*3;if(gh[i]!=null)disc(x+w*clamp(gh[i]/len,0,1),7,2.500,B)}}
+  if(cd>0&&live)text(3-floor((1.8-cd)/.6),W/2,H*.32,54,A);
+}
+boot();
+</script>
+</body>
+</html>

@@ -2,11 +2,25 @@
 
 Tek lokmalık oyunlar. Her oyun zip hâliyle en çok 13 KB (13.312 bayt), bedava, reklamsız, üyeliksiz ve çerezsiz.
 
-**Site:** https://mrabdullahsahin.github.io/lokma/
+**Site:** https://abdullahsahin.org/lokma/
 
 | Oyun | Paket | Adres |
 |---|---|---|
 | Hat 13 / Line 13 | `games/hat-13/hat13.zip` | `/hat-13/` |
+| Avuç Bahçe / Pocket Garden | `games/avuc-bahce/avuc-bahce.zip` | `/avuc-bahce/` |
+| Yağmurlu Kafe / Rainy Day Café | `games/yagmurlu-kafe/yagmurlu-kafe.zip` | `/yagmurlu-kafe/` |
+| Küçük Oda / Little Room | `games/kucuk-oda/kucuk-oda.zip` | `/kucuk-oda/` |
+| Minik Fırın / Tiny Bakery | `games/minik-firin/minik-firin.zip` | `/minik-firin/` |
+| Buğu / Fogged Up | `games/bugu/bugu.zip` | `/bugu/` |
+| Kırıntı / Crumbs | `games/kirinti/kirinti.zip` | `/kirinti/` |
+| Kâğıt Uçak / Paper Planes | `games/kagit-ucak/kagit-ucak.zip` | `/kagit-ucak/` |
+| İstif / Stow | `games/istif/istif.zip` | `/istif/` |
+| Leblebi / Chickpea | `games/leblebi/leblebi.zip` | `/leblebi/` |
+| Teneke Tabur / Tin Squad | `games/teneke-tabur/teneke-tabur.zip` | `/teneke-tabur/` |
+| Patlak Mısır / Popcorn | `games/patlak-misir/patlak-misir.zip` | `/patlak-misir/` |
+| Cambaz / Big Top | `games/cambaz/cambaz.zip` | `/cambaz/` |
+| Çamurluk / Mudguard | `games/camurluk/camurluk.zip` | `/camurluk/` |
+| Kandil / Lantern | `games/kandil/kandil.zip` | `/kandil/` |
 
 ## Çalıştırma
 

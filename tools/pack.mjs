@@ -5,6 +5,7 @@ import { minify } from 'terser';
 import { Packer } from 'roadroller';
 import { zipSync } from 'fflate';
 import advzip from 'advzip-bin';
+import { inline } from './inline.mjs';
 
 const LIMIT = 13 * 1024;
 const games = JSON.parse(fs.readFileSync('games/games.json', 'utf8'));
@@ -12,7 +13,7 @@ const only = process.argv[2];
 
 for (const g of games.filter(g => !only || g.slug === only)) {
   const dir = `games/${g.slug}`;
-  const src = fs.readFileSync(`${dir}/index.html`, 'utf8');
+  const src = inline(`${dir}/index.html`);
   const css = src.match(/<style>([\s\S]*?)<\/style>/)[1];
   const js = src.match(/<script>([\s\S]*?)<\/script>/)[1];
 

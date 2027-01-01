@@ -1,22 +1,121 @@
-{"name":"Español","dir":"ltr","og":"es_ES",
-"title":"Lokma: juegos gratis de un bocado, 13 KB cada uno",
-"desc":"Cada juego de Lokma ocupa como mucho 13 KB, se abre en el navegador y es gratis. Sin descargas, sin registro, sin anuncios y sin cookies. Primer bocado: Line 13.",
-"h1":["Juegos","de un","bocado"],
-"sub":"Cada juego ocupa como mucho 13 KB. Haz clic, juega y vuelve al trabajo. Sin anuncios, sin registro y sin más galletas que las de la merienda.",
-"play":"Jugar a Line 13","playShort":"Jugar","seeMenu":"Ver la carta",
-"nav":{"menu":"Carta","bytes":"Plato de bytes","faq":"Preguntas","lang":"Idioma","skip":"Ir al contenido"},
-"plate":{"hint":"1 bocado = 1 KB. Anda, muerde.","left":"Quedan {n} KB en el plato.","done":"Afiyet olsun","doneSub":"Es «buen provecho» en turco. Te has comido 13 KB, y aquí ningún juego pesa más.","again":"Otro plato","ball":"Lokma {i}, morder","label":"Un plato con 13 lokma"},
-"special":{"h":"Plato del día: Line 13","p":"Conduces el tren que dibuja el plano del metro. En cada línea que abres empieza a circular otro tren, y luego te toca esquivarlo. Estambul, Londres, Tokio o el mundo entero: abre 13 líneas y el plato es tuyo.","demo":"Líneas de metro que circulan solas por el mapamundi de Line 13","zip":"Para llevar (.zip, {kb} KB)"},
-"label":{"h":"Información nutricional","serving":"1 ración = 1 juego","size":"Tamaño","limit":"Límite","ads":"Anuncios","cookies":"Cookies","signup":"Registro","maps":"Mapas","lang":"Idioma del juego","none":"0 g","ing":"Ingredientes: JavaScript, canvas y una pizca de cabezonería. Puede contener trazas de tren."},
-"menu":{"h":"La carta. Precios en kilobytes.","free":"Aquí tu dinero no vale. Contamos kilobytes.","hat13":"Plano de metro, reflejos y rutas","next":"El próximo bocado","nextSub":"Aún en la freidora. No servimos nada crudo.","soon":"Friéndose"},
-"bytes":{"h":"Este es el juego entero","p":"Cada uno de los {size} bytes de Line 13 es un punto. Cuanto mayor es el byte, mayor es el punto. Los {free} anillos vacíos del final son lo que falta para 13 KB.","hint":"Pasa por encima de los puntos y muerde los bytes.","read":"Byte {i}: {hex}","cmp":"La imagen para compartir esta página pesa {og} KB. El juego es {x} veces más pequeño que su propio cartel."},
-"faq":{"h":"Preguntas cortas, bocados pequeños","items":[
-["¿Qué significa Lokma?","En turco es «bocado», y también un postre: bolitas de masa fritas y bañadas en almíbar. En Turquía se suelen repartir gratis en la calle como buena obra. Estos juegos también son pequeños, calientes y gratis."],
-["¿Por qué 13 KB?","La idea viene de js13kGames, el concurso anual de juegos web que caben en 13 KB. Con tan poco espacio, solo entra lo divertido."],
-["¿Es gratis de verdad?","Sí. Sin pagos, sin anuncios y sin cuenta. Es una buena obra."],
-["¿Funciona en el móvil?","Sí. Puedes usar el dedo, el ratón o el teclado. No hay nada que instalar."],
-["¿Recogéis datos sobre mí?","No. No hay cookies ni herramientas de análisis. Tu mejor puntuación se queda en tu navegador. El sitio está en GitHub Pages, que guarda sus propios registros de servidor."],
-["¿Cuándo sale el próximo juego?","Cuando esté hecho. Puedes vigilar la olla en GitHub."]]},
-"close":{"h":"¿Otro bocado?","p":"Line 13 habría cargado antes que esta página."},
-"foot":{"src":"Código fuente en GitHub","js13k":"Un saludo a js13kGames","credit":"Datos de los mapas del juego: © OpenStreetMap, GeoNames, Natural Earth, 4TU. Los lokma se han frito con código."},
-"suggest":"Esta página también está en español."}
+{
+ "name": "Español",
+ "dir": "ltr",
+ "og": "es_ES",
+ "title": "Lokma: juegos gratis de un bocado, 13 KB cada uno",
+ "desc": "Cada juego de Lokma ocupa como mucho 13 KB, se abre en el navegador y es gratis. Sin descargas, sin registro, sin anuncios y sin cookies. Primer bocado: Line 13.",
+ "h1": [
+  "Juegos",
+  "de un",
+  "bocado"
+ ],
+ "sub": "Cada juego ocupa como mucho 13 KB. Haz clic, juega y vuelve al trabajo. Sin anuncios, sin registro y sin más galletas que las de la merienda.",
+ "play": "Jugar a Line 13",
+ "playShort": "Jugar",
+ "seeMenu": "Ver la carta",
+ "nav": {
+  "menu": "Carta",
+  "bytes": "Plato de bytes",
+  "faq": "Preguntas",
+  "lang": "Idioma",
+  "skip": "Ir al contenido"
+ },
+ "plate": {
+  "hint": "1 bocado = 1 KB. Anda, muerde.",
+  "left": "Quedan {n} KB en el plato.",
+  "done": "Afiyet olsun",
+  "doneSub": "Es «buen provecho» en turco. Te has comido 13 KB, y aquí ningún juego pesa más.",
+  "again": "Otro plato",
+  "ball": "Lokma {i}, morder",
+  "label": "Un plato con 13 lokma"
+ },
+ "special": {
+  "h": "Plato del día: Line 13",
+  "p": "Conduces el tren que dibuja el plano del metro. En cada línea que abres empieza a circular otro tren, y luego te toca esquivarlo. Estambul, Londres, Tokio o el mundo entero: abre 13 líneas y el plato es tuyo.",
+  "demo": "Líneas de metro que circulan solas por el mapamundi de Line 13",
+  "zip": "Para llevar (.zip, {kb} KB)"
+ },
+ "label": {
+  "h": "Información nutricional",
+  "serving": "1 ración = 1 juego",
+  "size": "Tamaño",
+  "limit": "Límite",
+  "ads": "Anuncios",
+  "cookies": "Cookies",
+  "signup": "Registro",
+  "maps": "Mapas",
+  "lang": "Idioma del juego",
+  "none": "0 g",
+  "ing": "Ingredientes: JavaScript, canvas y una pizca de cabezonería. Puede contener trazas de tren."
+ },
+ "menu": {
+  "h": "La carta. Precios en kilobytes.",
+  "free": "Aquí tu dinero no vale. Contamos kilobytes.",
+  "next": "El próximo bocado",
+  "nextSub": "Aún en la freidora. No servimos nada crudo.",
+  "soon": "Friéndose"
+ },
+ "bytes": {
+  "h": "Este es el juego entero",
+  "p": "Cada uno de los {size} bytes de Line 13 es un punto. Cuanto mayor es el byte, mayor es el punto. Los {free} anillos vacíos del final son lo que falta para 13 KB.",
+  "hint": "Pasa por encima de los puntos y muerde los bytes.",
+  "read": "Byte {i}: {hex}",
+  "cmp": "La imagen para compartir esta página pesa {og} KB. El juego es {x} veces más pequeño que su propio cartel."
+ },
+ "faq": {
+  "h": "Preguntas cortas, bocados pequeños",
+  "items": [
+   [
+    "¿Qué significa Lokma?",
+    "En turco es «bocado», y también un postre: bolitas de masa fritas y bañadas en almíbar. En Turquía se suelen repartir gratis en la calle como buena obra. Estos juegos también son pequeños, calientes y gratis."
+   ],
+   [
+    "¿Por qué 13 KB?",
+    "La idea viene de js13kGames, el concurso anual de juegos web que caben en 13 KB. Con tan poco espacio, solo entra lo divertido."
+   ],
+   [
+    "¿Es gratis de verdad?",
+    "Sí. Sin pagos, sin anuncios y sin cuenta. Es una buena obra."
+   ],
+   [
+    "¿Funciona en el móvil?",
+    "Sí. Puedes usar el dedo, el ratón o el teclado. No hay nada que instalar."
+   ],
+   [
+    "¿Recogéis datos sobre mí?",
+    "No. No hay cookies ni herramientas de análisis. Tu mejor puntuación se queda en tu navegador. El sitio está en GitHub Pages, que guarda sus propios registros de servidor."
+   ],
+   [
+    "¿Cuándo sale el próximo juego?",
+    "Cuando esté hecho. Puedes vigilar la olla en GitHub."
+   ]
+  ]
+ },
+ "close": {
+  "h": "¿Otro bocado?",
+  "p": "Line 13 habría cargado antes que esta página."
+ },
+ "foot": {
+  "src": "Código fuente en GitHub",
+  "js13k": "Un saludo a js13kGames",
+  "credit": "Datos de los mapas del juego: © OpenStreetMap, GeoNames, Natural Earth, 4TU. Los lokma se han frito con código."
+ },
+ "suggest": "Esta página también está en español.",
+ "games": {
+  "hat-13": "Conduce el tren que dibuja el plano del metro y esquiva tu propia red.",
+  "avuc-bahce": "Siembra, riega y deja que las flores vecinas creen especies nuevas. Encuentra las 24.",
+  "yagmurlu-kafe": "Recuerda el pedido, para el té en la línea y llena la bandeja en orden.",
+  "kucuk-oda": "Decora un cuarto diminuto con muebles, plantas y un gato. Diez pequeños deseos te guían.",
+  "minik-firin": "Vierte hasta la línea, bate la masa y sácala del horno en su punto de color.",
+  "bugu": "Dibuja en el cristal empañado y descubre el paisaje detrás de la lluvia.",
+  "kirinti": "Eres una hormiga en la cocina a oscuras. Lleva migas al nido y esquiva aspiradoras y una zapatilla.",
+  "kagit-ucak": "Derriba aviones de papel con una goma y quédate quieto cuando la profe se gire.",
+  "istif": "Apila la carga que baja la grúa. Aquí manda el equilibrio: si el barco se inclina, vuelca.",
+  "leblebi": "Un garbanzo por los tejados del bazar: rebota en toldos, sal disparado de planchas y llega al tostador.",
+  "teneke-tabur": "Un soldado de hojalata en un escritorio a medianoche. Dispara antes de que se acabe la cuerda; quieto, se recarga.",
+  "patlak-misir": "Suelta granos en la sartén caliente, que revienten en cruz, y llena el cubo antes de que empiece la película.",
+  "cambaz": "Monociclo, cuerda floja y trapecio. Sigue el ritmo de la banda y mantén los aplausos.",
+  "camurluk": "Motocross de pueblo en pueblo. El turbo quema el motor, el barro lo enfría y una buena voltereta también.",
+  "kandil": "Lucha sala a sala por una ciudad subterránea. Tu luz es tu vida; elige un poder tras cada sala."
+ }
+}

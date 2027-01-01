@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kırıntı</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#141b3c;--fg:#f4e9c8;--pb:#f4e9c8;--pf:#141b3c;--ac:#e4572e;--at:#1d0a04;--f:"Courier New",Courier,monospace}
+/*KITCSS*/
+#pn{border-radius:0;clip-path:polygon(0 8px,6% 0,14% 7px,25% 1px,38% 8px,52% 2px,66% 7px,80% 0,91% 8px,100% 3px,99% 97%,92% 100%,78% 98.500%,60% 100%,41% 98.500%,24% 100%,9% 98.500%,1% 100%)}
+#pn h1{font-weight:900;letter-spacing:-.04em}
+</style>
+</head>
+<body>
+<script>
+const ID='kirinti',TX={tr:{
+ t:'Kırıntı',p:'Ev uyudu. Mutfakta kırıntı var, bir de iki robot süpürge. Sen bir karıncasın ve yuvada herkes aç.',
+ r:['Kırıntıları topla, yuvaya taşı. Yük arttıkça yavaşlarsın.','Süpürgenin farına yakalanma. O da kırıntı yutar.','Işık yanarsa masanın altına ya da yuvaya koş. Terlik geliyor!'],
+ go:'Geceye çık',night:'Gece',nest:'yuvada',win:'Kış hazır',wp:'Sekiz gece, bir kiler dolusu kırıntı. Yuva sana minnettar.',lost:'Mutfak temizlendi',lp:'Süpürgeler kazandı. Yarın gece yine kırıntı düşer.',crumbs:'kırıntı',light:'Işık! Masanın altına!',safe:'Söndü. Devam.',got:'Yuttu!',slap:'Şlap!',nn:n=>n+'. gece',few:'Kırıntı yetmiyor, gece baştan.'
+},en:{
+ t:'Crumbs',p:'The house is asleep. There are crumbs in the kitchen, and robot vacuums too. You are an ant, and the nest is hungry.',
+ r:['Pick up crumbs and carry them to the nest. The more you carry, the slower you go.','Stay out of the vacuum’s headlight. It eats crumbs as well.','If the light comes on, run under a table or home. Here comes the slipper!'],
+ go:'Into the night',night:'Night',nest:'stored',win:'Ready for winter',wp:'Eight nights and a pantry full of crumbs. The nest is grateful.',lost:'The kitchen is clean',lp:'The vacuums won. There will be more crumbs tomorrow night.',crumbs:'crumbs',light:'Light! Under a table!',safe:'Dark again. Go on.',got:'Slurp!',slap:'Smack!',nn:n=>'Night '+n,few:'Not enough crumbs left. The night starts over.'
+}};
+/*KIT*/
+self.STICK=1;
+self.SONG={bpm:112,v:[['triangle',.06,.2,'-14 . . -14 . . -9 . -11 . . -11 . . -7 .'],['square',.014,.08,'. . 10 . . . 13 . . 10 . . 8 . . . . . 10 . . . 15 . . 13 . . 8 . 5 .'],['n',.018,.025,'7000 . 7000 . 7000 . 7000 7000']]};
+let tall=0,n,ant,solids,shade,crumbs,vacs,need,home,store_,lives,total,light,lt,fx,inv,trail,nest,wob=0,step=0,shake=0;
+self.resize=(w,h)=>{const t=h>w;if(t!=tall&&solids){for(const o of[...solids,...shade,...crumbs,...vacs,ant,nest,...trail,...fx]){[o.x,o.y]=[o.y,o.x];if(o.w)[o.w,o.h]=[o.h,o.w];if(o.a!=null)o.a=PI/2-o.a}}tall=t;W=t?300:480;H=t?480:300};
+const swap=(o)=>tall?{...o,x:o.y,y:o.x,w:o.h,h:o.w}:o;
+// yerleşim: masa ve dolaplar; masaların altı gölge, bacakları engel
+const LAY=[[[120,70,110,64],[300,170,96,70]],[[90,150,90,72],[230,50,120,60],[360,190,70,70]],[[70,120,120,70],[270,96,110,72]],[[70,60,80,60],[210,190,110,64],[350,70,76,90]]];
+function load(){
+  const L=LAY[(n-1)%4];solids=[{x:0,y:0,w:150,h:20,k:1},{x:330,y:0,w:150,h:20,k:1},{x:0,y:276,w:90,h:24,k:2}].map(swap);shade=[];
+  for(const[x,y,w,h]of L){shade.push(swap({x,y,w,h}));for(const[a,b]of[[4,4],[w-12,4],[4,h-12],[w-12,h-12]])solids.push(swap({x:x+a,y:y+b,w:8,h:8,k:0}))}
+  nest=swap({x:466,y:262,w:0,h:0});ant={x:nest.x-(tall?16:22),y:nest.y-(tall?22:16),a:PI,c:[]};inv=1.5;
+  need=6+n*2;home=0;crumbs=[];for(let i=0;i<need+6;i++)drop();
+  vacs=[];const k=min(4,1+floor((n+1)/3)+(n>6));for(let i=0;i<k;i++){const v=swap({x:60+i*100,y:i%2?240:60,w:0,h:0});v.a=rnd(TAU);v.t=0;v.s=0;for(let q=0;q<200&&blocked(v.x,v.y,16);q++){v.x=rnd(W-40,40);v.y=rnd(H-40,40)}vacs.push(v)}
+  light=0;lt=n>1?rnd(19,13):1e9;fx=[];trail=[];say(X.nn(n),1.8);
+}
+const blocked=(x,y,r)=>x<r||y<r||x>W-r||y>H-r||solids.some(s=>x>s.x-r&&x<s.x+s.w+r&&y>s.y-r&&y<s.y+s.h+r);
+function drop(){for(let i=0;i<99;i++){const x=rnd(W-16,16),y=rnd(H-16,16);if(!blocked(x,y,7)&&hypot(x-nest.x,y-nest.y)>90&&crumbs.every(c=>hypot(c.x-x,c.y-y)>18)){crumbs.push({x,y,k:floor(rnd(4)),r:rnd(6)});return}}}
+self.attract=()=>{n=1;lives=3;total=0;store_=0;load();say();ant.x=W*.35;ant.y=H*.8;ant.c=[0,1,2]};
+function begin(){n=1;lives=3;total=0;load()}
+const under=o=>hypot(o.x-nest.x,o.y-nest.y)<27||shade.some(s=>o.x>s.x&&o.x<s.x+s.w&&o.y>s.y&&o.y<s.y+s.h);
+const add=(t,x,y)=>fx.push({t,x,y,a:0});
+function hurt(m){
+  if(inv>0)return;lives--;shake=.3;add(m,ant.x,ant.y);noise(.3,.3,900,0,.2);tone(-6,.12,.4,'sawtooth',0,-12);
+  for(const k of ant.c){let x,y;do{x=ant.x+rnd(16,-16);y=ant.y+rnd(16,-16)}while(blocked(x,y,4));crumbs.push({x,y,k,r:rnd(6)})}
+  ant={x:nest.x-(tall?16:22),y:nest.y-(tall?22:16),a:PI,c:[]};inv=2;trail=[];
+  if(lives<1){const b=best(total);over(()=>X.lost,()=>X.lp,[[n+'/8',()=>X.night],[total,()=>X.crumbs],[b,()=>X.best]])}
+}
+const slide=(o,dx,dy,r)=>{let h=0;if(!blocked(o.x+dx,o.y,r))o.x+=dx;else h=1;if(!blocked(o.x,o.y+dy,r))o.y+=dy;else h=1;return h};
+const los=(a,b)=>{for(let i=1;i<9;i++)if(solids.some(s=>{const x=lerp(a.x,b.x,i/9),y=lerp(a.y,b.y,i/9);return x>s.x&&x<s.x+s.w&&y>s.y&&y<s.y+s.h}))return 0;return 1};
+const dA=(a,b)=>atan2(sin(b-a),cos(b-a));
+function update(dt){
+  inv-=dt;shake=max(0,shake-dt);
+  const[ax,ay]=axis(),sp=108-ant.c.length*7;
+  if(ax||ay){slide(ant,ax*sp*dt,ay*sp*dt,4);ant.a+=dA(ant.a,atan2(ay,ax))*min(1,dt*14);wob+=dt*sp*.25;if((step-=dt)<0){step=.13;noise(.02,.03,4000)}trail.unshift({x:ant.x,y:ant.y});if(trail.length>70)trail.pop()}
+  // topla ve bırak
+  if(ant.c.length<6)crumbs=crumbs.filter(c=>{if(ant.c.length<6&&hypot(c.x-ant.x,c.y-ant.y)<11){ant.c.push(c.k);tone(ant.c.length*2+5,.08,.09,'square');return 0}return 1});
+  if(ant.c.length&&hypot(ant.x-nest.x,ant.y-nest.y)<24){const k=ant.c.length;home+=k;total+=k;ant.c=[];add('+'+k,nest.x-16,nest.y-18);for(let i=0;i<k;i++)tone(8+i*2,.08,.12,'triangle',i*.06)}
+  if(home>=need){tone(12,.1,.2,'triangle');tone(16,.1,.2,'triangle',.12);tone(19,.1,.5,'triangle',.24);
+    if(n>7){const b=best(total);over(()=>X.win,()=>X.wp,[[total,()=>X.crumbs],[lives,()=>'♥'],[b,()=>X.best]]);return}n++;lives=min(3,lives+(n%2==1));load();return}
+  // süpürgeler
+  if(!light)for(const v of vacs){ // insan gelince süpürgeler de donar
+    const d=hypot(ant.x-v.x,ant.y-v.y),to=atan2(ant.y-v.y,ant.x-v.x),see=inv<0&&!under(ant)&&d<96&&abs(dA(v.a,to))<.62&&los(v,ant);
+    if(see&&!v.s){tone(17,.07,.08,'square');tone(22,.07,.12,'square',.08)}v.s=see?1.1:max(0,v.s-dt);
+    let goal=v.a;if(v.s>0)goal=to;else{let b=70;for(const c of crumbs){const q=hypot(c.x-v.x,c.y-v.y);if(q<b&&los(v,c)){b=q;goal=atan2(c.y-v.y,c.x-v.x)}}}
+    v.a+=clamp(dA(v.a,goal),-dt*(v.s?2.6:1.5),dt*(v.s?2.6:1.5));
+    const q=(v.s?52+n*2.2:38+n*1.8)*dt;
+    if(v.t>0){v.t-=dt;v.a+=dt*v.w*2.4}else if(slide(v,cos(v.a)*q,sin(v.a)*q,14)){v.t=rnd(.9,.35);v.w=random()<.5?1:-1}
+    crumbs=crumbs.filter(c=>{if(hypot(c.x-v.x,c.y-v.y)<13){noise(.05,.12,2200,0,.4);return 0}return 1});
+    if(d<16)hurt(X.got);if(!live)return;
+  }
+  if(home+ant.c.length+crumbs.length<need){if(crumbs.length<3){drop();drop()}}
+  // mutfak ışığı
+  if((lt-=dt)<0&&!light){light=.01;say(X.light,2.4);tone(24,.12,.06,'square');noise(.2,.05,3000)}
+  if(light){light+=dt;if(light>2.5&&light-dt<=2.5){if(!under(ant)){hurt(X.slap)}else noise(.25,.2,300);shake=.25;if(!live)return}if(light>3.4){light=0;lt=rnd(20,13)-n*.3;say(X.safe,1.2)}}
+  for(const f of fx)f.a+=dt;fx=fx.filter(f=>f.a<1);
+  hudSet(`<span>${X.night} ${n}/8</span><span>${min(home,need)}/${need} ${X.nest}</span><span>${'♥'.repeat(max(0,lives))}</span>`);
+}
+self.idle=dt=>{for(const v of vacs){v.a+=dt*.5}};
+// ---------- çizim ----------
+const CC=['#f0c878','#d98e4a','#fff0d0','#b5613a'];
+const crumb=(x,y,k,r,z=1)=>{g.save();g.translate(x,y);g.rotate(r);g.scale(z,z);poly([-4,-2,-1,-4,3,-3,4,1,1,4,-3,3],CC[k]);poly([-3,-1,0,-3,1,0],'#fff7');g.restore()};
+function draw(){
+  const lit=light&&(light>.12),B=lit?'#e9dcb4':'#1b2450',A=lit?'#d8c794':'#202b5c';
+  rect(x0,y0,x1-x0,y1-y0,lit?'#8f7f55':'#10162f');g.save();if(shake&&!calm)g.translate(rnd(3,-3),rnd(3,-3));
+  rect(0,0,W,H,B);for(let x=0;x<W;x+=30)for(let y=0;y<H;y+=30)if((x+y)/30&1)rect(x,y,30,30,A);
+  if(!lit){const G=g.createLinearGradient(W*.2,0,W*.7,H);G.addColorStop(0,'#5b74c800');G.addColorStop(.45,'#7f9ae955');G.addColorStop(.5,'#7f9ae911');G.addColorStop(.62,'#7f9ae944');G.addColorStop(.7,'#5b74c800');g.fillStyle=G;g.fillRect(0,0,W,H)}
+  for(const s of shade)box(s.x+5,s.y+7,s.w,s.h,8,lit?'#5a4a2a88':'#080c2088');
+  // yuva
+  disc(nest.x,nest.y,17,lit?'#7a6a44':'#0a0e22');disc(nest.x,nest.y,11,'#05070f');for(let i=0;i<min(9,home);i++)crumb(nest.x-22+i*3.2,nest.y+13-i%2*4,i%4,i,.6);
+  for(const c of crumbs)crumb(c.x,c.y,c.k,c.r);
+  // farlar
+  for(const v of vacs){g.save();g.translate(v.x,v.y);g.rotate(v.a);const G=g.createRadialGradient(0,0,8,0,0,98);G.addColorStop(0,v.s?'#ff6a4acc':'#fff2b088');G.addColorStop(1,v.s?'#ff6a4a00':'#fff2b000');g.fillStyle=G;g.beginPath();g.moveTo(0,0);g.arc(0,0,98,-.6,.6);g.fill();g.restore()}
+  // taşınan kırıntılar kuyruk olur
+  ant.c.forEach((k,i)=>{const p=trail[min(trail.length-1,(i+1)*5)]||ant;crumb(p.x,p.y-2,k,i,.95)});
+  if(inv<0||T%.2<.12){g.save();g.translate(ant.x,ant.y);g.rotate(ant.a);g.strokeStyle='#000';g.lineWidth=1.1;for(const d of[-2.5,.5,3.5])for(const s of[-1,1]){const w=sin(wob+d*2+s)*2;g.beginPath();g.moveTo(d,0);g.lineTo(d+w,s*4.5);g.lineTo(d+w-1,s*7.5);g.stroke()}for(const s of[-1,1]){g.beginPath();g.moveTo(8,s);g.quadraticCurveTo(12,s*2,13,s*4.5+sin(wob)*1);g.stroke()}oval(-6,0,5,3.6,'#8a2f1c');oval(0,0,3,2.4,'#5e1c10');disc(6,0,3.2,'#8a2f1c');oval(-7,-1.2,2,1,'#e08a66');g.restore()}
+  for(const v of vacs){g.save();g.translate(v.x,v.y);disc(2,3,15,'#0006');disc(0,0,15,'#2c3350');disc(0,0,13,'#dfe4ee');disc(0,0,6,'#aab3c6');g.rotate(v.a);box(9,-8,6,16,3,'#2c3350');disc(6,0,2.4,v.s?'#ff3b1f':'#5be08a');g.rotate(-v.a+T*9);for(let i=0;i<3;i++){g.rotate(TAU/3);rect(12,-.7,7,1.4,'#2c3350')}g.restore()}
+  // masalar (altındayken saydamlaşır)
+  for(const s of shade){const u=ant.x>s.x-6&&ant.x<s.x+s.w+6&&ant.y>s.y-6&&ant.y<s.y+s.h+6;g.globalAlpha=u?.34:.93;box(s.x,s.y,s.w,s.h,8,lit?'#b5703c':'#53365a');box(s.x+3,s.y+3,s.w-6,s.h-6,6,lit?'#c98549':'#64426b');g.globalAlpha*=.5;for(let i=1;i<4;i++)s.w>s.h?rect(s.x+6,s.y+s.h*i/4,s.w-12,1.2,'#0005'):rect(s.x+s.w*i/4,s.y+6,1.2,s.h-12,'#0005');g.globalAlpha=u?.34:1;disc(s.x+s.w*.34,s.y+s.h*.5,12,'#f4e9c8');disc(s.x+s.w*.34,s.y+s.h*.5,8,'#dccfa6');disc(s.x+s.w*.72,s.y+s.h*.42,7,'#e4572e');disc(s.x+s.w*.72,s.y+s.h*.42,5,'#3a1a10');g.globalAlpha=1}
+  for(const s of solids){if(!s.k)rect(s.x,s.y,s.w,s.h,lit?'#7a4522':'#38223d');else{rect(s.x,s.y,s.w,s.h,lit?'#4f8f86':'#22405a');rect(s.x+3,s.y+3,s.w-6,s.h-6,lit?'#69aaa0':'#2c4f6c');const v=s.h>s.w,q=v?s.h:s.w;for(let i=1;i<q/40;i++)v?rect(s.x,s.y+i*40,s.w,2,'#0005'):rect(s.x+i*40,s.y,2,s.h,'#0005')}}
+  // terlik gölgesi
+  if(light>.5&&light<2.85){const k=min(1,(light-.5)/2),X_=light<2.5?(draw.x=ant.x):draw.x,Y=light<2.5?(draw.y=ant.y):draw.y,h=(1-k)*150;g.globalAlpha=.25+k*.4;oval(X_,Y+3,26*(1.6-k*.6),40*(1.6-k*.6),'#000');g.globalAlpha=1;if(k>.6){const y=Y-h;oval(X_,y,25,40,'#e4572e');oval(X_,y-2,20,34,'#f58a5e');g.lineWidth=11;g.strokeStyle='#b93a18';g.beginPath();g.arc(X_,y+6,20,PI+.3,-.3);g.stroke()}}
+  for(const f of fx){g.globalAlpha=1-f.a;text(f.t,clamp(f.x,30,W-30),f.y-14-f.a*16,15,lit?'#141b3c':'#fff')}g.globalAlpha=1;g.restore();drawStick();
+}
+boot();
+</script>
+</body>
+</html>

@@ -1,22 +1,121 @@
-{"name":"Français","dir":"ltr","og":"fr_FR",
-"title":"Lokma : des jeux gratuits en une bouchée, 13 Ko chacun",
-"desc":"Chaque jeu de Lokma pèse 13 Ko au maximum, s'ouvre dans le navigateur et reste gratuit. Sans téléchargement, sans inscription, sans pub ni cookies. Première bouchée : Line 13.",
-"h1":["Des jeux","en une","bouchée"],
-"sub":"Chaque jeu pèse 13 Ko au maximum. Cliquez, jouez, retournez travailler. Sans pub, sans inscription, et les seuls cookies sont chez le boulanger.",
-"play":"Jouer à Line 13","playShort":"Jouer","seeMenu":"Voir la carte",
-"nav":{"menu":"La carte","bytes":"L'assiette d'octets","faq":"Questions","lang":"Langue","skip":"Aller au contenu"},
-"plate":{"hint":"1 bouchée = 1 Ko. Allez-y, croquez.","left":"Il reste {n} Ko dans l'assiette.","done":"Afiyet olsun","doneSub":"C'est « bon appétit » en turc. Vous avez mangé 13 Ko, et aucun jeu ici ne pèse plus.","again":"Une autre assiette","ball":"Lokma {i}, croquer","label":"Une assiette de 13 lokma"},
-"special":{"h":"Plat du jour : Line 13","p":"Vous conduisez le train qui dessine le plan du métro. Sur chaque ligne ouverte, un autre train se met à rouler, et il faut ensuite l'éviter. Istanbul, Londres, Tokyo ou le monde entier : ouvrez 13 lignes et l'assiette est à vous.","demo":"Des lignes de métro qui roulent toutes seules sur la carte du monde de Line 13","zip":"À emporter (.zip, {kb} Ko)"},
-"label":{"h":"Valeurs nutritives","serving":"1 portion = 1 jeu","size":"Taille","limit":"Limite","ads":"Publicité","cookies":"Cookies","signup":"Inscription","maps":"Cartes","lang":"Langue du jeu","none":"0 g","ing":"Ingrédients : JavaScript, canvas, une pincée d'obstination. Peut contenir des traces de train."},
-"menu":{"h":"La carte. Prix en kilo-octets.","free":"Votre argent ne vaut rien ici. On compte en kilo-octets.","hat13":"Plan de métro, réflexes et trajets","next":"La prochaine bouchée","nextSub":"Encore dans la friteuse. On ne sert rien de cru.","soon":"En cuisson"},
-"bytes":{"h":"Voici le jeu en entier","p":"Chacun des {size} octets de Line 13 est un point. Plus l'octet est grand, plus le point l'est aussi. Les {free} anneaux vides à la fin sont ce qui reste avant 13 Ko.","hint":"Passez sur les points et croquez les octets.","read":"Octet {i} : {hex}","cmp":"L'image de partage de cette page pèse {og} Ko. Le jeu est {x} fois plus petit que sa propre affiche."},
-"faq":{"h":"Petites questions, petites bouchées","items":[
-["Que veut dire Lokma ?","En turc, c'est une bouchée. C'est aussi un dessert : des boules de pâte frites puis plongées dans le sirop. En Turquie, on les offre souvent dans la rue, comme une bonne action. Ces jeux sont petits, chauds et gratuits, eux aussi."],
-["Pourquoi 13 Ko ?","L'idée vient de js13kGames, le concours annuel de jeux web qui tiennent dans 13 Ko. Avec si peu de place, seul l'amusant rentre."],
-["C'est vraiment gratuit ?","Oui. Ni paiement, ni publicité, ni compte. C'est une bonne action."],
-["Ça marche sur téléphone ?","Oui. Au doigt, à la souris ou au clavier. Il n'y a rien à installer."],
-["Collectez-vous des données sur moi ?","Non. Il n'y a ni cookies ni outil d'analyse. Votre meilleur score reste dans votre navigateur. Le site est hébergé sur GitHub Pages, qui tient ses propres journaux de serveur."],
-["À quand le prochain jeu ?","Quand il sera cuit. Vous pouvez surveiller la marmite sur GitHub."]]},
-"close":{"h":"Encore une bouchée ?","p":"Line 13 se serait ouvert avant cette page."},
-"foot":{"src":"Code source sur GitHub","js13k":"Un clin d'œil à js13kGames","credit":"Données des cartes du jeu : © OpenStreetMap, GeoNames, Natural Earth, 4TU. Les lokma ont été frits en code."},
-"suggest":"Cette page existe aussi en français."}
+{
+ "name": "Français",
+ "dir": "ltr",
+ "og": "fr_FR",
+ "title": "Lokma : des jeux gratuits en une bouchée, 13 Ko chacun",
+ "desc": "Chaque jeu de Lokma pèse 13 Ko au maximum, s'ouvre dans le navigateur et reste gratuit. Sans téléchargement, sans inscription, sans pub ni cookies. Première bouchée : Line 13.",
+ "h1": [
+  "Des jeux",
+  "en une",
+  "bouchée"
+ ],
+ "sub": "Chaque jeu pèse 13 Ko au maximum. Cliquez, jouez, retournez travailler. Sans pub, sans inscription, et les seuls cookies sont chez le boulanger.",
+ "play": "Jouer à Line 13",
+ "playShort": "Jouer",
+ "seeMenu": "Voir la carte",
+ "nav": {
+  "menu": "La carte",
+  "bytes": "L'assiette d'octets",
+  "faq": "Questions",
+  "lang": "Langue",
+  "skip": "Aller au contenu"
+ },
+ "plate": {
+  "hint": "1 bouchée = 1 Ko. Allez-y, croquez.",
+  "left": "Il reste {n} Ko dans l'assiette.",
+  "done": "Afiyet olsun",
+  "doneSub": "C'est « bon appétit » en turc. Vous avez mangé 13 Ko, et aucun jeu ici ne pèse plus.",
+  "again": "Une autre assiette",
+  "ball": "Lokma {i}, croquer",
+  "label": "Une assiette de 13 lokma"
+ },
+ "special": {
+  "h": "Plat du jour : Line 13",
+  "p": "Vous conduisez le train qui dessine le plan du métro. Sur chaque ligne ouverte, un autre train se met à rouler, et il faut ensuite l'éviter. Istanbul, Londres, Tokyo ou le monde entier : ouvrez 13 lignes et l'assiette est à vous.",
+  "demo": "Des lignes de métro qui roulent toutes seules sur la carte du monde de Line 13",
+  "zip": "À emporter (.zip, {kb} Ko)"
+ },
+ "label": {
+  "h": "Valeurs nutritives",
+  "serving": "1 portion = 1 jeu",
+  "size": "Taille",
+  "limit": "Limite",
+  "ads": "Publicité",
+  "cookies": "Cookies",
+  "signup": "Inscription",
+  "maps": "Cartes",
+  "lang": "Langue du jeu",
+  "none": "0 g",
+  "ing": "Ingrédients : JavaScript, canvas, une pincée d'obstination. Peut contenir des traces de train."
+ },
+ "menu": {
+  "h": "La carte. Prix en kilo-octets.",
+  "free": "Votre argent ne vaut rien ici. On compte en kilo-octets.",
+  "next": "La prochaine bouchée",
+  "nextSub": "Encore dans la friteuse. On ne sert rien de cru.",
+  "soon": "En cuisson"
+ },
+ "bytes": {
+  "h": "Voici le jeu en entier",
+  "p": "Chacun des {size} octets de Line 13 est un point. Plus l'octet est grand, plus le point l'est aussi. Les {free} anneaux vides à la fin sont ce qui reste avant 13 Ko.",
+  "hint": "Passez sur les points et croquez les octets.",
+  "read": "Octet {i} : {hex}",
+  "cmp": "L'image de partage de cette page pèse {og} Ko. Le jeu est {x} fois plus petit que sa propre affiche."
+ },
+ "faq": {
+  "h": "Petites questions, petites bouchées",
+  "items": [
+   [
+    "Que veut dire Lokma ?",
+    "En turc, c'est une bouchée. C'est aussi un dessert : des boules de pâte frites puis plongées dans le sirop. En Turquie, on les offre souvent dans la rue, comme une bonne action. Ces jeux sont petits, chauds et gratuits, eux aussi."
+   ],
+   [
+    "Pourquoi 13 Ko ?",
+    "L'idée vient de js13kGames, le concours annuel de jeux web qui tiennent dans 13 Ko. Avec si peu de place, seul l'amusant rentre."
+   ],
+   [
+    "C'est vraiment gratuit ?",
+    "Oui. Ni paiement, ni publicité, ni compte. C'est une bonne action."
+   ],
+   [
+    "Ça marche sur téléphone ?",
+    "Oui. Au doigt, à la souris ou au clavier. Il n'y a rien à installer."
+   ],
+   [
+    "Collectez-vous des données sur moi ?",
+    "Non. Il n'y a ni cookies ni outil d'analyse. Votre meilleur score reste dans votre navigateur. Le site est hébergé sur GitHub Pages, qui tient ses propres journaux de serveur."
+   ],
+   [
+    "À quand le prochain jeu ?",
+    "Quand il sera cuit. Vous pouvez surveiller la marmite sur GitHub."
+   ]
+  ]
+ },
+ "close": {
+  "h": "Encore une bouchée ?",
+  "p": "Line 13 se serait ouvert avant cette page."
+ },
+ "foot": {
+  "src": "Code source sur GitHub",
+  "js13k": "Un clin d'œil à js13kGames",
+  "credit": "Données des cartes du jeu : © OpenStreetMap, GeoNames, Natural Earth, 4TU. Les lokma ont été frits en code."
+ },
+ "suggest": "Cette page existe aussi en français.",
+ "games": {
+  "hat-13": "Conduisez le train qui dessine le plan du métro, puis évitez votre propre réseau.",
+  "avuc-bahce": "Semez, arrosez, et laissez les fleurs voisines créer de nouvelles espèces. Trouvez les 24.",
+  "yagmurlu-kafe": "Retenez la commande, arrêtez le thé au trait et garnissez le plateau dans l’ordre.",
+  "kucuk-oda": "Aménagez une petite pièce avec des meubles, des plantes et un chat. Dix petits souhaits vous guident.",
+  "minik-firin": "Versez jusqu’au trait, fouettez la pâte et sortez-la à la bonne couleur.",
+  "bugu": "Dessinez sur la vitre embuée et dévoilez le paysage derrière la pluie.",
+  "kirinti": "Vous êtes une fourmi dans la cuisine, la nuit. Rapportez les miettes, évitez les robots et la pantoufle.",
+  "kagit-ucak": "Abattez des avions en papier à l’élastique, et ne bougez plus quand la prof se retourne.",
+  "istif": "Empilez la cargaison que la grue descend. Tout est dans l’équilibre : trop de gîte et le navire chavire.",
+  "leblebi": "Un pois chiche sur les toits du bazar : rebondissez sur les stores, décollez des poêles, trouvez le torréfacteur.",
+  "teneke-tabur": "Un soldat de fer-blanc sur un bureau à minuit. Tirez avant la fin du ressort, arrêtez-vous pour le remonter.",
+  "patlak-misir": "Lâchez des grains dans la poêle chaude, ils éclatent en croix : remplissez le seau avant le début du film.",
+  "cambaz": "Monocycle, fil et trapèze. Suivez l’orchestre et gardez les applaudissements.",
+  "camurluk": "Motocross de village en village. Le turbo chauffe le moteur, la boue le refroidit, un bon salto aussi.",
+  "kandil": "Combattez salle après salle dans une cité souterraine. Votre lumière est votre vie ; choisissez un pouvoir après chaque salle."
+ }
+}
