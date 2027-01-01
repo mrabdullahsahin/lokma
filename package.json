@@ -6,14 +6,19 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "dev": "node tools/build.mjs && node tools/serve.mjs",
+    "kaf": "node tools/kaf.mjs",
     "pack": "node tools/pack.mjs",
     "og": "python3 tools/og.py"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "devDependencies": {
     "advzip-bin": "^2.0.0",
+    "esbuild": "^0.28.2",
     "fflate": "^0.8.2",
     "roadroller": "^2.1.0",
-    "terser": "^5.30.0"
+    "terser": "^5.30.0",
+    "three": "^0.188.0"
   }
 }
