@@ -3,12 +3,12 @@
  "dir": "ltr",
  "og": "en_US",
  "title": "Lokma: free one-bite browser games, 13 KB each",
- "desc": "Every game on Lokma is 13 KB or less. It opens in your browser and it is free: no download, no sign-up, no ads, no cookies. First bite: Line 13, set on a metro map.",
+ "desc": "Bite-sized browser games of 13 KB or less, plus one big main course. All free: no download, no sign-up, no ads, no cookies. First bite: Line 13, set on a metro map.",
  "h1": [
   "One-bite",
   "games"
  ],
- "sub": "Every game is 13 KB or less. Click, play, get back to work. No ads, no sign-up, and the only cookies are at the bakery.",
+ "sub": "Every bite is 13 KB or less. Click, play, get back to work. No ads, no sign-up, and the only cookies are at the bakery.",
  "play": "Play Line 13",
  "playShort": "Play",
  "seeMenu": "See the menu",
@@ -17,7 +17,8 @@
   "bytes": "Plate of bytes",
   "faq": "Questions",
   "lang": "Language",
-  "skip": "Skip to content"
+  "skip": "Skip to content",
+  "main": "Main course"
  },
  "plate": {
   "hint": "1 bite = 1 KB. Go on, take a byte.",
@@ -53,6 +54,18 @@
   "next": "The next bite",
   "nextSub": "Still in the fryer. We don't serve them raw.",
   "soon": "Frying"
+ },
+ "main": {
+  "h": "Main course: Beyond Mount Kaf",
+  "p": "The 13 KB limit doesn't apply to this plate. You fight room by room through a pop-up storybook with an iron staff. When you fall, Granny tells the tale again from the start, and the embers you gathered stay yours.",
+  "play": "Begin the tale",
+  "facts": [
+   "4 regions, each with a big boss",
+   "3 weapons, 54 powers",
+   "One tale takes 20 to 25 minutes",
+   "A {kb} KB download, no more"
+  ],
+  "alt": "Beyond Mount Kaf: the apprentice with the iron staff faces a giant wearing a cauldron"
  },
  "bytes": {
   "h": "This is the whole game",
@@ -115,6 +128,7 @@
   "patlak-misir": "Drop kernels in a hot pan, let them pop four ways and fill the bucket before the film starts.",
   "cambaz": "Unicycle, tightrope and trapeze. Follow the band and keep the applause up.",
   "camurluk": "Village motocross. Turbo cooks the engine, mud cools it down and so does a good flip.",
-  "kandil": "Fight room by room through an underground city. Your light is your life; pick a new power after each room."
+  "kandil": "Fight room by room through an underground city. Your light is your life; pick a new power after each room.",
+  "kaf": "Fight room by room through a pop-up storybook: 4 regions, 4 bosses, 54 powers. Every time you fall, the tale starts over."
  }
 }

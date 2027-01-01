@@ -3,13 +3,13 @@
  "dir": "ltr",
  "og": "de_DE",
  "title": "Lokma: kostenlose Browserspiele zum Vernaschen, je 13 KB",
- "desc": "Jedes Spiel auf Lokma ist höchstens 13 KB groß, läuft im Browser und ist gratis. Kein Download, keine Anmeldung, keine Werbung, keine Cookies. Der erste Happen: Line 13.",
+ "desc": "Browserspiele mit höchstens 13 KB, dazu ein großer Hauptgang. Alles gratis. Kein Download, keine Anmeldung, keine Werbung, keine Cookies. Der erste Happen: Line 13.",
  "h1": [
   "Spiele",
   "zum Ver-",
   "naschen"
  ],
- "sub": "Jedes Spiel hat höchstens 13 KB. Klicken, spielen, weiterarbeiten. Ohne Werbung, ohne Anmeldung, und Kekse gibt es nur beim Bäcker.",
+ "sub": "Jeder Happen hat höchstens 13 KB. Klicken, spielen, weiterarbeiten. Ohne Werbung, ohne Anmeldung, und Kekse gibt es nur beim Bäcker.",
  "play": "Line 13 spielen",
  "playShort": "Spielen",
  "seeMenu": "Zur Karte",
@@ -18,7 +18,8 @@
   "bytes": "Byte-Teller",
   "faq": "Fragen",
   "lang": "Sprache",
-  "skip": "Zum Inhalt"
+  "skip": "Zum Inhalt",
+  "main": "Hauptgang"
  },
  "plate": {
   "hint": "1 Bissen = 1 KB. Greif zu.",
@@ -54,6 +55,19 @@
   "next": "Der nächste Happen",
   "nextSub": "Noch in der Fritteuse. Roh servieren wir nicht.",
   "soon": "Brutzelt"
+ },
+ "main": {
+  "h": "Hauptgang: Beyond Mount Kaf",
+  "p": "Für diesen Teller gilt das 13-KB-Limit nicht. Mit einem eisernen Stab kämpfst du dich Raum für Raum durch ein Pop-up-Märchenbuch. Fällst du, erzählt die Großmutter das Märchen von vorn, und deine gesammelte Glut bleibt dir.",
+  "play": "Märchen beginnen",
+  "facts": [
+   "4 Gebiete, jedes mit einem großen Boss",
+   "3 Waffen, 54 Kräfte",
+   "Ein Märchen dauert 20 bis 25 Minuten",
+   "Nur {kb} KB Download",
+   "Spielsprachen: Türkisch und Englisch"
+  ],
+  "alt": "Beyond Mount Kaf: Der Lehrling mit dem eisernen Stab vor einem Riesen mit Kessel auf dem Kopf"
  },
  "bytes": {
   "h": "Das ist das ganze Spiel",
@@ -116,6 +130,7 @@
   "patlak-misir": "Leg Maiskörner in die heiße Pfanne, lass sie in vier Richtungen platzen und fülle den Eimer vor Filmbeginn.",
   "cambaz": "Einrad, Hochseil und Trapez. Folge dem Takt der Kapelle und halte den Applaus oben.",
   "camurluk": "Dorf-Motocross. Turbo heizt den Motor auf, Schlamm kühlt ihn ab, ein guter Salto auch.",
-  "kandil": "Kämpfe dich Raum für Raum durch eine unterirdische Stadt. Dein Licht ist dein Leben, nach jedem Raum wählst du eine Kraft."
+  "kandil": "Kämpfe dich Raum für Raum durch eine unterirdische Stadt. Dein Licht ist dein Leben, nach jedem Raum wählst du eine Kraft.",
+  "kaf": "Raum für Raum durch ein Pop-up-Märchenbuch kämpfen: 4 Gebiete, 4 Bosse, 54 Kräfte. Fällst du, beginnt das Märchen von vorn."
  }
 }

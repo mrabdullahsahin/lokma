@@ -3,13 +3,13 @@
  "dir": "ltr",
  "og": "fr_FR",
  "title": "Lokma : des jeux gratuits en une bouchée, 13 Ko chacun",
- "desc": "Chaque jeu de Lokma pèse 13 Ko au maximum, s'ouvre dans le navigateur et reste gratuit. Sans téléchargement, sans inscription, sans pub ni cookies. Première bouchée : Line 13.",
+ "desc": "Des jeux de navigateur de 13 Ko au maximum, et un grand plat principal. Le tout gratuit. Sans téléchargement, sans inscription, sans pub ni cookies. Première bouchée : Line 13.",
  "h1": [
   "Des jeux",
   "en une",
   "bouchée"
  ],
- "sub": "Chaque jeu pèse 13 Ko au maximum. Cliquez, jouez, retournez travailler. Sans pub, sans inscription, et les seuls cookies sont chez le boulanger.",
+ "sub": "Chaque bouchée pèse 13 Ko au maximum. Cliquez, jouez, retournez travailler. Sans pub, sans inscription, et les seuls cookies sont chez le boulanger.",
  "play": "Jouer à Line 13",
  "playShort": "Jouer",
  "seeMenu": "Voir la carte",
@@ -18,7 +18,8 @@
   "bytes": "L'assiette d'octets",
   "faq": "Questions",
   "lang": "Langue",
-  "skip": "Aller au contenu"
+  "skip": "Aller au contenu",
+  "main": "Plat principal"
  },
  "plate": {
   "hint": "1 bouchée = 1 Ko. Allez-y, croquez.",
@@ -54,6 +55,19 @@
   "next": "La prochaine bouchée",
   "nextSub": "Encore dans la friteuse. On ne sert rien de cru.",
   "soon": "En cuisson"
+ },
+ "main": {
+  "h": "Plat principal : Beyond Mount Kaf",
+  "p": "La limite de 13 Ko ne s'applique pas à cette assiette. Un bâton de fer à la main, vous combattez salle après salle dans un livre de contes en relief. Si vous tombez, la grand-mère reprend le conte au début, et les braises ramassées restent à vous.",
+  "play": "Commencer le conte",
+  "facts": [
+   "4 régions, chacune avec son grand boss",
+   "3 armes, 54 pouvoirs",
+   "Un conte dure 20 à 25 minutes",
+   "{kb} Ko à télécharger, pas plus",
+   "Jouable en turc et en anglais"
+  ],
+  "alt": "Beyond Mount Kaf : l'apprenti au bâton de fer face à un géant coiffé d'un chaudron"
  },
  "bytes": {
   "h": "Voici le jeu en entier",
@@ -116,6 +130,7 @@
   "patlak-misir": "Lâchez des grains dans la poêle chaude, ils éclatent en croix : remplissez le seau avant le début du film.",
   "cambaz": "Monocycle, fil et trapèze. Suivez l’orchestre et gardez les applaudissements.",
   "camurluk": "Motocross de village en village. Le turbo chauffe le moteur, la boue le refroidit, un bon salto aussi.",
-  "kandil": "Combattez salle après salle dans une cité souterraine. Votre lumière est votre vie ; choisissez un pouvoir après chaque salle."
+  "kandil": "Combattez salle après salle dans une cité souterraine. Votre lumière est votre vie ; choisissez un pouvoir après chaque salle.",
+  "kaf": "Combattez salle après salle dans un livre de contes en relief : 4 régions, 4 boss, 54 pouvoirs. À chaque chute, le conte recommence."
  }
 }

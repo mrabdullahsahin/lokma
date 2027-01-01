@@ -3,13 +3,13 @@
  "dir": "ltr",
  "og": "es_ES",
  "title": "Lokma: juegos gratis de un bocado, 13 KB cada uno",
- "desc": "Cada juego de Lokma ocupa como mucho 13 KB, se abre en el navegador y es gratis. Sin descargas, sin registro, sin anuncios y sin cookies. Primer bocado: Line 13.",
+ "desc": "Juegos de navegador de 13 KB como mucho, más un gran plato fuerte. Todo gratis. Sin descargas, sin registro, sin anuncios y sin cookies. Primer bocado: Line 13.",
  "h1": [
   "Juegos",
   "de un",
   "bocado"
  ],
- "sub": "Cada juego ocupa como mucho 13 KB. Haz clic, juega y vuelve al trabajo. Sin anuncios, sin registro y sin más galletas que las de la merienda.",
+ "sub": "Cada bocado ocupa como mucho 13 KB. Haz clic, juega y vuelve al trabajo. Sin anuncios, sin registro y sin más galletas que las de la merienda.",
  "play": "Jugar a Line 13",
  "playShort": "Jugar",
  "seeMenu": "Ver la carta",
@@ -18,7 +18,8 @@
   "bytes": "Plato de bytes",
   "faq": "Preguntas",
   "lang": "Idioma",
-  "skip": "Ir al contenido"
+  "skip": "Ir al contenido",
+  "main": "Plato fuerte"
  },
  "plate": {
   "hint": "1 bocado = 1 KB. Anda, muerde.",
@@ -54,6 +55,19 @@
   "next": "El próximo bocado",
   "nextSub": "Aún en la freidora. No servimos nada crudo.",
   "soon": "Friéndose"
+ },
+ "main": {
+  "h": "Plato fuerte: Beyond Mount Kaf",
+  "p": "En este plato no rige el límite de 13 KB. Luchas sala a sala dentro de un cuento desplegable con un bastón de hierro. Si caes, la abuela vuelve a contar el cuento desde el principio, y las brasas que reuniste siguen siendo tuyas.",
+  "play": "Empezar el cuento",
+  "facts": [
+   "4 regiones, cada una con su gran jefe",
+   "3 armas, 54 poderes",
+   "Un cuento dura de 20 a 25 minutos",
+   "Una descarga de {kb} KB, nada más",
+   "Se juega en turco o en inglés"
+  ],
+  "alt": "Beyond Mount Kaf: el aprendiz con el bastón de hierro frente a un gigante con un caldero en la cabeza"
  },
  "bytes": {
   "h": "Este es el juego entero",
@@ -116,6 +130,7 @@
   "patlak-misir": "Suelta granos en la sartén caliente, que revienten en cruz, y llena el cubo antes de que empiece la película.",
   "cambaz": "Monociclo, cuerda floja y trapecio. Sigue el ritmo de la banda y mantén los aplausos.",
   "camurluk": "Motocross de pueblo en pueblo. El turbo quema el motor, el barro lo enfría y una buena voltereta también.",
-  "kandil": "Lucha sala a sala por una ciudad subterránea. Tu luz es tu vida; elige un poder tras cada sala."
+  "kandil": "Lucha sala a sala por una ciudad subterránea. Tu luz es tu vida; elige un poder tras cada sala.",
+  "kaf": "Lucha sala a sala dentro de un cuento desplegable: 4 regiones, 4 jefes y 54 poderes. Cada vez que caes, el cuento vuelve a empezar."
  }
 }

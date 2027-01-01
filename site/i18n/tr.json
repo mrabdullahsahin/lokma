@@ -3,13 +3,13 @@
  "dir": "ltr",
  "og": "tr_TR",
  "title": "Lokma: tek lokmalık, 13 KB'lık bedava tarayıcı oyunları",
- "desc": "Lokma'daki her oyun en çok 13 KB. Tarayıcıda açılır, bedava oynanır. İndirme, üyelik, reklam ve çerez yok. İlk lokma: metro haritasında geçen Hat 13.",
+ "desc": "En çok 13 KB'lık lokma oyunlar, yanında bir de büyük ana yemek. Hepsi bedava. İndirme, üyelik, reklam ve çerez yok. İlk lokma: metro haritasında geçen Hat 13.",
  "h1": [
   "Tek",
   "lokmalık",
   "oyunlar"
  ],
- "sub": "Her oyun en çok 13 KB. Tıkla, oyna, işine dön. Menüde reklam, üyelik ve çerez yok.",
+ "sub": "Her lokma en çok 13 KB. Tıkla, oyna, işine dön. Menüde reklam, üyelik ve çerez yok.",
  "play": "Hat 13'ü oyna",
  "playShort": "Oyna",
  "seeMenu": "Menüye bak",
@@ -18,7 +18,8 @@
   "bytes": "Bayt tabağı",
   "faq": "Sorular",
   "lang": "Dil",
-  "skip": "İçeriğe geç"
+  "skip": "İçeriğe geç",
+  "main": "Ana yemek"
  },
  "plate": {
   "hint": "1 lokma = 1 KB. Buyur, ısır.",
@@ -54,6 +55,18 @@
   "next": "Sıradaki lokma",
   "nextSub": "Kazanda. Pişmeden servis etmiyoruz.",
   "soon": "Pişiyor"
+ },
+ "main": {
+  "h": "Ana yemek: Kaf Dağı'nın Ardı",
+  "p": "13 KB sınırı bu tabakta yok. Açılır kapanır bir masal kitabının içinde, elinde demir asayla oda oda dövüşüyorsun. Düşersen Nine masalı baştan anlatıyor, topladığın közler sende kalıyor.",
+  "play": "Masala başla",
+  "facts": [
+   "4 bölüm, her birinin sonunda büyük bir düşman",
+   "3 silah, 54 güç",
+   "Bir masal 20-25 dakika",
+   "İnen dosya {kb} KB, o kadar"
+  ],
+  "alt": "Kaf Dağı'nın Ardı: demir asalı çırak, başında kazan taşıyan devin karşısında"
  },
  "bytes": {
   "h": "Oyunun tamamı burada",
@@ -116,6 +129,7 @@
   "patlak-misir": "Kızgın tavaya mısır bırak, dört yana patlasın, film başlamadan kovayı doldur.",
   "cambaz": "Tek teker, ip ve trapez. Orkestranın ritmine uy, alkışı düşürme.",
   "camurluk": "Köyler arası motokros. Turbo motoru yakar, çamur soğutur, takla puan değil serinlik kazandırır.",
-  "kandil": "Yeraltı şehrinde oda oda dövüş. Işığın canın, her odadan sonra yeni bir güç seç."
+  "kandil": "Yeraltı şehrinde oda oda dövüş. Işığın canın, her odadan sonra yeni bir güç seç.",
+  "kaf": "Masal kitabının içinde oda oda dövüş: 4 bölüm, 4 büyük düşman, 54 güç. Her düşüşte masal yeniden başlar."
  }
 }
